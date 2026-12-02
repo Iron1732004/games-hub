@@ -48,6 +48,8 @@ tr.click:hover td { background: rgba(255,255,255,.03); }
 .muted { color: var(--muted); }
 .empty { padding: 26px; text-align: center; color: var(--muted); }
 .tabs { display: flex; gap: 8px; margin: 6px 0 4px; flex-wrap: wrap; }
+.filters { display: flex; gap: 10px; margin: 0 0 10px; flex-wrap: wrap; }
+.search { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: var(--panel2); color: var(--text); border: 1px solid var(--line); min-width: 170px; }
 .tabs .btn.on { border-color: var(--ember); color: var(--ember2); }
 .gate { max-width: 440px; margin: 12vh auto; text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 36px 30px; }
 .gate img { width: 96px; }
@@ -62,6 +64,18 @@ tr.click:hover td { background: rgba(255,255,255,.03); }
 .legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-inline-end: 6px; vertical-align: middle; }
 @media (max-width: 760px) { main { padding: 16px; } .tablewrap { overflow-x: auto; } }
 .tablewrap { overflow-x: auto; }
+.subbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.kpi.alert .v { color: var(--ember2); }
+.act { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn.s { padding: 5px 11px; font-size: 13px; border-radius: 10px; }
+.btn.ok { background: rgba(34,197,94,.15); border-color: rgba(34,197,94,.4); color: #4ade80; }
+.btn.no { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.35); color: #f87171; }
+.cfg { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; padding: 16px; }
+.cfg label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); font-weight: 700; }
+.cfg input, .cfg select { font: inherit; font-size: 15px; padding: 9px 12px; border-radius: 10px; background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+.cfg .row { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; }
+.saved { color: #4ade80; font-weight: 800; }
+details.card > summary { cursor: pointer; padding: 14px 16px; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -82,6 +96,62 @@ tr.click:hover td { background: rgba(255,255,255,.03); }
     <button id="signout" class="btn">خروج</button>
   </header>
   <main>
+    <h2>المبيعات والاشتراكات</h2>
+    <div class="subbar">
+      <div class="kpi alert"><div class="l">طلبات دفع مستنية</div><div class="v num" id="kPending">0</div></div>
+      <div class="kpi"><div class="l">اشتراكات شغالة</div><div class="v live num" id="kSubs">0</div></div>
+      <div class="kpi"><div class="l">هتخلص خلال 3 أيام</div><div class="v num" id="kSoon">0</div></div>
+      <div class="kpi"><div class="l">دخل الشهر ده</div><div class="v num" id="kMonth">0</div></div>
+      <div class="kpi"><div class="l">الدخل كله</div><div class="v num" id="kTotal">0</div></div>
+    </div>
+    <div class="subbar" id="gameCards"></div>
+
+    <h2>طلبات الدفع المستنية <span class="count" id="cPending">0</span></h2>
+    <div class="card tablewrap"><table>
+      <thead><tr><th>الحساب</th><th>اللعبة</th><th>الطريقة</th><th>بعت من</th><th>رقم العملية</th><th>المبلغ</th><th>الوقت</th><th>الجهاز</th><th></th></tr></thead>
+      <tbody id="tPending"></tbody></table></div>
+
+    <h2>المشتركين <span class="count" id="cSubs">0</span></h2>
+    <div class="filters">
+      <input id="subSearch" class="search" type="search" placeholder="دوّر بالاسم أو الإيميل" />
+      <select id="subGame" class="search"></select>
+      <select id="subState" class="search"><option value="all">الكل</option><option value="on">شغّال</option><option value="soon">قرّب يخلص</option><option value="off">خلص</option></select>
+    </div>
+    <div class="card tablewrap"><table>
+      <thead><tr><th>الحساب</th><th>اللعبة</th><th>الحالة</th><th>ينتهي</th><th>الباقي</th><th>الجهاز</th><th></th></tr></thead>
+      <tbody id="tSubs"></tbody></table></div>
+
+    <h2>سجل المدفوعات <span class="count" id="cHist">0</span></h2>
+    <div class="filters">
+      <select id="histState" class="search"><option value="all">الكل</option><option value="approved">اتفعّلت</option><option value="rejected">اترفضت</option></select>
+    </div>
+    <div class="card tablewrap"><table>
+      <thead><tr><th>الحساب</th><th>اللعبة</th><th>الطريقة</th><th>بعت من</th><th>المبلغ</th><th>الحالة</th><th>اتقرر</th></tr></thead>
+      <tbody id="tHist"></tbody></table></div>
+
+    <details class="card" style="margin-top:14px">
+      <summary>تفعيل يدوي لحد (هدية / تجربة)</summary>
+      <div class="cfg">
+        <label>الحساب<select id="giftUser"></select></label>
+        <label>اللعبة<select id="giftGame"></select></label>
+        <label>عدد الأيام<input id="giftDays" type="number" min="1" max="365" value="30" /></label>
+        <div class="row"><button id="giftBtn" class="btn primary">فعّل</button><span id="giftMsg" class="saved"></span></div>
+      </div>
+    </details>
+
+    <details class="card" style="margin-top:14px" id="cfgBox">
+      <summary>إعدادات الدفع (الأسعار والأرقام اللي الناس بتحوّل عليها)</summary>
+      <div class="cfg" id="cfgPrices"></div>
+      <div class="cfg">
+        <label>رقم أورنج كاش<input id="cfgOrange" type="text" dir="ltr" /></label>
+        <label>إنستا باي (العنوان أو الرقم)<input id="cfgInsta" type="text" dir="ltr" /></label>
+        <label>باي بال (الإيميل أو لينك paypal.me)<input id="cfgPaypal" type="text" dir="ltr" /></label>
+        <label>رقم أو لينك للتواصل (واتساب مثلاً)<input id="cfgContact" type="text" dir="ltr" /></label>
+        <div class="row"><button id="cfgSave" class="btn primary">حفظ</button><span id="cfgMsg" class="saved"></span></div>
+      </div>
+    </details>
+
+    <h2 style="margin-top:40px">الإحصائيات</h2>
     <div class="kpis">
       <div class="kpi"><div class="l">لايف دلوقتي</div><div class="v live num" id="kLive">0</div></div>
       <div class="kpi"><div class="l">مشاهدين لايف دلوقتي</div><div class="v num" id="kViewers">0</div></div>
@@ -105,7 +175,7 @@ tr.click:hover td { background: rgba(255,255,255,.03); }
       <button class="btn" data-f="off">مش لايف</button>
     </div>
     <div class="card tablewrap"><table>
-      <thead><tr><th>الستريمر</th><th>الحالة</th><th>اليوزر</th><th>عدد اللايفات</th><th>متوسط المشاهدين</th><th>آخر لايف</th><th>آخر ظهور</th><th>نسخة البرنامج</th></tr></thead>
+      <thead><tr><th>الستريمر</th><th>الحالة</th><th>اليوزر</th><th>عدد اللايفات</th><th>متوسط المشاهدين</th><th>آخر لايف</th><th>آخر ظهور</th><th>نسخة البرنامج</th><th>الاشتراك</th></tr></thead>
       <tbody id="tUsers"></tbody></table></div>
 
     <h2>ترتيب الستريمرز بالريتش</h2>
@@ -133,7 +203,7 @@ tr.click:hover td { background: rgba(255,255,255,.03); }
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, getDocs, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, getDocs, getDoc, doc, setDoc, writeBatch, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyB0g-ENYWyBHY-x3RAjZX3qHE30KpOkY_s",
@@ -143,7 +213,7 @@ const firebaseConfig = {
   messagingSenderId: "603121835880",
   appId: "1:603121835880:web:55110b1a0e3b480d8bc0dd"
 };
-const GAMES = { anime_race: 'سباق الأنمي' };
+const GAME_NAMES = { anime_race: 'سباق الأنمي', tuktuk_corniche: 'التوك توك', shred_mod: 'مود SHRED A BILLION' };
 const ONLINE_MS = 3 * 60 * 1000;
 
 const app = initializeApp(firebaseConfig);
@@ -164,10 +234,11 @@ const ago = (d) => {
 };
 const dur = (min) => (min >= 60 ? `${Math.floor(min / 60)}س ${min % 60}د` : `${min || 0}د`);
 const when = (d) => (d ? d.toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—');
-const game = (id) => GAMES[id] || id || '—';
+const game = (id) => GAME_NAMES[id] || id || '—';
 const name = (u) => (u ? '@' + u : '<span class="muted">مربطش يوزر</span>');
 
-let installs = [], sessions = [], userFilter = 'all', median = 0;
+let installs = [], sessions = [], subs = [], payments = [], userFilter = 'all', median = 0;
+const DAY = 864e5;
 
 $('#signin').onclick = async () => {
   $('#gateErr').classList.add('hidden');
@@ -207,6 +278,14 @@ async function load() {
     ]);
     installs = a.docs.map((d) => ({ id: d.id, ...d.data() }));
     sessions = b.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const [c, p, cfg] = await Promise.all([
+      getDocs(collection(db, 'subs')),
+      getDocs(query(collection(db, 'payments'), orderBy('createdAt', 'desc'), limit(500))),
+      getDoc(doc(db, 'config', 'pay')),
+    ]);
+    subs = c.docs.map((d) => ({ uid: d.id, ...d.data() }));
+    payments = p.docs.map((d) => ({ id: d.id, ...d.data() }));
+    if (!cfgLoaded) fillCfg(cfg.exists() ? cfg.data() : {});
   } catch (e) {
     await signOut(auth);
     $('#gateErr').textContent = e.code === 'permission-denied' ? 'الحساب ده مش مسموح له يفتح اللوحة.' : 'حصلت مشكلة: ' + (e.code || e.message);
@@ -248,6 +327,7 @@ function render() {
       <td class="num">${fmt(s.likes)}</td><td class="num">${fmt(s.comments)}</td></tr>`;
   }).join('') : '<tr><td colspan="7" class="empty">مفيش حد لايف دلوقتي</td></tr>';
 
+  renderSubs();
   renderUsers();
 
   // ranking
@@ -295,10 +375,174 @@ function renderUsers() {
     <td>${isLive(i) ? '<span class="tag good">لايف</span>' : isOnline(i) ? '<span class="tag mid">فاتح البرنامج</span>' : '<span class="tag gray">مش لايف</span>'}</td>
     <td>${i.linked ? '<span class="tag good">مربوط</span>' : '<span class="tag low">مش مربوط</span>'}</td>
     <td class="num">${fmt(count[i.uid])}</td><td class="num">${count[i.uid] ? fmt(Math.round(avg[i.uid] / count[i.uid])) : '—'}</td>
-    <td>${ago(last[i.uid])}</td><td>${ago(ts(i.lastSeen))}</td><td class="num">${esc(i.version || '')}</td></tr>`).join('')
-    : '<tr><td colspan="8" class="empty">مفيش حد هنا</td></tr>';
+    <td>${ago(last[i.uid])}</td><td>${ago(ts(i.lastSeen))}</td><td class="num">${esc(i.version || '')}</td><td>${subTag(i.accountUid || '', i.accountEmail)}</td></tr>`).join('')
+    : '<tr><td colspan="9" class="empty">مفيش حد هنا</td></tr>';
   document.querySelectorAll('#tUsers tr.click').forEach((tr) => (tr.onclick = () => openUser(tr.dataset.uid)));
 }
+
+// ---------- sales: each game is a monthly subscription ----------
+const GAMES = [
+  { id: 'tuktuk_corniche', name: 'التوك توك', egp: '750', usd: '15' },
+  { id: 'shred_mod', name: 'مود SHRED A BILLION', egp: '650', usd: '13' },
+];
+const gameName = (id) => (GAMES.find((g) => g.id === id) || { name: id || '—' }).name;
+const METHOD = { orange: 'أورنج كاش', instapay: 'إنستا باي', paypal: 'باي بال', wallet: 'محفظة' };
+const dateAr = (ms) => (ms ? new Date(ms).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+const left = (ms) => Math.ceil((Number(ms || 0) - Date.now()) / DAY);
+const acct = (o) => `<div style="font-weight:800">${esc(o.name || '—')}</div><div class="muted" style="font-size:12px;direction:ltr;text-align:start">${esc(o.email || o.uid || '')}</div>`;
+let cfg = {};
+// one row per account × game
+function subRows() {
+  const rows = [];
+  for (const s of subs) for (const [k, v] of Object.entries(s)) if (k.startsWith('exp_') && Number(v) > 0) rows.push({ ...s, game: k.slice(4), exp: Number(v) });
+  return rows;
+}
+function subTag(uid, email) {
+  const s = subs.find((x) => (uid && x.uid === uid) || (email && x.email === email));
+  const on = s ? Object.entries(s).filter(([k, v]) => k.startsWith('exp_') && left(v) > 0).map(([k]) => gameName(k.slice(4))) : [];
+  return on.length ? `<span class="tag good">${esc(on.join('، '))}</span>` : '<span class="tag gray">مش مشترك</span>';
+}
+function money(list) {
+  const egp = list.filter((p) => p.currency === 'EGP').reduce((a, p) => a + (Number(p.amount) || 0), 0);
+  const usd = list.filter((p) => p.currency === 'USD').reduce((a, p) => a + (Number(p.amount) || 0), 0);
+  return [egp ? fmt(egp) + ' ج' : '', usd ? '$' + fmt(usd) : ''].filter(Boolean).join(' + ') || '0';
+}
+function renderSubs() {
+  const pend = payments.filter((p) => p.status === 'pending');
+  const ok = payments.filter((p) => p.status === 'approved');
+  const m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
+  const rows = subRows();
+  const on = rows.filter((r) => left(r.exp) > 0);
+  $('#kPending').textContent = fmt(pend.length);
+  $('#kSubs').textContent = fmt(on.length);
+  $('#kSoon').textContent = fmt(on.filter((r) => left(r.exp) <= 3).length);
+  $('#kMonth').textContent = money(ok.filter((p) => Number(p.decidedAt || p.createdAt) >= +m0));
+  $('#kTotal').textContent = money(ok);
+  $('#gameCards').innerHTML = GAMES.map((g) => `<div class="kpi"><div class="l">${esc(g.name)}</div>
+    <div class="v num">${fmt(on.filter((r) => r.game === g.id).length)} <span style="font-size:14px;color:var(--muted)">مشترك</span></div>
+    <div class="muted" style="font-size:13px">الشهر ده: ${esc(money(ok.filter((p) => p.game === g.id && Number(p.decidedAt || p.createdAt) >= +m0)))}</div></div>`).join('');
+
+  $('#cPending').textContent = pend.length;
+  $('#tPending').innerHTML = pend.length ? pend.map((p) => `<tr><td>${acct(p)}</td><td><b>${esc(gameName(p.game))}</b></td><td>${esc(METHOD[p.method] || p.method)}</td>
+    <td class="num">${esc(p.sender)}</td><td class="num">${esc(p.ref || '—')}</td><td class="num">${esc(p.amount)} ${esc(p.currency)}</td>
+    <td>${when(ts(p.createdAt))}</td><td class="muted">${esc(p.deviceName || '')}</td>
+    <td><div class="act"><button class="btn s ok" data-approve="${esc(p.id)}">فعّل 30 يوم</button><button class="btn s no" data-reject="${esc(p.id)}">رفض</button></div></td></tr>`).join('')
+    : '<tr><td colspan="9" class="empty">مفيش طلبات مستنية</td></tr>';
+
+  const q = $('#subSearch').value.trim().toLowerCase(), fg = $('#subGame').value, fs = $('#subState').value;
+  const list = rows.filter((r) => (!q || `${r.name} ${r.email}`.toLowerCase().includes(q)) && (fg === 'all' || r.game === fg) &&
+    (fs === 'all' || (fs === 'on' && left(r.exp) > 3) || (fs === 'soon' && left(r.exp) > 0 && left(r.exp) <= 3) || (fs === 'off' && left(r.exp) <= 0)))
+    .sort((a, b) => b.exp - a.exp);
+  $('#cSubs').textContent = list.length;
+  $('#tSubs').innerHTML = list.length ? list.map((r) => {
+    const d = left(r.exp);
+    const tag = d > 3 ? '<span class="tag good">شغال</span>' : d > 0 ? '<span class="tag mid">قرّب يخلص</span>' : '<span class="tag low">خلص</span>';
+    return `<tr><td>${acct(r)}</td><td><b>${esc(gameName(r.game))}</b></td><td>${tag}</td><td>${dateAr(r.exp)}</td><td>${d > 0 ? d + ' يوم' : '—'}</td>
+      <td>${r.device ? esc(r.deviceName || 'جهاز') : '<span class="muted">لسه مفيش</span>'}</td>
+      <td><div class="act"><button class="btn s ok" data-add="${esc(r.uid)}|${esc(r.game)}">+30 يوم</button>
+      ${d > 0 ? `<button class="btn s no" data-stop="${esc(r.uid)}|${esc(r.game)}">إيقاف</button>` : ''}
+      ${r.device ? `<button class="btn s" data-reset="${esc(r.uid)}">فك الجهاز</button>` : ''}</div></td></tr>`;
+  }).join('') : '<tr><td colspan="7" class="empty">مفيش اشتراكات هنا</td></tr>';
+
+  const hs = $('#histState').value;
+  const hist = payments.filter((p) => p.status !== 'pending' && (hs === 'all' || p.status === hs)).slice(0, 200);
+  $('#cHist').textContent = hist.length;
+  $('#tHist').innerHTML = hist.length ? hist.map((p) => `<tr><td>${acct(p)}</td><td>${esc(gameName(p.game))}</td><td>${esc(METHOD[p.method] || p.method)}</td>
+    <td class="num">${esc(p.sender)}</td><td class="num">${esc(p.amount)} ${esc(p.currency)}</td>
+    <td>${p.status === 'approved' ? '<span class="tag good">اتفعّل</span>' : `<span class="tag low">اترفض</span>${p.note ? ` <span class="muted">${esc(p.note)}</span>` : ''}`}</td>
+    <td>${when(ts(p.decidedAt || p.createdAt))}</td></tr>`).join('') : '<tr><td colspan="7" class="empty">لسه مفيش</td></tr>';
+
+  const people = installs.filter((i) => i.accountUid).sort((a, b) => String(a.accountEmail).localeCompare(String(b.accountEmail)));
+  const seen = new Set();
+  const keep = $('#giftUser').value;
+  $('#giftUser').innerHTML = people.filter((i) => !seen.has(i.accountUid) && seen.add(i.accountUid))
+    .map((i) => `<option value="${esc(i.accountUid)}" data-email="${esc(i.accountEmail || '')}" data-name="${esc(i.accountName || '')}">${esc(i.accountName || '')} · ${esc(i.accountEmail || '')}</option>`).join('')
+    || '<option value="">مفيش حد سجّل دخول بالبرنامج لسه</option>';
+  if (keep) $('#giftUser').value = keep;
+  document.querySelectorAll('[data-approve]').forEach((b) => (b.onclick = () => approve(b.dataset.approve)));
+  document.querySelectorAll('[data-reject]').forEach((b) => (b.onclick = () => reject(b.dataset.reject)));
+  document.querySelectorAll('[data-add]').forEach((b) => (b.onclick = () => { const [u, g] = b.dataset.add.split('|'); addDays(u, g, 30); }));
+  document.querySelectorAll('[data-reset]').forEach((b) => (b.onclick = () => resetDevice(b.dataset.reset)));
+  document.querySelectorAll('[data-stop]').forEach((b) => (b.onclick = () => { const [u, g] = b.dataset.stop.split('|'); stopSub(u, g); }));
+}
+const gameOpts = (all) => (all ? '<option value="all">كل الألعاب</option>' : '') + GAMES.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join('');
+$('#subGame').innerHTML = gameOpts(true);
+$('#giftGame').innerHTML = gameOpts(false);
+['#subSearch', '#subGame', '#subState', '#histState'].forEach((id) => ($(id).oninput = () => renderSubs()));
+async function act(fn) {
+  try { await fn(); } catch (e) { alert('حصلت مشكلة: ' + (e.code || e.message)); }
+  await load();
+}
+// add days to one game; the account's computer and contact details are kept
+function extend(uid, game, days, extra = {}) {
+  const cur = subs.find((s) => s.uid === uid) || {};
+  const base = Math.max(Date.now(), Number(cur['exp_' + game] || 0));
+  const out = { uid, ['exp_' + game]: base + days * DAY, updatedAt: Date.now(), email: extra.email || cur.email || '', name: extra.name || cur.name || '' };
+  if (!cur.device) { out.device = ''; out.deviceName = ''; }
+  return out;
+}
+function approve(id) {
+  const p = payments.find((x) => x.id === id);
+  if (!p || !confirm(`تأكدت إن ${p.amount} ${p.currency} وصلوا من ${p.sender}؟\nهيتفعّل ${gameName(p.game)} 30 يوم.`)) return;
+  act(async () => {
+    const b = writeBatch(db);
+    b.set(doc(db, 'subs', p.uid), extend(p.uid, p.game, 30, p), { merge: true });
+    b.set(doc(db, 'payments', id), { status: 'approved', decidedAt: Date.now() }, { merge: true });
+    await b.commit();
+  });
+}
+function reject(id) {
+  const note = prompt('سبب الرفض (هيظهر للمشترك، ممكن تسيبه فاضي):', 'الفلوس موصلتش');
+  if (note === null) return;
+  act(() => setDoc(doc(db, 'payments', id), { status: 'rejected', note: note.slice(0, 120), decidedAt: Date.now() }, { merge: true }));
+}
+function addDays(uid, game, days) {
+  if (!confirm(`إضافة ${days} يوم لـ ${gameName(game)}؟`)) return;
+  act(() => setDoc(doc(db, 'subs', uid), extend(uid, game, days), { merge: true }));
+}
+function resetDevice(uid) {
+  if (!confirm('فك ربط الجهاز؟ أول جهاز يفتح البرنامج بالحساب ده بعد كده هو اللي هتشتغل عليه ألعابه.')) return;
+  act(() => setDoc(doc(db, 'subs', uid), { device: '', deviceName: '', updatedAt: Date.now() }, { merge: true }));
+}
+function stopSub(uid, game) {
+  if (!confirm(`إيقاف ${gameName(game)} عند الحساب ده دلوقتي؟`)) return;
+  act(() => setDoc(doc(db, 'subs', uid), { ['exp_' + game]: Date.now() - 1000, updatedAt: Date.now() }, { merge: true }));
+}
+$('#giftBtn').onclick = () => {
+  const o = $('#giftUser').selectedOptions[0];
+  const game = $('#giftGame').value;
+  const days = Math.max(1, Math.min(365, parseInt($('#giftDays').value, 10) || 30));
+  if (!o || !o.value || !game) return;
+  act(async () => {
+    await setDoc(doc(db, 'subs', o.value), extend(o.value, game, days, { email: o.dataset.email, name: o.dataset.name }), { merge: true });
+    $('#giftMsg').textContent = 'اتفعّل ✓';
+    setTimeout(() => ($('#giftMsg').textContent = ''), 2500);
+  });
+};
+let cfgLoaded = false;
+function fillCfg(c) {
+  cfgLoaded = true;
+  cfg = c;
+  $('#cfgPrices').innerHTML = GAMES.map((g) => `<label>${esc(g.name)} بالجنيه<input id="pe_${g.id}" type="text" value="${esc(c['p_' + g.id + '_egp'] || g.egp)}" /></label>
+    <label>${esc(g.name)} بالدولار<input id="pu_${g.id}" type="text" value="${esc(c['p_' + g.id + '_usd'] || g.usd)}" /></label>`).join('');
+  $('#cfgOrange').value = c.orange || '';
+  $('#cfgInsta').value = c.instapay || '';
+  $('#cfgPaypal').value = c.paypal || '';
+  $('#cfgContact').value = c.contact || '';
+  if (!c.orange && !c.instapay && !c.paypal) $('#cfgBox').open = true;
+}
+$('#cfgSave').onclick = async () => {
+  const v = (id) => $(id).value.trim().slice(0, 120);
+  const data = { orange: v('#cfgOrange'), instapay: v('#cfgInsta'), paypal: v('#cfgPaypal'), contact: v('#cfgContact') };
+  for (const g of GAMES) { data['p_' + g.id + '_egp'] = v('#pe_' + g.id); data['p_' + g.id + '_usd'] = v('#pu_' + g.id); }
+  try {
+    await setDoc(doc(db, 'config', 'pay'), data);
+    $('#cfgMsg').textContent = 'اتحفظ ✓';
+  } catch (e) {
+    $('#cfgMsg').textContent = 'محفظش: ' + (e.code || e.message);
+  }
+  setTimeout(() => ($('#cfgMsg').textContent = ''), 3000);
+};
 
 function openUser(uid) {
   const i = installs.find((x) => x.uid === uid) || {};
