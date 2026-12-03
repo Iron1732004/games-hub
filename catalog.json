@@ -26,7 +26,8 @@
       "download": "https://github.com/Iron1732004/iron-games/releases/download/shred-a-billion-1.0.0/SHRED-A-BILLION.zip",
       "description": "مود تيك توك للعبة SHRED A BILLION على ستيم: الهدايا بتضيف وبتشيل فلوس من الخزنة. محتاج اللعبة تكون متسطّبة عندك من ستيم.",
       "descriptionEn": "TikTok mod for SHRED A BILLION on Steam: gifts add and remove money from the vault. Requires the game installed from Steam.",
-      "commands": []
+      "commands": [],
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion.png"
     }
   ]
 }
