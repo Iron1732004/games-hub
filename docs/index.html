@@ -9,73 +9,171 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
-:root { --bg: #0a0b0e; --panel: #14161b; --panel2: #1b1e25; --line: rgba(255,255,255,.08); --text: #eef0f4; --muted: #8b93a1;
-  --ember: #ff8a1f; --ember2: #ffc35a; --green: #22c55e; --red: #ef4444; --yellow: #eab308; }
+:root { --bg: #07090d; --panel: #10141b; --panel2: #161b24; --panel3: #1c2230; --line: rgba(255,255,255,.07); --line2: rgba(255,255,255,.12);
+  --text: #eef2f7; --muted: #8a94a6; --blue: #2fb4ff; --blue2: #8fe3ff; --blue3: #1663d6; --green: #22c55e; --red: #ef4444; --yellow: #eab308; --gold: #ffc443; }
 * { box-sizing: border-box; }
-body { margin: 0; background: radial-gradient(1200px 600px at 80% -10%, rgba(255,120,20,.12), transparent 60%), var(--bg); color: var(--text); font-family: Cairo, sans-serif; min-height: 100vh; }
+html { scrollbar-color: rgba(47,180,255,.4) transparent; }
+body { margin: 0; background: radial-gradient(1100px 600px at 85% -10%, rgba(47,180,255,.13), transparent 60%), radial-gradient(800px 500px at -10% 110%, rgba(22,99,214,.12), transparent 60%), var(--bg);
+  color: var(--text); font-family: Cairo, sans-serif; min-height: 100vh; }
 .hidden { display: none !important; }
-header { display: flex; align-items: center; gap: 14px; padding: 18px 28px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(10,11,14,.85); backdrop-filter: blur(10px); z-index: 5; }
-header img { width: 44px; height: 44px; }
-header h1 { margin: 0; font-size: 24px; font-weight: 900; }
-header .sub { color: var(--muted); font-size: 13px; }
-header .grow { flex: 1; }
-.btn { font: inherit; font-weight: 700; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); padding: 9px 16px; cursor: pointer; }
-.btn.primary { background: linear-gradient(180deg, #ffb347, #ff7a12); color: #1a0d00; border: 0; }
-main { max-width: 1280px; margin: 0 auto; padding: 24px 28px 60px; }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 26px; }
-.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
-.kpi .l { color: var(--muted); font-size: 13px; font-weight: 700; }
-.kpi .v { font-size: 34px; font-weight: 900; line-height: 1.3; }
-.kpi .v.live { color: var(--green); }
-h2 { font-size: 19px; font-weight: 900; margin: 30px 0 12px; display: flex; align-items: center; gap: 10px; }
-h2 .count { font-size: 13px; color: var(--muted); background: var(--panel2); padding: 2px 10px; border-radius: 999px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+button { font: inherit; }
+.btn { font-weight: 800; border-radius: 12px; border: 1px solid var(--line2); background: var(--panel2); color: var(--text); padding: 9px 16px; cursor: pointer; transition: all .15s; white-space: nowrap; }
+.btn:hover { border-color: rgba(47,180,255,.5); background: var(--panel3); }
+.btn.primary { background: linear-gradient(135deg, #8fe3ff, #2fb4ff 55%, #1663d6); color: #031424; border: 0; box-shadow: 0 8px 22px -10px rgba(47,180,255,.9); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.s { padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+.btn.ok { background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.45); color: #4ade80; }
+.btn.no { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.4); color: #f87171; }
+.btn.ghost { background: transparent; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.muted { color: var(--muted); }
+
+/* ---------- sign-in ---------- */
+.gate { max-width: 440px; margin: 13vh auto; text-align: center; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line2); border-radius: 26px; padding: 40px 32px;
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(47,180,255,.08); }
+.gate img { width: 100px; filter: drop-shadow(0 8px 24px rgba(47,180,255,.5)); }
+.gate h1 { font-size: 27px; margin: 12px 0 4px; font-weight: 900; }
+.gate p { color: var(--muted); margin: 0 0 24px; }
+.err { color: #f87171; margin-top: 14px; font-weight: 700; }
+
+/* ---------- layout ---------- */
+.shell { display: flex; min-height: 100vh; }
+aside { width: 236px; flex: none; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 4px; padding: 18px 12px;
+  background: linear-gradient(180deg, #0c1018, #07090e); border-inline-end: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; }
+.brand img { width: 44px; filter: drop-shadow(0 4px 14px rgba(47,180,255,.5)); }
+.brand b { font-size: 20px; font-weight: 900; letter-spacing: .04em; display: block; line-height: 1.1; }
+.brand small { color: var(--muted); font-size: 12px; font-weight: 700; }
+.nav { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 13px; border: 1px solid transparent; background: none; color: #aab4c2; font-weight: 800; font-size: 15px;
+  cursor: pointer; text-align: start; width: 100%; }
+.nav i { font-style: normal; font-size: 18px; width: 22px; text-align: center; }
+.nav:hover { background: rgba(255,255,255,.04); color: #fff; }
+.nav.on { color: #fff; background: linear-gradient(90deg, rgba(47,180,255,.22), rgba(47,180,255,.05)); border-color: rgba(47,180,255,.4); }
+.nav .badge { margin-inline-start: auto; min-width: 24px; padding: 1px 8px; border-radius: 999px; background: var(--red); color: #fff; font-size: 12px; text-align: center; box-shadow: 0 0 12px rgba(239,68,68,.6); }
+.nav .badge:empty, .nav .badge[data-n="0"] { display: none; }
+.side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 6px 0; border-top: 1px solid var(--line); }
+.side-foot .who { font-size: 12px; color: var(--muted); direction: ltr; text-align: start; overflow: hidden; text-overflow: ellipsis; }
+.content { flex: 1; min-width: 0; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 16px 28px; background: rgba(7,9,13,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top h1 { margin: 0; font-size: 23px; font-weight: 900; }
+.top .upd { color: var(--muted); font-size: 13px; }
+.top .grow { flex: 1; }
+main { max-width: 1320px; margin: 0 auto; padding: 24px 28px 70px; }
+.page { animation: pin .3s ease; }
+@keyframes pin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- blocks ---------- */
+.grid { display: grid; gap: 14px; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 18px; }
+.kpi { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.kpi::after { content: ''; position: absolute; inset-inline-end: -30px; top: -30px; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(var(--glow, rgba(47,180,255,.18)), transparent 70%); }
+.kpi .l { color: var(--muted); font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.kpi .v { font-size: 30px; font-weight: 900; line-height: 1.35; }
+.kpi .h { color: var(--muted); font-size: 12.5px; font-weight: 700; }
+.kpi.blue .v { color: var(--blue2); }
+.kpi.green { --glow: rgba(34,197,94,.2); } .kpi.green .v { color: #4ade80; }
+.kpi.red { --glow: rgba(239,68,68,.22); } .kpi.red .v { color: #f87171; }
+.kpi.gold { --glow: rgba(255,196,67,.2); } .kpi.gold .v { color: var(--gold); }
+.kpi.click { cursor: pointer; } .kpi.click:hover { border-color: rgba(47,180,255,.45); }
+.panel { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; margin-bottom: 18px; }
+.panel-h { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.panel-h h2 { margin: 0; font-size: 18px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+.panel-h .grow { flex: 1; }
+.count { font-size: 12.5px; color: var(--blue2); background: rgba(47,180,255,.12); border: 1px solid rgba(47,180,255,.3); padding: 1px 10px; border-radius: 999px; }
+.two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
+.two > .panel { margin-bottom: 0; }
+@media (max-width: 1100px) { .two { grid-template-columns: 1fr; } }
+
+/* game cards */
+.games { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 18px; }
+.gcard { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); }
+.gcard img { width: 74px; height: 74px; border-radius: 16px; object-fit: cover; flex: none; box-shadow: 0 6px 18px rgba(0,0,0,.5); background: var(--panel3); }
+.gcard b { font-size: 16px; font-weight: 900; display: block; }
+.gcard .gl { display: flex; gap: 14px; margin-top: 4px; flex-wrap: wrap; font-size: 13px; color: var(--muted); font-weight: 700; }
+.gcard .gl span b { display: inline; font-size: 18px; color: var(--text); }
+
+/* tables */
+.tablewrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--line); }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th { text-align: start; color: var(--muted); font-weight: 700; font-size: 12.5px; padding: 11px 14px; background: var(--panel2); white-space: nowrap; }
-td { padding: 11px 14px; border-top: 1px solid var(--line); white-space: nowrap; }
+th { text-align: start; color: var(--muted); font-weight: 800; font-size: 12.5px; padding: 11px 14px; background: var(--panel3); white-space: nowrap; }
+td { padding: 11px 14px; border-top: 1px solid var(--line); white-space: nowrap; vertical-align: middle; }
+tbody tr:hover td { background: rgba(47,180,255,.04); }
 tr.click { cursor: pointer; }
-tr.click:hover td { background: rgba(255,255,255,.03); }
+.empty { padding: 30px; text-align: center; color: var(--muted); font-weight: 700; }
 .user { font-weight: 800; direction: ltr; unicode-bidi: isolate; }
+.acct b { display: block; font-weight: 800; }
+.acct small { display: block; color: var(--muted); font-size: 12px; direction: ltr; text-align: start; }
+.copy { cursor: pointer; border-bottom: 1px dashed rgba(143,227,255,.4); }
+.copy:hover { color: var(--blue2); }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #4b5563; margin-inline-end: 7px; }
 .dot.on { background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 1.6s infinite; }
 @keyframes pulse { 50% { opacity: .45; } }
-.tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
 .tag.good { background: rgba(34,197,94,.15); color: #4ade80; }
 .tag.mid { background: rgba(234,179,8,.15); color: #facc15; }
 .tag.low { background: rgba(239,68,68,.15); color: #f87171; }
 .tag.gray { background: rgba(255,255,255,.07); color: var(--muted); }
-.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
-.muted { color: var(--muted); }
-.empty { padding: 26px; text-align: center; color: var(--muted); }
-.tabs { display: flex; gap: 8px; margin: 6px 0 4px; flex-wrap: wrap; }
-.filters { display: flex; gap: 10px; margin: 0 0 10px; flex-wrap: wrap; }
-.search { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: var(--panel2); color: var(--text); border: 1px solid var(--line); min-width: 170px; }
-.tabs .btn.on { border-color: var(--ember); color: var(--ember2); }
-.gate { max-width: 440px; margin: 12vh auto; text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 36px 30px; }
-.gate img { width: 96px; }
-.gate h1 { font-size: 26px; margin: 10px 0 4px; }
-.gate p { color: var(--muted); margin: 0 0 22px; }
-.err { color: #f87171; margin-top: 14px; font-weight: 700; }
-.modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 20; padding: 20px; }
-.modal .box { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; width: min(900px, 100%); max-height: 88vh; overflow: auto; padding: 22px; }
-.modal h3 { margin: 0 0 4px; font-size: 22px; }
-.chart { width: 100%; height: 220px; margin: 12px 0 18px; }
-.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); }
-.legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-inline-end: 6px; vertical-align: middle; }
-@media (max-width: 760px) { main { padding: 16px; } .tablewrap { overflow-x: auto; } }
-.tablewrap { overflow-x: auto; }
-.subbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 14px; }
-.kpi.alert .v { color: var(--ember2); }
-.act { display: flex; gap: 6px; flex-wrap: wrap; }
-.btn.s { padding: 5px 11px; font-size: 13px; border-radius: 10px; }
-.btn.ok { background: rgba(34,197,94,.15); border-color: rgba(34,197,94,.4); color: #4ade80; }
-.btn.no { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.35); color: #f87171; }
-.cfg { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; padding: 16px; }
-.cfg label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); font-weight: 700; }
-.cfg input, .cfg select { font: inherit; font-size: 15px; padding: 9px 12px; border-radius: 10px; background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
-.cfg .row { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; }
-.saved { color: #4ade80; font-weight: 800; }
-details.card > summary { cursor: pointer; padding: 14px 16px; font-weight: 800; }
+.tag.blue { background: rgba(47,180,255,.15); color: var(--blue2); }
+.gtag { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; }
+.gtag img { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; }
+.act { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.act select { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 9px; background: var(--panel3); color: var(--text); border: 1px solid var(--line2); }
+
+/* filters */
+.filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.search, .filters select { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 11px; background: var(--panel3); color: var(--text); border: 1px solid var(--line2); min-width: 160px; color-scheme: dark; }
+.search:focus, .filters select:focus { outline: none; border-color: var(--blue); }
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 13px; background: rgba(0,0,0,.35); border: 1px solid var(--line); flex-wrap: wrap; }
+.seg button { font-weight: 800; font-size: 13px; padding: 7px 14px; border-radius: 10px; border: 0; cursor: pointer; background: transparent; color: #aab4c2; }
+.seg button.on { background: linear-gradient(135deg, #8fe3ff, #2fb4ff); color: #031424; }
+
+/* chart */
+.chart { width: 100%; height: 230px; display: block; }
+.chart .bar { fill: url(#barG); transition: opacity .15s; }
+.chart .bar:hover { opacity: .75; }
+.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 12px; height: 4px; border-radius: 2px; margin-inline-end: 6px; vertical-align: middle; }
+
+/* lists */
+.list { display: flex; flex-direction: column; gap: 8px; }
+.li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 13px; background: rgba(255,255,255,.025); border: 1px solid var(--line); }
+.li .grow { flex: 1; min-width: 0; }
+.li .grow b { display: block; font-weight: 800; overflow: hidden; text-overflow: ellipsis; }
+.li .grow small { color: var(--muted); font-size: 12px; direction: ltr; display: block; text-align: start; overflow: hidden; text-overflow: ellipsis; }
+
+/* settings forms */
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.form label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); font-weight: 800; }
+.form input, .form select { font: inherit; font-size: 15px; font-weight: 700; padding: 10px 13px; border-radius: 12px; background: var(--panel3); color: var(--text); border: 1px solid var(--line2); color-scheme: dark; }
+.form input:focus, .form select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,180,255,.15); }
+.form .row { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.linkrow { display: grid; grid-template-columns: 150px 1fr auto; gap: 10px; align-items: center; margin-bottom: 8px; }
+.linkrow code { direction: ltr; text-align: left; padding: 9px 12px; border-radius: 10px; background: rgba(0,0,0,.45); border: 1px dashed rgba(47,180,255,.4); color: var(--blue2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.warn { padding: 12px 14px; border-radius: 13px; background: rgba(255,196,67,.08); border: 1px solid rgba(255,196,67,.35); color: #ffe08a; font-weight: 700; margin-bottom: 14px; }
+
+/* modal + toast */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.65); backdrop-filter: blur(4px); display: grid; place-items: center; z-index: 30; padding: 20px; }
+.modal .box { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line2); border-radius: 22px; width: min(900px, 100%); max-height: 88vh; overflow: auto; padding: 22px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.8); animation: pin .2s ease; }
+.modal .box.small { width: min(460px, 100%); }
+.modal h3 { margin: 0 0 6px; font-size: 21px; font-weight: 900; }
+.modal p { color: #c6cfdb; line-height: 1.8; margin: 6px 0 16px; white-space: pre-line; }
+.modal input { width: 100%; font: inherit; font-size: 15px; padding: 10px 13px; border-radius: 12px; background: var(--panel3); color: var(--text); border: 1px solid var(--line2); margin-bottom: 14px; }
+.modal .foot { display: flex; gap: 10px; justify-content: flex-end; }
+.toasts { position: fixed; bottom: 20px; left: 20px; z-index: 40; display: flex; flex-direction: column; gap: 8px; }
+.toast { padding: 12px 16px; border-radius: 13px; background: #0f1a28; border: 1px solid rgba(47,180,255,.45); box-shadow: 0 12px 30px rgba(0,0,0,.6); font-weight: 800; animation: pin .2s ease; max-width: 360px; }
+.toast.err { border-color: rgba(239,68,68,.5); color: #fca5a5; }
+.toast.ok { border-color: rgba(34,197,94,.5); color: #86efac; }
+
+@media (max-width: 860px) {
+  aside { position: fixed; bottom: 0; top: auto; height: auto; width: 100%; flex-direction: row; z-index: 20; padding: 6px; overflow-x: auto; border-inline-end: 0; border-top: 1px solid var(--line); }
+  .brand, .side-foot { display: none; }
+  .nav { flex-direction: column; gap: 2px; font-size: 11px; padding: 6px 10px; min-width: 70px; text-align: center; }
+  .nav .badge { position: absolute; margin: 0; }
+  main { padding: 16px 14px 100px; }
+  .top { padding: 12px 14px; }
+  .linkrow { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -87,118 +185,178 @@ details.card > summary { cursor: pointer; padding: 14px 16px; font-weight: 800; 
   <div id="gateErr" class="err hidden"></div>
 </div>
 
-<div id="app" class="hidden">
-  <header>
-    <img src="icon.png" alt="" />
-    <div><h1>IRON</h1><div class="sub">لوحة التحكم · <span id="updated"></span></div></div>
-    <div class="grow"></div>
-    <button id="refresh" class="btn">تحديث</button>
-    <button id="signout" class="btn">خروج</button>
-  </header>
-  <main>
-    <h2>المبيعات والاشتراكات</h2>
-    <div class="subbar">
-      <div class="kpi alert"><div class="l">طلبات دفع مستنية</div><div class="v num" id="kPending">0</div></div>
-      <div class="kpi"><div class="l">اشتراكات شغالة</div><div class="v live num" id="kSubs">0</div></div>
-      <div class="kpi"><div class="l">هتخلص خلال 3 أيام</div><div class="v num" id="kSoon">0</div></div>
-      <div class="kpi"><div class="l">دخل الشهر ده</div><div class="v num" id="kMonth">0</div></div>
-      <div class="kpi"><div class="l">الدخل كله</div><div class="v num" id="kTotal">0</div></div>
+<div id="app" class="shell hidden">
+  <aside>
+    <div class="brand"><img src="icon.png" alt="" /><div><b>IRON</b><small>لوحة التحكم</small></div></div>
+    <button class="nav on" data-p="home"><i>🏠</i>الرئيسية</button>
+    <button class="nav" data-p="pending"><i>🧾</i>طلبات الدفع<span class="badge" id="bPending"></span></button>
+    <button class="nav" data-p="subs"><i>👥</i>المشتركين</button>
+    <button class="nav" data-p="money"><i>💰</i>المدفوعات</button>
+    <button class="nav" data-p="streamers"><i>📡</i>الستريمرز<span class="badge" id="bLive" style="background:var(--green);box-shadow:0 0 12px rgba(34,197,94,.6)"></span></button>
+    <button class="nav" data-p="settings"><i>⚙️</i>الإعدادات</button>
+    <div class="side-foot"><div class="who" id="who"></div><button id="signout" class="btn s">خروج</button></div>
+  </aside>
+
+  <div class="content">
+    <div class="top">
+      <h1 id="pageTitle">الرئيسية</h1><span class="upd" id="updated"></span>
+      <div class="grow"></div>
+      <button id="sound" class="btn s" title="صوت تنبيه لما يجي طلب دفع جديد">🔔 التنبيه شغّال</button>
+      <button id="refresh" class="btn s">↻ تحديث</button>
     </div>
-    <div class="subbar" id="gameCards"></div>
+    <main>
+      <!-- ================= home ================= -->
+      <section class="page" id="p-home">
+        <div id="cfgWarn" class="warn hidden">⚠️ أرقام الدفع لسه متكتبتش، فالناس مش هتعرف تدفع. اكتبها من <a href="#" data-go="settings" style="color:var(--gold)">الإعدادات</a>.</div>
+        <div class="grid kpis">
+          <div class="kpi red click" data-go="pending"><div class="l">🧾 طلبات مستنية</div><div class="v num" id="kPending">0</div><div class="h">دوس عشان تراجعها</div></div>
+          <div class="kpi green click" data-go="subs"><div class="l">✅ اشتراكات شغالة</div><div class="v num" id="kSubs">0</div><div class="h" id="kSubsH"></div></div>
+          <div class="kpi gold"><div class="l">💰 دخل الشهر ده</div><div class="v num" id="kMonth">0</div><div class="h" id="kMonthH"></div></div>
+          <div class="kpi blue"><div class="l">📈 الدخل كله</div><div class="v num" id="kTotal">0</div><div class="h" id="kTotalH"></div></div>
+          <div class="kpi click" data-go="streamers"><div class="l">📡 لايف دلوقتي</div><div class="v num" id="kLive">0</div><div class="h" id="kLiveH"></div></div>
+        </div>
+        <div class="grid games" id="gameCards"></div>
+        <div class="two">
+          <div class="panel">
+            <div class="panel-h"><h2>📊 الدخل آخر 30 يوم</h2><div class="grow"></div><div class="seg" id="curSeg"><button class="on" data-c="EGP">جنيه</button><button data-c="USD">دولار</button></div></div>
+            <svg id="revChart" class="chart"></svg>
+            <div class="legend"><span id="revSum"></span></div>
+          </div>
+          <div class="panel">
+            <div class="panel-h"><h2>⏳ هتخلص خلال 3 أيام</h2><span class="count" id="cSoon">0</span></div>
+            <div class="list" id="soonList"></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <div class="panel-h"><h2>🔴 لايف دلوقتي</h2><span class="count" id="cLive">0</span></div>
+          <div class="tablewrap"><table>
+            <thead><tr><th>الستريمر</th><th>اللعبة</th><th>بقاله</th><th>مشاهدين دلوقتي</th><th>أعلى مشاهدين</th><th>لايكات</th><th>كومنتات</th></tr></thead>
+            <tbody id="tLive"></tbody></table></div>
+        </div>
+      </section>
 
-    <h2>طلبات الدفع المستنية <span class="count" id="cPending">0</span></h2>
-    <div class="card tablewrap"><table>
-      <thead><tr><th>الحساب</th><th>اللعبة</th><th>الطريقة</th><th>بعت من</th><th>رقم العملية</th><th>المبلغ</th><th>الوقت</th><th>الجهاز</th><th></th></tr></thead>
-      <tbody id="tPending"></tbody></table></div>
+      <!-- ================= pending payments ================= -->
+      <section class="page hidden" id="p-pending">
+        <div class="panel">
+          <div class="panel-h"><h2>🧾 طلبات الدفع المستنية</h2><span class="count" id="cPending">0</span><div class="grow"></div>
+            <span class="muted" style="font-size:13px;font-weight:700">اتأكد إن الفلوس وصلت قبل ما تفعّل</span></div>
+          <div class="tablewrap"><table>
+            <thead><tr><th>الحساب</th><th>اللعبة</th><th>الطريقة</th><th>بعت من</th><th>رقم العملية</th><th>المبلغ</th><th>الوقت</th><th>الجهاز</th><th>المدة</th><th></th></tr></thead>
+            <tbody id="tPending"></tbody></table></div>
+        </div>
+      </section>
 
-    <h2>المشتركين <span class="count" id="cSubs">0</span></h2>
-    <div class="filters">
-      <input id="subSearch" class="search" type="search" placeholder="دوّر بالاسم أو الإيميل" />
-      <select id="subGame" class="search"></select>
-      <select id="subState" class="search"><option value="all">الكل</option><option value="on">شغّال</option><option value="soon">قرّب يخلص</option><option value="off">خلص</option></select>
-    </div>
-    <div class="card tablewrap"><table>
-      <thead><tr><th>الحساب</th><th>اللعبة</th><th>الحالة</th><th>ينتهي</th><th>الباقي</th><th>الجهاز</th><th></th></tr></thead>
-      <tbody id="tSubs"></tbody></table></div>
+      <!-- ================= subscribers ================= -->
+      <section class="page hidden" id="p-subs">
+        <div class="panel">
+          <div class="panel-h"><h2>👥 المشتركين</h2><span class="count" id="cSubs">0</span><div class="grow"></div><button class="btn s" id="csvSubs">⬇ تحميل Excel</button></div>
+          <div class="filters" style="margin-bottom:12px">
+            <input id="subSearch" class="search" type="search" placeholder="دوّر بالاسم أو الإيميل" />
+            <select id="subGame"></select>
+            <div class="seg" id="subState"><button class="on" data-v="all">الكل</button><button data-v="on">شغّال</button><button data-v="soon">قرّب يخلص</button><button data-v="off">خلص</button></div>
+          </div>
+          <div class="tablewrap"><table>
+            <thead><tr><th>الحساب</th><th>اللعبة</th><th>الحالة</th><th>ينتهي</th><th>الباقي</th><th>الجهاز</th><th></th></tr></thead>
+            <tbody id="tSubs"></tbody></table></div>
+        </div>
+      </section>
 
-    <h2>سجل المدفوعات <span class="count" id="cHist">0</span></h2>
-    <div class="filters">
-      <select id="histState" class="search"><option value="all">الكل</option><option value="approved">اتفعّلت</option><option value="rejected">اترفضت</option></select>
-    </div>
-    <div class="card tablewrap"><table>
-      <thead><tr><th>الحساب</th><th>اللعبة</th><th>الطريقة</th><th>بعت من</th><th>المبلغ</th><th>الحالة</th><th>اتقرر</th></tr></thead>
-      <tbody id="tHist"></tbody></table></div>
+      <!-- ================= payments history ================= -->
+      <section class="page hidden" id="p-money">
+        <div class="grid kpis" id="moneyKpis"></div>
+        <div class="panel">
+          <div class="panel-h"><h2>💰 سجل المدفوعات</h2><span class="count" id="cHist">0</span><div class="grow"></div><button class="btn s" id="csvPay">⬇ تحميل Excel</button></div>
+          <div class="filters" style="margin-bottom:12px">
+            <input id="histSearch" class="search" type="search" placeholder="دوّر بالاسم أو الإيميل أو الرقم" />
+            <select id="histGame"></select>
+            <select id="histMethod"><option value="all">كل الطرق</option><option value="orange">أورنج كاش</option><option value="instapay">إنستا باي</option><option value="paypal">باي بال</option></select>
+            <div class="seg" id="histState"><button class="on" data-v="all">الكل</button><button data-v="approved">اتفعّلت</button><button data-v="rejected">اترفضت</button></div>
+          </div>
+          <div class="tablewrap"><table>
+            <thead><tr><th>الحساب</th><th>اللعبة</th><th>الطريقة</th><th>بعت من</th><th>رقم العملية</th><th>المبلغ</th><th>الحالة</th><th>اتقرر</th></tr></thead>
+            <tbody id="tHist"></tbody></table></div>
+        </div>
+      </section>
 
-    <details class="card" style="margin-top:14px">
-      <summary>تفعيل يدوي لحد (هدية / تجربة)</summary>
-      <div class="cfg">
-        <label>الحساب<select id="giftUser"></select></label>
-        <label>اللعبة<select id="giftGame"></select></label>
-        <label>عدد الأيام<input id="giftDays" type="number" min="1" max="365" value="30" /></label>
-        <div class="row"><button id="giftBtn" class="btn primary">فعّل</button><span id="giftMsg" class="saved"></span></div>
-      </div>
-    </details>
+      <!-- ================= streamers ================= -->
+      <section class="page hidden" id="p-streamers">
+        <div class="grid kpis">
+          <div class="kpi green"><div class="l">لايف دلوقتي</div><div class="v num" id="kLive2">0</div></div>
+          <div class="kpi"><div class="l">مشاهدين لايف دلوقتي</div><div class="v num" id="kViewers">0</div></div>
+          <div class="kpi blue"><div class="l">كل اللي سطّبوا البرنامج</div><div class="v num" id="kInstalls">0</div></div>
+          <div class="kpi"><div class="l">ربطوا يوزر نيم</div><div class="v num" id="kLinked">0</div></div>
+          <div class="kpi"><div class="l">فاتحين البرنامج دلوقتي</div><div class="v num" id="kOnline">0</div></div>
+          <div class="kpi"><div class="l">لايفات آخر 7 أيام</div><div class="v num" id="kWeek">0</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><div class="seg" id="stTabs"><button class="on" data-v="users">المستخدمين</button><button data-v="rank">ترتيب الريتش</button><button data-v="sessions">كل اللايفات</button></div><div class="grow"></div>
+            <input id="userSearch" class="search" type="search" placeholder="دوّر باليوزر أو الإيميل" /></div>
+          <div id="st-users">
+            <div class="seg" id="userTabs" style="margin-bottom:12px"><button class="on" data-f="all">الكل</button><button data-f="live">لايف دلوقتي</button><button data-f="linked">ربطوا يوزر</button><button data-f="unlinked">مربطوش</button><button data-f="paid">مشتركين</button></div>
+            <div class="tablewrap"><table>
+              <thead><tr><th>الستريمر</th><th>الحالة</th><th>اليوزر</th><th>لايفات</th><th>متوسط المشاهدين</th><th>آخر لايف</th><th>آخر ظهور</th><th>النسخة</th><th>الاشتراك</th></tr></thead>
+              <tbody id="tUsers"></tbody></table></div>
+          </div>
+          <div id="st-rank" class="hidden"><div class="tablewrap"><table>
+            <thead><tr><th>#</th><th>الستريمر</th><th>لايفات</th><th>متوسط المشاهدين</th><th>أعلى مشاهدين</th><th>تفاعل لكل مشاهد</th><th>الريتش</th></tr></thead>
+            <tbody id="tRank"></tbody></table></div></div>
+          <div id="st-sessions" class="hidden"><div class="tablewrap"><table>
+            <thead><tr><th>الستريمر</th><th>اللعبة</th><th>البداية</th><th>المدة</th><th>متوسط</th><th>أعلى</th><th>لايكات</th><th>كومنتات</th><th>شير</th><th>فولو</th><th>الريتش</th></tr></thead>
+            <tbody id="tSessions"></tbody></table></div></div>
+        </div>
+      </section>
 
-    <details class="card" style="margin-top:14px" id="cfgBox">
-      <summary>إعدادات الدفع (الأسعار والأرقام اللي الناس بتحوّل عليها)</summary>
-      <div class="cfg" id="cfgPrices"></div>
-      <div class="cfg">
-        <label>رقم أورنج كاش<input id="cfgOrange" type="text" dir="ltr" /></label>
-        <label>إنستا باي (العنوان أو الرقم)<input id="cfgInsta" type="text" dir="ltr" /></label>
-        <label>باي بال (الإيميل أو لينك paypal.me)<input id="cfgPaypal" type="text" dir="ltr" /></label>
-        <label>رقم أو لينك للتواصل (واتساب مثلاً)<input id="cfgContact" type="text" dir="ltr" /></label>
-        <div class="row"><button id="cfgSave" class="btn primary">حفظ</button><span id="cfgMsg" class="saved"></span></div>
-      </div>
-    </details>
-
-    <h2 style="margin-top:40px">الإحصائيات</h2>
-    <div class="kpis">
-      <div class="kpi"><div class="l">لايف دلوقتي</div><div class="v live num" id="kLive">0</div></div>
-      <div class="kpi"><div class="l">مشاهدين لايف دلوقتي</div><div class="v num" id="kViewers">0</div></div>
-      <div class="kpi"><div class="l">كل اللي سطّبوا البرنامج</div><div class="v num" id="kInstalls">0</div></div>
-      <div class="kpi"><div class="l">ربطوا يوزر نيم</div><div class="v num" id="kLinked">0</div></div>
-      <div class="kpi"><div class="l">فاتحين البرنامج دلوقتي</div><div class="v num" id="kOnline">0</div></div>
-      <div class="kpi"><div class="l">لايفات آخر 7 أيام</div><div class="v num" id="kWeek">0</div></div>
-    </div>
-
-    <h2>لايف دلوقتي <span class="count" id="cLive">0</span></h2>
-    <div class="card tablewrap"><table>
-      <thead><tr><th>الستريمر</th><th>اللعبة</th><th>بقاله</th><th>مشاهدين دلوقتي</th><th>أعلى مشاهدين</th><th>لايكات</th><th>كومنتات</th></tr></thead>
-      <tbody id="tLive"></tbody></table></div>
-
-    <h2>المستخدمين <span class="count" id="cUsers">0</span></h2>
-    <div class="tabs" id="userTabs">
-      <button class="btn on" data-f="all">الكل</button>
-      <button class="btn" data-f="linked">ربطوا يوزر</button>
-      <button class="btn" data-f="unlinked">مربطوش</button>
-      <button class="btn" data-f="live">لايف دلوقتي</button>
-      <button class="btn" data-f="off">مش لايف</button>
-    </div>
-    <div class="card tablewrap"><table>
-      <thead><tr><th>الستريمر</th><th>الحالة</th><th>اليوزر</th><th>عدد اللايفات</th><th>متوسط المشاهدين</th><th>آخر لايف</th><th>آخر ظهور</th><th>نسخة البرنامج</th><th>الاشتراك</th></tr></thead>
-      <tbody id="tUsers"></tbody></table></div>
-
-    <h2>ترتيب الستريمرز بالريتش</h2>
-    <div class="card tablewrap"><table>
-      <thead><tr><th>#</th><th>الستريمر</th><th>لايفات</th><th>متوسط المشاهدين</th><th>أعلى مشاهدين</th><th>تفاعل لكل مشاهد</th><th>الريتش</th></tr></thead>
-      <tbody id="tRank"></tbody></table></div>
-
-    <h2>كل اللايفات <span class="count" id="cSessions">0</span></h2>
-    <div class="card tablewrap"><table>
-      <thead><tr><th>الستريمر</th><th>اللعبة</th><th>البداية</th><th>المدة</th><th>متوسط مشاهدين</th><th>أعلى مشاهدين</th><th>لايكات</th><th>كومنتات</th><th>شير</th><th>فولو</th><th>الريتش</th></tr></thead>
-      <tbody id="tSessions"></tbody></table></div>
-  </main>
+      <!-- ================= settings ================= -->
+      <section class="page hidden" id="p-settings">
+        <div class="panel">
+          <div class="panel-h"><h2>💳 أرقام الدفع</h2><span class="muted" style="font-size:13px;font-weight:700">اللي الناس بتحوّل عليها، بتظهر لهم في البرنامج</span></div>
+          <div class="form">
+            <label>رقم أورنج كاش<input id="cfgOrange" type="text" dir="ltr" /></label>
+            <label>إنستا باي (العنوان أو الرقم)<input id="cfgInsta" type="text" dir="ltr" /></label>
+            <label>باي بال (الإيميل أو لينك paypal.me)<input id="cfgPaypal" type="text" dir="ltr" /></label>
+            <label>رقم أو لينك للتواصل (واتساب مثلاً)<input id="cfgContact" type="text" dir="ltr" /></label>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><h2>🏷️ الأسعار (اشتراك شهري لكل لعبة)</h2></div>
+          <div class="form" id="cfgPrices"></div>
+          <div class="form" style="margin-top:14px"><div class="row"><button id="cfgSave" class="btn primary">حفظ الأرقام والأسعار</button></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><h2>🎁 تفعيل يدوي (هدية / تجربة)</h2></div>
+          <div class="form">
+            <label>الحساب<select id="giftUser"></select></label>
+            <label>اللعبة<select id="giftGame"></select></label>
+            <label>عدد الأيام<input id="giftDays" type="number" min="1" max="365" value="30" /></label>
+            <div class="row"><button id="giftBtn" class="btn primary">فعّل</button></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><h2>🔗 لينكات</h2></div>
+          <div id="links"></div>
+        </div>
+      </section>
+    </main>
+  </div>
 </div>
 
+<!-- one streamer -->
 <div id="detail" class="modal hidden"><div class="box">
-  <div style="display:flex;align-items:center;gap:10px"><h3 id="dTitle" class="user"></h3><div class="grow" style="flex:1"></div><button class="btn" id="dClose">قفل</button></div>
+  <div style="display:flex;align-items:center;gap:10px"><h3 id="dTitle" class="user"></h3><div style="flex:1"></div><button class="btn s" id="dClose">قفل</button></div>
   <div class="muted" id="dSub"></div>
   <svg id="dChart" class="chart"></svg>
-  <div class="legend"><span><i style="background:#ff8a1f"></i>متوسط المشاهدين</span><span><i style="background:#60a5fa"></i>أعلى مشاهدين</span></div>
+  <div class="legend"><span><i style="background:#2fb4ff"></i>متوسط المشاهدين</span><span><i style="background:#ffc443"></i>أعلى مشاهدين</span></div>
   <div class="tablewrap" style="margin-top:12px"><table>
     <thead><tr><th>البداية</th><th>اللعبة</th><th>المدة</th><th>متوسط</th><th>أعلى</th><th>لايكات</th><th>كومنتات</th><th>شير</th><th>فولو</th><th>الريتش</th></tr></thead>
     <tbody id="dRows"></tbody></table></div>
 </div></div>
+
+<!-- yes / no (and a text box when needed) -->
+<div id="ask" class="modal hidden"><div class="box small">
+  <h3 id="askT"></h3><p id="askP"></p><input id="askI" class="hidden" />
+  <div class="foot"><button class="btn" id="askNo">رجوع</button><button class="btn primary" id="askYes">تمام</button></div>
+</div></div>
+<div class="toasts" id="toasts"></div>
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -213,13 +371,26 @@ const firebaseConfig = {
   messagingSenderId: "603121835880",
   appId: "1:603121835880:web:55110b1a0e3b480d8bc0dd"
 };
-const GAME_NAMES = { anime_race: 'سباق الأنمي', tuktuk_corniche: 'التوك توك', shred_mod: 'SHRED A BILLION' };
+// the games that are sold (monthly subscription each)
+const GAMES = [
+  { id: 'tuktuk_corniche', name: 'التوك توك', egp: '750', usd: '15', img: 'https://github.com/Iron1732004/iron-games/releases/download/tuktuk-corniche-1.0.0/tuktuk_corniche.png' },
+  { id: 'shred_mod', name: 'SHRED A BILLION', egp: '650', usd: '13', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion.png' },
+];
+const OLD_GAMES = { anime_race: 'سباق الأنمي' };
+const LINKS = [
+  ['تحميل البرنامج', 'https://github.com/Iron1732004/games-hub/releases/latest'],
+  ['لوحة التحكم', 'https://iron1732004.github.io/games-hub/'],
+];
 const ONLINE_MS = 3 * 60 * 1000;
+const DAY = 864e5;
+const METHOD = { orange: 'أورنج كاش', instapay: 'إنستا باي', paypal: 'باي بال', wallet: 'محفظة' };
+const TITLES = { home: 'الرئيسية', pending: 'طلبات الدفع', subs: 'المشتركين', money: 'المدفوعات', streamers: 'الستريمرز', settings: 'الإعدادات' };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
 const ts = (v) => (v && v.toDate ? v.toDate() : v ? new Date(v) : null);
@@ -234,29 +405,113 @@ const ago = (d) => {
 };
 const dur = (min) => (min >= 60 ? `${Math.floor(min / 60)}س ${min % 60}د` : `${min || 0}د`);
 const when = (d) => (d ? d.toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—');
-const game = (id) => GAME_NAMES[id] || id || '—';
+const dateAr = (ms) => (ms ? new Date(ms).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+const left = (ms) => Math.ceil((Number(ms || 0) - Date.now()) / DAY);
+const gameOf = (id) => GAMES.find((g) => g.id === id);
+const gameName = (id) => (gameOf(id) || { name: OLD_GAMES[id] || id || '—' }).name;
+const gtag = (id) => { const g = gameOf(id); return `<span class="gtag">${g ? `<img src="${esc(g.img)}" alt="" onerror="this.remove()">` : ''}${esc(gameName(id))}</span>`; };
 const name = (u) => (u ? '@' + u : '<span class="muted">مربطش يوزر</span>');
+const copyable = (v) => (v ? `<span class="copy num" data-copy="${esc(v)}" title="دوس عشان تنسخ">${esc(v)}</span>` : '—');
+const acct = (o) => `<div class="acct"><b>${esc(o.name || '—')}</b><small>${o.email ? copyable(o.email) : esc(o.uid || '')}</small></div>`;
 
-let installs = [], sessions = [], subs = [], payments = [], userFilter = 'all', median = 0;
-const DAY = 864e5;
+let installs = [], sessions = [], subs = [], payments = [], median = 0, cfg = {}, cfgLoaded = false;
+let page = 'home', userFilter = 'all', stTab = 'users', subState = 'all', histState = 'all', cur = 'EGP';
+let knownPending = null; // ids of the pending payments already seen (for the new-request alert)
+let soundOn = localStorage.getItem('iron_dash_sound') !== '0';
 
+// ---------- little helpers: toast, ask, csv, sound ----------
+function toast(text, kind = '') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + kind;
+  t.textContent = text;
+  $('#toasts').appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+function ask(title, text, { input = null, yes = 'تمام' } = {}) {
+  return new Promise((res) => {
+    $('#askT').textContent = title;
+    $('#askP').textContent = text || '';
+    const i = $('#askI');
+    i.classList.toggle('hidden', input === null);
+    i.value = input || '';
+    $('#askYes').textContent = yes;
+    $('#ask').classList.remove('hidden');
+    if (input !== null) setTimeout(() => i.focus(), 50);
+    const done = (v) => { $('#ask').classList.add('hidden'); $('#askYes').onclick = $('#askNo').onclick = null; res(v); };
+    $('#askYes').onclick = () => done(input === null ? true : i.value);
+    $('#askNo').onclick = () => done(input === null ? false : null);
+  });
+}
+function csv(file, head, rows) {
+  const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const text = '﻿' + [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+  a.download = file;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function beep() {
+  if (!soundOn) return;
+  try {
+    const c = new AudioContext();
+    [0, 0.18].forEach((t, k) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.frequency.value = k ? 1046 : 784;
+      g.gain.setValueAtTime(0.0001, c.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.25, c.currentTime + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t + 0.3);
+      o.connect(g).connect(c.destination);
+      o.start(c.currentTime + t); o.stop(c.currentTime + t + 0.32);
+    });
+  } catch (e) {}
+}
+function drawSound() { $('#sound').textContent = soundOn ? '🔔 التنبيه شغّال' : '🔕 التنبيه مقفول'; }
+$('#sound').onclick = () => { soundOn = !soundOn; localStorage.setItem('iron_dash_sound', soundOn ? '1' : '0'); drawSound(); if (soundOn) beep(); };
+drawSound();
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { e.stopPropagation(); navigator.clipboard.writeText(c.dataset.copy).then(() => toast('اتنسخ ✓', 'ok')); return; }
+  const g = e.target.closest('[data-go]');
+  if (g) { e.preventDefault(); go(g.dataset.go); }
+}, true);
+
+// ---------- pages ----------
+function go(p) {
+  page = p;
+  $$('.nav').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
+  $$('.page').forEach((s) => s.classList.toggle('hidden', s.id !== 'p-' + p));
+  $('#pageTitle').textContent = TITLES[p];
+  window.scrollTo({ top: 0 });
+  if (p === 'home') drawRevenue();
+}
+$$('.nav').forEach((b) => (b.onclick = () => go(b.dataset.p)));
+function seg(id, set) {
+  $$(`#${id} button`).forEach((b) => (b.onclick = () => {
+    $$(`#${id} button`).forEach((x) => x.classList.toggle('on', x === b));
+    set(b.dataset.v || b.dataset.f || b.dataset.c);
+  }));
+}
+seg('subState', (v) => { subState = v; renderSubs(); });
+seg('histState', (v) => { histState = v; renderHist(); });
+seg('userTabs', (v) => { userFilter = v; renderUsers(); });
+seg('curSeg', (v) => { cur = v; drawRevenue(); });
+seg('stTabs', (v) => { stTab = v; ['users', 'rank', 'sessions'].forEach((k) => $('#st-' + k).classList.toggle('hidden', k !== v)); });
+
+// ---------- sign in ----------
 $('#signin').onclick = async () => {
   $('#gateErr').classList.add('hidden');
   try { await signInWithPopup(auth, new GoogleAuthProvider()); }
   catch (e) {
-    // browsers that block the popup get the full-page sign-in instead
-    if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') return signInWithRedirect(auth, new GoogleAuthProvider()); $('#gateErr').textContent = 'مقدرتش أسجل الدخول: ' + (e.code || e.message); $('#gateErr').classList.remove('hidden'); }
+    if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') return signInWithRedirect(auth, new GoogleAuthProvider());
+    $('#gateErr').textContent = 'مقدرتش أسجل الدخول: ' + (e.code || e.message); $('#gateErr').classList.remove('hidden');
+  }
 };
 getRedirectResult(auth).catch(() => {});
 $('#signout').onclick = () => signOut(auth);
-$('#refresh').onclick = () => load();
+$('#refresh').onclick = () => load().then((ok) => ok && toast('اتحدّث ✓', 'ok'));
 $('#dClose').onclick = () => $('#detail').classList.add('hidden');
 $('#detail').onclick = (e) => { if (e.target.id === 'detail') $('#detail').classList.add('hidden'); };
-document.querySelectorAll('#userTabs .btn').forEach((b) => (b.onclick = () => {
-  userFilter = b.dataset.f;
-  document.querySelectorAll('#userTabs .btn').forEach((x) => x.classList.toggle('on', x === b));
-  renderUsers();
-}));
 
 let timer = null;
 onAuthStateChanged(auth, (u) => {
@@ -264,100 +519,251 @@ onAuthStateChanged(auth, (u) => {
   if (!u) { $('#app').classList.add('hidden'); $('#gate').classList.remove('hidden'); return; }
   load().then((ok) => {
     if (!ok) return;
+    $('#who').textContent = u.email || '';
     $('#gate').classList.add('hidden');
     $('#app').classList.remove('hidden');
-    timer = setInterval(load, 60000);
+    drawRevenue();
+    timer = setInterval(load, 45000);
   });
 });
 
 async function load() {
   try {
-    const [a, b] = await Promise.all([
+    const [a, b, c, p, cf] = await Promise.all([
       getDocs(collection(db, 'installs')),
       getDocs(query(collection(db, 'sessions'), orderBy('startedAt', 'desc'), limit(1000))),
+      getDocs(collection(db, 'subs')),
+      getDocs(query(collection(db, 'payments'), orderBy('createdAt', 'desc'), limit(800))),
+      getDoc(doc(db, 'config', 'pay')),
     ]);
     installs = a.docs.map((d) => ({ id: d.id, ...d.data() }));
     sessions = b.docs.map((d) => ({ id: d.id, ...d.data() }));
-    const [c, p, cfg] = await Promise.all([
-      getDocs(collection(db, 'subs')),
-      getDocs(query(collection(db, 'payments'), orderBy('createdAt', 'desc'), limit(500))),
-      getDoc(doc(db, 'config', 'pay')),
-    ]);
     subs = c.docs.map((d) => ({ uid: d.id, ...d.data() }));
     payments = p.docs.map((d) => ({ id: d.id, ...d.data() }));
-    if (!cfgLoaded) fillCfg(cfg.exists() ? cfg.data() : {});
+    cfg = cf.exists() ? cf.data() : {};
+    if (!cfgLoaded) fillCfg();
   } catch (e) {
+    if (!$('#app').classList.contains('hidden')) { toast('مقدرتش أحدّث: ' + (e.code || e.message), 'err'); return false; }
     await signOut(auth);
-    $('#gateErr').textContent = e.code === 'permission-denied' ? 'الحساب ده مش مسموح له يفتح اللوحة.' : 'حصلت مشكلة: ' + (e.code || e.message);
+    $('#gateErr').textContent = e.code === 'permission-denied' ? 'الحساب ده مش مسموح له يفتح اللوحة. ادخل بحساب hassaniron70@gmail.com.' : 'حصلت مشكلة: ' + (e.code || e.message);
     $('#gateErr').classList.remove('hidden');
     return false;
   }
+  // a new payment request: sound + message
+  const pend = payments.filter((x) => x.status === 'pending').map((x) => x.id);
+  if (knownPending) {
+    const fresh = pend.filter((id) => !knownPending.has(id));
+    if (fresh.length) { beep(); toast(`🧾 ${fresh.length} طلب دفع جديد`, 'ok'); }
+  }
+  knownPending = new Set(pend);
+  document.title = (pend.length ? `(${pend.length}) ` : '') + 'IRON — لوحة التحكم';
   render();
   return true;
 }
 
+// ---------- shared numbers ----------
+function subRows() {
+  const rows = [];
+  for (const s of subs) for (const [k, v] of Object.entries(s)) if (k.startsWith('exp_') && Number(v) > 0) rows.push({ ...s, game: k.slice(4), exp: Number(v) });
+  return rows;
+}
+function sum(list, currency) { return list.filter((p) => p.currency === currency).reduce((a, p) => a + (Number(p.amount) || 0), 0); }
+function money(list) {
+  const egp = sum(list, 'EGP'), usd = sum(list, 'USD');
+  return [egp ? fmt(egp) + ' ج' : '', usd ? '$' + fmt(usd) : ''].filter(Boolean).join(' + ') || '0';
+}
+const paidAt = (p) => Number(p.decidedAt || p.createdAt || 0);
 const isOnline = (i) => ts(i.lastSeen) && Date.now() - ts(i.lastSeen) < ONLINE_MS;
 const isLive = (i) => i.live && isOnline(i);
-const engagement = (s) => (Number(s.likes || 0) / 20 + Number(s.comments || 0) + Number(s.shares || 0) * 3 + Number(s.follows || 0) * 5);
+const engagement = (s) => Number(s.likes || 0) / 20 + Number(s.comments || 0) + Number(s.shares || 0) * 3 + Number(s.follows || 0) * 5;
 function reach(avg) {
   if (!sessions.length || !median) return '<span class="tag gray">—</span>';
   if (avg >= median * 1.5) return '<span class="tag good">ريتش قوي</span>';
   if (avg >= median * 0.7) return '<span class="tag mid">متوسط</span>';
   return '<span class="tag low">ضعيف</span>';
 }
+function subTag(uid, email) {
+  const s = subs.find((x) => (uid && x.uid === uid) || (email && x.email === email));
+  const on = s ? Object.entries(s).filter(([k, v]) => k.startsWith('exp_') && left(v) > 0).map(([k]) => gameName(k.slice(4))) : [];
+  return on.length ? `<span class="tag good">${esc(on.join('، '))}</span>` : '<span class="tag gray">مش مشترك</span>';
+}
 
 function render() {
+  $('#updated').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
   const avgs = sessions.map((s) => Number(s.avgViewers || 0)).filter((x) => x > 0).sort((x, y) => x - y);
   median = avgs.length ? avgs[Math.floor(avgs.length / 2)] : 0;
+  renderHome();
+  renderPending();
+  renderSubs();
+  renderHist();
+  renderStreamers();
+  renderGiftUsers();
+  if (page === 'home') drawRevenue();
+}
+
+// ---------- home ----------
+function renderHome() {
+  const pend = payments.filter((p) => p.status === 'pending');
+  const ok = payments.filter((p) => p.status === 'approved');
+  const m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
+  const lm0 = new Date(m0); lm0.setMonth(lm0.getMonth() - 1);
+  const rows = subRows(), on = rows.filter((r) => left(r.exp) > 0);
+  const soon = on.filter((r) => left(r.exp) <= 3).sort((a, b) => a.exp - b.exp);
   const live = installs.filter(isLive);
-  $('#updated').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+  const thisM = ok.filter((p) => paidAt(p) >= +m0), lastM = ok.filter((p) => paidAt(p) >= +lm0 && paidAt(p) < +m0);
+  $('#kPending').textContent = fmt(pend.length);
+  $('#bPending').textContent = pend.length || ''; $('#bPending').dataset.n = pend.length;
+  $('#kSubs').textContent = fmt(on.length);
+  $('#kSubsH').textContent = `${new Set(on.map((r) => r.uid)).size} حساب`;
+  $('#kMonth').textContent = money(thisM);
+  $('#kMonthH').textContent = `${thisM.length} عملية · الشهر اللي فات ${money(lastM)}`;
+  $('#kTotal').textContent = money(ok);
+  $('#kTotalH').textContent = `${ok.length} عملية`;
   $('#kLive').textContent = fmt(live.length);
+  $('#kLiveH').textContent = `${fmt(live.reduce((n, i) => n + Number(i.viewers || 0), 0))} مشاهد`;
+  $('#bLive').textContent = live.length || ''; $('#bLive').dataset.n = live.length;
+  $('#cfgWarn').classList.toggle('hidden', !!(cfg.orange || cfg.instapay || cfg.paypal));
+  $('#gameCards').innerHTML = GAMES.map((g) => {
+    const gOn = on.filter((r) => r.game === g.id);
+    return `<div class="gcard"><img src="${esc(g.img)}" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(g.name)}</b>
+      <div class="gl"><span><b class="num">${fmt(gOn.length)}</b> مشترك</span><span>الشهر ده: <b class="num" style="font-size:15px">${esc(money(thisM.filter((p) => p.game === g.id)))}</b></span>
+      <span>${esc(cfg['p_' + g.id + '_usd'] || g.usd)}$ / ${esc(cfg['p_' + g.id + '_egp'] || g.egp)} ج</span></div></div></div>`;
+  }).join('');
+  $('#cSoon').textContent = soon.length;
+  $('#soonList').innerHTML = soon.length ? soon.slice(0, 12).map((r) => `<div class="li"><div class="grow"><b>${esc(r.name || '—')}</b><small>${copyable(r.email)}</small></div>
+    ${gtag(r.game)}<span class="tag ${left(r.exp) <= 1 ? 'low' : 'mid'}">${left(r.exp)} يوم</span></div>`).join('') : '<div class="empty">مفيش حد قرّب يخلص 👌</div>';
+  $('#cLive').textContent = live.length;
+  $('#tLive').innerHTML = live.length ? live.map((i) => {
+    const s = sessions.find((x) => x.uid === i.uid && !x.endedAt) || {};
+    return `<tr class="click" data-uid="${esc(i.uid)}"><td class="user"><span class="dot on"></span>${name(esc(i.tiktokUser))}</td><td>${gtag(i.game)}</td>
+      <td>${ago(ts(i.liveSince)).replace('من ', '')}</td><td class="num">${fmt(i.viewers)}</td><td class="num">${fmt(s.peakViewers)}</td>
+      <td class="num">${fmt(s.likes)}</td><td class="num">${fmt(s.comments)}</td></tr>`;
+  }).join('') : '<tr><td colspan="7" class="empty">مفيش حد لايف دلوقتي</td></tr>';
+  wireRows('#tLive');
+}
+function drawRevenue() {
+  const svg = $('#revChart');
+  const W = svg.clientWidth || 700, H = 230, P = 34, B = 24;
+  const days = [...Array(30)].map((_, k) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 29 + k); return d; });
+  const ok = payments.filter((p) => p.status === 'approved' && p.currency === cur);
+  const vals = days.map((d) => ok.filter((p) => paidAt(p) >= +d && paidAt(p) < +d + DAY).reduce((a, p) => a + (Number(p.amount) || 0), 0));
+  const max = Math.max(1, ...vals), bw = (W - 2 * P) / 30;
+  const y = (v) => H - B - (v / max) * (H - B - 14);
+  const grid = [0, 0.5, 1].map((t) => `<line x1="${P}" x2="${W - P}" y1="${y(max * t)}" y2="${y(max * t)}" stroke="rgba(255,255,255,.07)"/><text x="${P - 6}" y="${y(max * t) + 4}" fill="#8a94a6" font-size="11" text-anchor="end">${fmt(Math.round(max * t))}</text>`).join('');
+  // newest day on the left (the page reads right to left)
+  const bars = vals.map((v, k) => {
+    const x = W - P - (k + 1) * bw + bw * 0.18;
+    return `<rect class="bar" x="${x}" y="${y(v)}" width="${bw * 0.64}" height="${Math.max(0, H - B - y(v))}" rx="3"><title>${days[k].toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })}: ${fmt(v)} ${cur === 'EGP' ? 'ج' : '$'}</title></rect>`;
+  }).join('');
+  const labels = [0, 10, 20, 29].map((k) => `<text x="${W - P - (k + 0.5) * bw}" y="${H - 6}" fill="#8a94a6" font-size="11" text-anchor="middle">${days[k].toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })}</text>`).join('');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<defs><linearGradient id="barG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe3ff"/><stop offset="1" stop-color="#1663d6"/></linearGradient></defs>` + grid + bars + labels;
+  const total = vals.reduce((a, b) => a + b, 0);
+  $('#revSum').textContent = `المجموع: ${fmt(total)} ${cur === 'EGP' ? 'جنيه' : 'دولار'} في آخر 30 يوم`;
+}
+addEventListener('resize', () => page === 'home' && drawRevenue());
+
+// ---------- pending payments ----------
+function renderPending() {
+  const pend = payments.filter((p) => p.status === 'pending');
+  $('#cPending').textContent = pend.length;
+  $('#tPending').innerHTML = pend.length ? pend.map((p) => `<tr><td>${acct(p)}</td><td>${gtag(p.game)}</td><td>${esc(METHOD[p.method] || p.method)}</td>
+    <td>${copyable(p.sender)}</td><td>${copyable(p.ref)}</td><td class="num"><b>${esc(p.amount)} ${esc(p.currency)}</b></td>
+    <td>${when(ts(p.createdAt))}</td><td class="muted">${esc(p.deviceName || '')}</td>
+    <td><div class="act"><select data-days="${esc(p.id)}"><option value="30">شهر</option><option value="60">شهرين</option><option value="90">3 شهور</option></select></div></td>
+    <td><div class="act"><button class="btn s ok" data-approve="${esc(p.id)}">✓ فعّل</button><button class="btn s no" data-reject="${esc(p.id)}">✕ رفض</button></div></td></tr>`).join('')
+    : '<tr><td colspan="10" class="empty">مفيش طلبات مستنية 👌</td></tr>';
+  $$('[data-approve]').forEach((b) => (b.onclick = () => approve(b.dataset.approve, Number(($(`[data-days="${b.dataset.approve}"]`) || {}).value) || 30)));
+  $$('[data-reject]').forEach((b) => (b.onclick = () => reject(b.dataset.reject)));
+}
+
+// ---------- subscribers ----------
+function subList() {
+  const q = $('#subSearch').value.trim().toLowerCase(), fg = $('#subGame').value;
+  return subRows().filter((r) => (!q || `${r.name} ${r.email}`.toLowerCase().includes(q)) && (fg === 'all' || r.game === fg) &&
+    (subState === 'all' || (subState === 'on' && left(r.exp) > 3) || (subState === 'soon' && left(r.exp) > 0 && left(r.exp) <= 3) || (subState === 'off' && left(r.exp) <= 0)))
+    .sort((a, b) => b.exp - a.exp);
+}
+function renderSubs() {
+  const list = subList();
+  $('#cSubs').textContent = list.length;
+  $('#tSubs').innerHTML = list.length ? list.map((r) => {
+    const d = left(r.exp);
+    const tag = d > 3 ? '<span class="tag good">شغال</span>' : d > 0 ? '<span class="tag mid">قرّب يخلص</span>' : '<span class="tag low">خلص</span>';
+    return `<tr><td>${acct(r)}</td><td>${gtag(r.game)}</td><td>${tag}</td><td>${dateAr(r.exp)}</td><td class="num">${d > 0 ? d + ' يوم' : '—'}</td>
+      <td>${r.device ? esc(r.deviceName || 'جهاز') : '<span class="muted">لسه مفيش</span>'}</td>
+      <td><div class="act"><button class="btn s ok" data-add="${esc(r.uid)}|${esc(r.game)}|30">+30 يوم</button><button class="btn s" data-add="${esc(r.uid)}|${esc(r.game)}|7">+7</button>
+      ${d > 0 ? `<button class="btn s no" data-stop="${esc(r.uid)}|${esc(r.game)}">إيقاف</button>` : ''}
+      ${r.device ? `<button class="btn s" data-reset="${esc(r.uid)}">فك الجهاز</button>` : ''}</div></td></tr>`;
+  }).join('') : '<tr><td colspan="7" class="empty">مفيش اشتراكات هنا</td></tr>';
+  $$('[data-add]').forEach((b) => (b.onclick = () => { const [u, g, n] = b.dataset.add.split('|'); addDays(u, g, Number(n)); }));
+  $$('[data-reset]').forEach((b) => (b.onclick = () => resetDevice(b.dataset.reset)));
+  $$('[data-stop]').forEach((b) => (b.onclick = () => { const [u, g] = b.dataset.stop.split('|'); stopSub(u, g); }));
+}
+$('#csvSubs').onclick = () => csv('iron-subscribers.csv', ['الاسم', 'الإيميل', 'اللعبة', 'ينتهي', 'الباقي (يوم)', 'الجهاز'],
+  subList().map((r) => [r.name, r.email, gameName(r.game), new Date(r.exp).toLocaleDateString('en-GB'), Math.max(0, left(r.exp)), r.deviceName || '']));
+
+// ---------- payments history ----------
+function histList() {
+  const q = $('#histSearch').value.trim().toLowerCase(), fg = $('#histGame').value, fm = $('#histMethod').value;
+  return payments.filter((p) => p.status !== 'pending' && (histState === 'all' || p.status === histState) && (fg === 'all' || p.game === fg) && (fm === 'all' || p.method === fm) &&
+    (!q || `${p.name} ${p.email} ${p.sender} ${p.ref}`.toLowerCase().includes(q)));
+}
+function renderHist() {
+  const ok = payments.filter((p) => p.status === 'approved');
+  const m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
+  const w0 = Date.now() - 7 * DAY;
+  $('#moneyKpis').innerHTML = [
+    ['gold', 'دخل الشهر ده', money(ok.filter((p) => paidAt(p) >= +m0))],
+    ['blue', 'آخر 7 أيام', money(ok.filter((p) => paidAt(p) >= w0))],
+    ['green', 'الدخل كله', money(ok)],
+    ['', 'عمليات اتفعّلت', fmt(ok.length)],
+    ['red', 'اترفضت', fmt(payments.filter((p) => p.status === 'rejected').length)],
+  ].map(([c, l, v]) => `<div class="kpi ${c}"><div class="l">${l}</div><div class="v num" style="font-size:24px">${esc(v)}</div></div>`).join('');
+  const hist = histList();
+  $('#cHist').textContent = hist.length;
+  $('#tHist').innerHTML = hist.length ? hist.slice(0, 300).map((p) => `<tr><td>${acct(p)}</td><td>${gtag(p.game)}</td><td>${esc(METHOD[p.method] || p.method)}</td>
+    <td>${copyable(p.sender)}</td><td>${copyable(p.ref)}</td><td class="num">${esc(p.amount)} ${esc(p.currency)}</td>
+    <td>${p.status === 'approved' ? '<span class="tag good">اتفعّل</span>' : `<span class="tag low">اترفض</span>${p.note ? ` <span class="muted">${esc(p.note)}</span>` : ''}`}</td>
+    <td>${when(ts(p.decidedAt || p.createdAt))}</td></tr>`).join('') : '<tr><td colspan="8" class="empty">لسه مفيش</td></tr>';
+}
+$('#csvPay').onclick = () => csv('iron-payments.csv', ['الاسم', 'الإيميل', 'اللعبة', 'الطريقة', 'بعت من', 'رقم العملية', 'المبلغ', 'العملة', 'الحالة', 'التاريخ'],
+  histList().map((p) => [p.name, p.email, gameName(p.game), METHOD[p.method] || p.method, p.sender, p.ref, p.amount, p.currency, p.status === 'approved' ? 'اتفعّل' : 'اترفض', new Date(paidAt(p)).toLocaleString('en-GB')]));
+
+// ---------- streamers ----------
+function renderStreamers() {
+  const live = installs.filter(isLive);
+  $('#kLive2').textContent = fmt(live.length);
   $('#kViewers').textContent = fmt(live.reduce((n, i) => n + Number(i.viewers || 0), 0));
   $('#kInstalls').textContent = fmt(installs.length);
   $('#kLinked').textContent = fmt(installs.filter((i) => i.linked).length);
   $('#kOnline').textContent = fmt(installs.filter(isOnline).length);
-  $('#kWeek').textContent = fmt(sessions.filter((s) => ts(s.startedAt) > Date.now() - 7 * 864e5).length);
-
-  // live now
-  $('#cLive').textContent = live.length;
-  $('#tLive').innerHTML = live.length ? live.map((i) => {
-    const s = sessions.find((x) => x.uid === i.uid && !x.endedAt) || {};
-    return `<tr class="click" data-uid="${esc(i.uid)}"><td class="user"><span class="dot on"></span>${name(esc(i.tiktokUser))}</td><td>${esc(game(i.game))}</td>
-      <td>${ago(ts(i.liveSince)).replace('من ', '')}</td><td class="num">${fmt(i.viewers)}</td><td class="num">${fmt(s.peakViewers)}</td>
-      <td class="num">${fmt(s.likes)}</td><td class="num">${fmt(s.comments)}</td></tr>`;
-  }).join('') : '<tr><td colspan="7" class="empty">مفيش حد لايف دلوقتي</td></tr>';
-
-  renderSubs();
+  $('#kWeek').textContent = fmt(sessions.filter((s) => ts(s.startedAt) > Date.now() - 7 * DAY).length);
   renderUsers();
-
-  // ranking
+  const q = $('#userSearch').value.trim().toLowerCase();
   const by = {};
   for (const s of sessions) {
-    const k = s.uid;
-    const r = (by[k] ||= { uid: k, user: s.tiktokUser, n: 0, avgSum: 0, peak: 0, eng: 0 });
+    const r = (by[s.uid] ||= { uid: s.uid, user: s.tiktokUser, n: 0, avgSum: 0, peak: 0, eng: 0 });
     r.n += 1; r.avgSum += Number(s.avgViewers || 0); r.peak = Math.max(r.peak, Number(s.peakViewers || 0));
     r.eng += engagement(s) / Math.max(1, Number(s.avgViewers || 0));
     if (s.tiktokUser) r.user = s.tiktokUser;
   }
-  const rank = Object.values(by).map((r) => ({ ...r, avg: Math.round(r.avgSum / r.n), engPer: r.eng / r.n })).sort((a, b) => b.avg - a.avg || b.peak - a.peak);
-  $('#tRank').innerHTML = rank.length ? rank.map((r, i) => `<tr class="click" data-uid="${esc(r.uid)}"><td class="num">${i + 1}</td><td class="user">${name(esc(r.user))}</td>
+  const rank = Object.values(by).filter((r) => !q || String(r.user || '').toLowerCase().includes(q))
+    .map((r) => ({ ...r, avg: Math.round(r.avgSum / r.n), engPer: r.eng / r.n })).sort((a, b) => b.avg - a.avg || b.peak - a.peak);
+  const medal = (i) => ['🥇', '🥈', '🥉'][i] || i + 1;
+  $('#tRank').innerHTML = rank.length ? rank.map((r, i) => `<tr class="click" data-uid="${esc(r.uid)}"><td class="num">${medal(i)}</td><td class="user">${name(esc(r.user))}</td>
     <td class="num">${fmt(r.n)}</td><td class="num">${fmt(r.avg)}</td><td class="num">${fmt(r.peak)}</td><td class="num">${r.engPer.toFixed(1)}</td><td>${reach(r.avg)}</td></tr>`).join('')
     : '<tr><td colspan="7" class="empty">لسه مفيش لايفات</td></tr>';
-
-  // sessions
-  $('#cSessions').textContent = sessions.length;
-  $('#tSessions').innerHTML = sessions.length ? sessions.slice(0, 300).map(sessionRow(true)).join('') : '<tr><td colspan="11" class="empty">لسه مفيش لايفات</td></tr>';
-
-  document.querySelectorAll('tr.click').forEach((tr) => (tr.onclick = () => openUser(tr.dataset.uid)));
+  const ss = sessions.filter((s) => !q || String(s.tiktokUser || '').toLowerCase().includes(q));
+  $('#tSessions').innerHTML = ss.length ? ss.slice(0, 300).map(sessionRow(true)).join('') : '<tr><td colspan="11" class="empty">لسه مفيش لايفات</td></tr>';
+  wireRows('#tRank'); wireRows('#tSessions');
 }
-
 const sessionRow = (withUser) => (s) => `<tr class="click" data-uid="${esc(s.uid)}">
   ${withUser ? `<td class="user">${s.endedAt ? '' : '<span class="dot on"></span>'}${name(esc(s.tiktokUser))}</td>` : ''}
-  ${withUser ? `<td>${esc(game(s.game))}</td><td>${when(ts(s.startedAt))}</td>` : `<td>${when(ts(s.startedAt))}</td><td>${esc(game(s.game))}</td>`}
+  ${withUser ? `<td>${gtag(s.game)}</td><td>${when(ts(s.startedAt))}</td>` : `<td>${when(ts(s.startedAt))}</td><td>${gtag(s.game)}</td>`}
   <td>${dur(Number(s.minutes || 0))}</td><td class="num">${fmt(s.avgViewers)}</td><td class="num">${fmt(s.peakViewers)}</td>
   <td class="num">${fmt(s.likes)}</td><td class="num">${fmt(s.comments)}</td><td class="num">${fmt(s.shares)}</td><td class="num">${fmt(s.follows)}</td>
   <td>${reach(Number(s.avgViewers || 0))}</td></tr>`;
-
 function renderUsers() {
   const count = {}, avg = {}, last = {};
   for (const s of sessions) {
@@ -366,111 +772,27 @@ function renderUsers() {
     const d = ts(s.startedAt);
     if (!last[s.uid] || d > last[s.uid]) last[s.uid] = d;
   }
-  const list = installs.filter((i) => userFilter === 'all' || (userFilter === 'linked' && i.linked) || (userFilter === 'unlinked' && !i.linked)
-    || (userFilter === 'live' && isLive(i)) || (userFilter === 'off' && !isLive(i)))
+  const q = $('#userSearch').value.trim().toLowerCase();
+  const paid = (i) => subTag(i.accountUid || '', i.accountEmail).includes('good');
+  const list = installs.filter((i) => (userFilter === 'all' || (userFilter === 'linked' && i.linked) || (userFilter === 'unlinked' && !i.linked)
+    || (userFilter === 'live' && isLive(i)) || (userFilter === 'paid' && paid(i))) &&
+    (!q || `${i.tiktokUser || ''} ${i.accountEmail || ''} ${i.accountName || ''}`.toLowerCase().includes(q)))
     .sort((a, b) => (isLive(b) - isLive(a)) || (ts(b.lastSeen) - ts(a.lastSeen)));
-  $('#cUsers').textContent = list.length;
   $('#tUsers').innerHTML = list.length ? list.map((i) => `<tr class="click" data-uid="${esc(i.uid)}">
     <td class="user"><span class="dot ${isLive(i) ? 'on' : ''}"></span>${name(esc(i.tiktokUser))}${i.accountEmail ? `<div class="muted" style="font-size:12px;font-weight:600">${esc(i.accountName || '')} · ${esc(i.accountEmail)}</div>` : ''}</td>
-    <td>${isLive(i) ? '<span class="tag good">لايف</span>' : isOnline(i) ? '<span class="tag mid">فاتح البرنامج</span>' : '<span class="tag gray">مش لايف</span>'}</td>
+    <td>${isLive(i) ? '<span class="tag good">لايف</span>' : isOnline(i) ? '<span class="tag blue">فاتح البرنامج</span>' : '<span class="tag gray">مش لايف</span>'}</td>
     <td>${i.linked ? '<span class="tag good">مربوط</span>' : '<span class="tag low">مش مربوط</span>'}</td>
     <td class="num">${fmt(count[i.uid])}</td><td class="num">${count[i.uid] ? fmt(Math.round(avg[i.uid] / count[i.uid])) : '—'}</td>
     <td>${ago(last[i.uid])}</td><td>${ago(ts(i.lastSeen))}</td><td class="num">${esc(i.version || '')}</td><td>${subTag(i.accountUid || '', i.accountEmail)}</td></tr>`).join('')
     : '<tr><td colspan="9" class="empty">مفيش حد هنا</td></tr>';
-  document.querySelectorAll('#tUsers tr.click').forEach((tr) => (tr.onclick = () => openUser(tr.dataset.uid)));
+  wireRows('#tUsers');
 }
+function wireRows(sel) { $$(sel + ' tr.click').forEach((tr) => (tr.onclick = () => openUser(tr.dataset.uid))); }
+$('#userSearch').oninput = () => renderStreamers();
 
-// ---------- sales: each game is a monthly subscription ----------
-const GAMES = [
-  { id: 'tuktuk_corniche', name: 'التوك توك', egp: '750', usd: '15' },
-  { id: 'shred_mod', name: 'SHRED A BILLION', egp: '650', usd: '13' },
-];
-const gameName = (id) => (GAMES.find((g) => g.id === id) || { name: id || '—' }).name;
-const METHOD = { orange: 'أورنج كاش', instapay: 'إنستا باي', paypal: 'باي بال', wallet: 'محفظة' };
-const dateAr = (ms) => (ms ? new Date(ms).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
-const left = (ms) => Math.ceil((Number(ms || 0) - Date.now()) / DAY);
-const acct = (o) => `<div style="font-weight:800">${esc(o.name || '—')}</div><div class="muted" style="font-size:12px;direction:ltr;text-align:start">${esc(o.email || o.uid || '')}</div>`;
-let cfg = {};
-// one row per account × game
-function subRows() {
-  const rows = [];
-  for (const s of subs) for (const [k, v] of Object.entries(s)) if (k.startsWith('exp_') && Number(v) > 0) rows.push({ ...s, game: k.slice(4), exp: Number(v) });
-  return rows;
-}
-function subTag(uid, email) {
-  const s = subs.find((x) => (uid && x.uid === uid) || (email && x.email === email));
-  const on = s ? Object.entries(s).filter(([k, v]) => k.startsWith('exp_') && left(v) > 0).map(([k]) => gameName(k.slice(4))) : [];
-  return on.length ? `<span class="tag good">${esc(on.join('، '))}</span>` : '<span class="tag gray">مش مشترك</span>';
-}
-function money(list) {
-  const egp = list.filter((p) => p.currency === 'EGP').reduce((a, p) => a + (Number(p.amount) || 0), 0);
-  const usd = list.filter((p) => p.currency === 'USD').reduce((a, p) => a + (Number(p.amount) || 0), 0);
-  return [egp ? fmt(egp) + ' ج' : '', usd ? '$' + fmt(usd) : ''].filter(Boolean).join(' + ') || '0';
-}
-function renderSubs() {
-  const pend = payments.filter((p) => p.status === 'pending');
-  const ok = payments.filter((p) => p.status === 'approved');
-  const m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
-  const rows = subRows();
-  const on = rows.filter((r) => left(r.exp) > 0);
-  $('#kPending').textContent = fmt(pend.length);
-  $('#kSubs').textContent = fmt(on.length);
-  $('#kSoon').textContent = fmt(on.filter((r) => left(r.exp) <= 3).length);
-  $('#kMonth').textContent = money(ok.filter((p) => Number(p.decidedAt || p.createdAt) >= +m0));
-  $('#kTotal').textContent = money(ok);
-  $('#gameCards').innerHTML = GAMES.map((g) => `<div class="kpi"><div class="l">${esc(g.name)}</div>
-    <div class="v num">${fmt(on.filter((r) => r.game === g.id).length)} <span style="font-size:14px;color:var(--muted)">مشترك</span></div>
-    <div class="muted" style="font-size:13px">الشهر ده: ${esc(money(ok.filter((p) => p.game === g.id && Number(p.decidedAt || p.createdAt) >= +m0)))}</div></div>`).join('');
-
-  $('#cPending').textContent = pend.length;
-  $('#tPending').innerHTML = pend.length ? pend.map((p) => `<tr><td>${acct(p)}</td><td><b>${esc(gameName(p.game))}</b></td><td>${esc(METHOD[p.method] || p.method)}</td>
-    <td class="num">${esc(p.sender)}</td><td class="num">${esc(p.ref || '—')}</td><td class="num">${esc(p.amount)} ${esc(p.currency)}</td>
-    <td>${when(ts(p.createdAt))}</td><td class="muted">${esc(p.deviceName || '')}</td>
-    <td><div class="act"><button class="btn s ok" data-approve="${esc(p.id)}">فعّل 30 يوم</button><button class="btn s no" data-reject="${esc(p.id)}">رفض</button></div></td></tr>`).join('')
-    : '<tr><td colspan="9" class="empty">مفيش طلبات مستنية</td></tr>';
-
-  const q = $('#subSearch').value.trim().toLowerCase(), fg = $('#subGame').value, fs = $('#subState').value;
-  const list = rows.filter((r) => (!q || `${r.name} ${r.email}`.toLowerCase().includes(q)) && (fg === 'all' || r.game === fg) &&
-    (fs === 'all' || (fs === 'on' && left(r.exp) > 3) || (fs === 'soon' && left(r.exp) > 0 && left(r.exp) <= 3) || (fs === 'off' && left(r.exp) <= 0)))
-    .sort((a, b) => b.exp - a.exp);
-  $('#cSubs').textContent = list.length;
-  $('#tSubs').innerHTML = list.length ? list.map((r) => {
-    const d = left(r.exp);
-    const tag = d > 3 ? '<span class="tag good">شغال</span>' : d > 0 ? '<span class="tag mid">قرّب يخلص</span>' : '<span class="tag low">خلص</span>';
-    return `<tr><td>${acct(r)}</td><td><b>${esc(gameName(r.game))}</b></td><td>${tag}</td><td>${dateAr(r.exp)}</td><td>${d > 0 ? d + ' يوم' : '—'}</td>
-      <td>${r.device ? esc(r.deviceName || 'جهاز') : '<span class="muted">لسه مفيش</span>'}</td>
-      <td><div class="act"><button class="btn s ok" data-add="${esc(r.uid)}|${esc(r.game)}">+30 يوم</button>
-      ${d > 0 ? `<button class="btn s no" data-stop="${esc(r.uid)}|${esc(r.game)}">إيقاف</button>` : ''}
-      ${r.device ? `<button class="btn s" data-reset="${esc(r.uid)}">فك الجهاز</button>` : ''}</div></td></tr>`;
-  }).join('') : '<tr><td colspan="7" class="empty">مفيش اشتراكات هنا</td></tr>';
-
-  const hs = $('#histState').value;
-  const hist = payments.filter((p) => p.status !== 'pending' && (hs === 'all' || p.status === hs)).slice(0, 200);
-  $('#cHist').textContent = hist.length;
-  $('#tHist').innerHTML = hist.length ? hist.map((p) => `<tr><td>${acct(p)}</td><td>${esc(gameName(p.game))}</td><td>${esc(METHOD[p.method] || p.method)}</td>
-    <td class="num">${esc(p.sender)}</td><td class="num">${esc(p.amount)} ${esc(p.currency)}</td>
-    <td>${p.status === 'approved' ? '<span class="tag good">اتفعّل</span>' : `<span class="tag low">اترفض</span>${p.note ? ` <span class="muted">${esc(p.note)}</span>` : ''}`}</td>
-    <td>${when(ts(p.decidedAt || p.createdAt))}</td></tr>`).join('') : '<tr><td colspan="7" class="empty">لسه مفيش</td></tr>';
-
-  const people = installs.filter((i) => i.accountUid).sort((a, b) => String(a.accountEmail).localeCompare(String(b.accountEmail)));
-  const seen = new Set();
-  const keep = $('#giftUser').value;
-  $('#giftUser').innerHTML = people.filter((i) => !seen.has(i.accountUid) && seen.add(i.accountUid))
-    .map((i) => `<option value="${esc(i.accountUid)}" data-email="${esc(i.accountEmail || '')}" data-name="${esc(i.accountName || '')}">${esc(i.accountName || '')} · ${esc(i.accountEmail || '')}</option>`).join('')
-    || '<option value="">مفيش حد سجّل دخول بالبرنامج لسه</option>';
-  if (keep) $('#giftUser').value = keep;
-  document.querySelectorAll('[data-approve]').forEach((b) => (b.onclick = () => approve(b.dataset.approve)));
-  document.querySelectorAll('[data-reject]').forEach((b) => (b.onclick = () => reject(b.dataset.reject)));
-  document.querySelectorAll('[data-add]').forEach((b) => (b.onclick = () => { const [u, g] = b.dataset.add.split('|'); addDays(u, g, 30); }));
-  document.querySelectorAll('[data-reset]').forEach((b) => (b.onclick = () => resetDevice(b.dataset.reset)));
-  document.querySelectorAll('[data-stop]').forEach((b) => (b.onclick = () => { const [u, g] = b.dataset.stop.split('|'); stopSub(u, g); }));
-}
-const gameOpts = (all) => (all ? '<option value="all">كل الألعاب</option>' : '') + GAMES.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join('');
-$('#subGame').innerHTML = gameOpts(true);
-$('#giftGame').innerHTML = gameOpts(false);
-['#subSearch', '#subGame', '#subState', '#histState'].forEach((id) => ($(id).oninput = () => renderSubs()));
-async function act(fn) {
-  try { await fn(); } catch (e) { alert('حصلت مشكلة: ' + (e.code || e.message)); }
+// ---------- writing ----------
+async function act(fn, done) {
+  try { await fn(); if (done) toast(done, 'ok'); } catch (e) { toast('حصلت مشكلة: ' + (e.code || e.message), 'err'); }
   await load();
 }
 // add days to one game; the account's computer and contact details are kept
@@ -481,91 +803,97 @@ function extend(uid, game, days, extra = {}) {
   if (!cur.device) { out.device = ''; out.deviceName = ''; }
   return out;
 }
-function approve(id) {
+async function approve(id, days) {
   const p = payments.find((x) => x.id === id);
-  if (!p || !confirm(`تأكدت إن ${p.amount} ${p.currency} وصلوا من ${p.sender}؟\nهيتفعّل ${gameName(p.game)} 30 يوم.`)) return;
+  if (!p) return;
+  if (!(await ask('تفعيل الاشتراك', `تأكدت إن ${p.amount} ${p.currency} وصلوا من ${p.sender}؟\nهيتفعّل ${gameName(p.game)} لمدة ${days} يوم.`, { yes: 'فعّل' }))) return;
   act(async () => {
     const b = writeBatch(db);
-    b.set(doc(db, 'subs', p.uid), extend(p.uid, p.game, 30, p), { merge: true });
+    b.set(doc(db, 'subs', p.uid), extend(p.uid, p.game, days, p), { merge: true });
     b.set(doc(db, 'payments', id), { status: 'approved', decidedAt: Date.now() }, { merge: true });
     await b.commit();
-  });
+  }, 'اتفعّل ✓');
 }
-function reject(id) {
-  const note = prompt('سبب الرفض (هيظهر للمشترك، ممكن تسيبه فاضي):', 'الفلوس موصلتش');
+async function reject(id) {
+  const note = await ask('رفض الطلب', 'سبب الرفض (هيظهر للمشترك في البرنامج):', { input: 'الفلوس موصلتش', yes: 'رفض' });
   if (note === null) return;
-  act(() => setDoc(doc(db, 'payments', id), { status: 'rejected', note: note.slice(0, 120), decidedAt: Date.now() }, { merge: true }));
+  act(() => setDoc(doc(db, 'payments', id), { status: 'rejected', note: String(note).slice(0, 120), decidedAt: Date.now() }, { merge: true }), 'اترفض');
 }
-function addDays(uid, game, days) {
-  if (!confirm(`إضافة ${days} يوم لـ ${gameName(game)}؟`)) return;
-  act(() => setDoc(doc(db, 'subs', uid), extend(uid, game, days), { merge: true }));
+async function addDays(uid, game, days) {
+  if (!(await ask('إضافة أيام', `إضافة ${days} يوم لـ ${gameName(game)}؟`))) return;
+  act(() => setDoc(doc(db, 'subs', uid), extend(uid, game, days), { merge: true }), `اتضاف ${days} يوم ✓`);
 }
-function resetDevice(uid) {
-  if (!confirm('فك ربط الجهاز؟ أول جهاز يفتح البرنامج بالحساب ده بعد كده هو اللي هتشتغل عليه ألعابه.')) return;
-  act(() => setDoc(doc(db, 'subs', uid), { device: '', deviceName: '', updatedAt: Date.now() }, { merge: true }));
+async function resetDevice(uid) {
+  if (!(await ask('فك الجهاز', 'أول جهاز يفتح البرنامج بالحساب ده بعد كده هو اللي هتشتغل عليه ألعابه.', { yes: 'فك' }))) return;
+  act(() => setDoc(doc(db, 'subs', uid), { device: '', deviceName: '', updatedAt: Date.now() }, { merge: true }), 'اتفك الجهاز ✓');
 }
-function stopSub(uid, game) {
-  if (!confirm(`إيقاف ${gameName(game)} عند الحساب ده دلوقتي؟`)) return;
-  act(() => setDoc(doc(db, 'subs', uid), { ['exp_' + game]: Date.now() - 1000, updatedAt: Date.now() }, { merge: true }));
+async function stopSub(uid, game) {
+  if (!(await ask('إيقاف الاشتراك', `إيقاف ${gameName(game)} عند الحساب ده دلوقتي؟`, { yes: 'إيقاف' }))) return;
+  act(() => setDoc(doc(db, 'subs', uid), { ['exp_' + game]: Date.now() - 1000, updatedAt: Date.now() }, { merge: true }), 'اتوقف');
 }
-$('#giftBtn').onclick = () => {
-  const o = $('#giftUser').selectedOptions[0];
-  const game = $('#giftGame').value;
+
+// ---------- settings ----------
+const gameOpts = (all) => (all ? '<option value="all">كل الألعاب</option>' : '') + GAMES.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join('');
+$('#subGame').innerHTML = gameOpts(true);
+$('#histGame').innerHTML = gameOpts(true);
+$('#giftGame').innerHTML = gameOpts(false);
+$('#subSearch').oninput = $('#subGame').onchange = () => renderSubs();
+$('#histSearch').oninput = $('#histGame').onchange = $('#histMethod').onchange = () => renderHist();
+$('#links').innerHTML = LINKS.map(([l, u]) => `<div class="linkrow"><b>${esc(l)}</b><code>${esc(u)}</code><div class="act"><button class="btn s" data-copy="${esc(u)}">نسخ</button><a class="btn s" href="${esc(u)}" target="_blank" rel="noopener">فتح</a></div></div>`).join('');
+function renderGiftUsers() {
+  const keep = $('#giftUser').value, seen = new Set();
+  const people = installs.filter((i) => i.accountUid).sort((a, b) => String(a.accountEmail).localeCompare(String(b.accountEmail)));
+  $('#giftUser').innerHTML = people.filter((i) => !seen.has(i.accountUid) && seen.add(i.accountUid))
+    .map((i) => `<option value="${esc(i.accountUid)}" data-email="${esc(i.accountEmail || '')}" data-name="${esc(i.accountName || '')}">${esc(i.accountName || '')} · ${esc(i.accountEmail || '')}</option>`).join('')
+    || '<option value="">مفيش حد سجّل دخول بالبرنامج لسه</option>';
+  if (keep) $('#giftUser').value = keep;
+}
+$('#giftBtn').onclick = async () => {
+  const o = $('#giftUser').selectedOptions[0], game = $('#giftGame').value;
   const days = Math.max(1, Math.min(365, parseInt($('#giftDays').value, 10) || 30));
   if (!o || !o.value || !game) return;
-  act(async () => {
-    await setDoc(doc(db, 'subs', o.value), extend(o.value, game, days, { email: o.dataset.email, name: o.dataset.name }), { merge: true });
-    $('#giftMsg').textContent = 'اتفعّل ✓';
-    setTimeout(() => ($('#giftMsg').textContent = ''), 2500);
-  });
+  if (!(await ask('تفعيل يدوي', `تفعيل ${gameName(game)} لـ ${o.dataset.email || o.dataset.name} لمدة ${days} يوم؟`, { yes: 'فعّل' }))) return;
+  act(() => setDoc(doc(db, 'subs', o.value), extend(o.value, game, days, { email: o.dataset.email, name: o.dataset.name }), { merge: true }), 'اتفعّل ✓');
 };
-let cfgLoaded = false;
-function fillCfg(c) {
+function fillCfg() {
   cfgLoaded = true;
-  cfg = c;
-  $('#cfgPrices').innerHTML = GAMES.map((g) => `<label>${esc(g.name)} بالجنيه<input id="pe_${g.id}" type="text" value="${esc(c['p_' + g.id + '_egp'] || g.egp)}" /></label>
-    <label>${esc(g.name)} بالدولار<input id="pu_${g.id}" type="text" value="${esc(c['p_' + g.id + '_usd'] || g.usd)}" /></label>`).join('');
-  $('#cfgOrange').value = c.orange || '';
-  $('#cfgInsta').value = c.instapay || '';
-  $('#cfgPaypal').value = c.paypal || '';
-  $('#cfgContact').value = c.contact || '';
-  if (!c.orange && !c.instapay && !c.paypal) $('#cfgBox').open = true;
+  $('#cfgPrices').innerHTML = GAMES.map((g) => `<label>${esc(g.name)} بالجنيه<input id="pe_${g.id}" type="text" dir="ltr" value="${esc(cfg['p_' + g.id + '_egp'] || g.egp)}" /></label>
+    <label>${esc(g.name)} بالدولار<input id="pu_${g.id}" type="text" dir="ltr" value="${esc(cfg['p_' + g.id + '_usd'] || g.usd)}" /></label>`).join('');
+  $('#cfgOrange').value = cfg.orange || '';
+  $('#cfgInsta').value = cfg.instapay || '';
+  $('#cfgPaypal').value = cfg.paypal || '';
+  $('#cfgContact').value = cfg.contact || '';
 }
 $('#cfgSave').onclick = async () => {
   const v = (id) => $(id).value.trim().slice(0, 120);
   const data = { orange: v('#cfgOrange'), instapay: v('#cfgInsta'), paypal: v('#cfgPaypal'), contact: v('#cfgContact') };
   for (const g of GAMES) { data['p_' + g.id + '_egp'] = v('#pe_' + g.id); data['p_' + g.id + '_usd'] = v('#pu_' + g.id); }
-  try {
-    await setDoc(doc(db, 'config', 'pay'), data);
-    $('#cfgMsg').textContent = 'اتحفظ ✓';
-  } catch (e) {
-    $('#cfgMsg').textContent = 'محفظش: ' + (e.code || e.message);
-  }
-  setTimeout(() => ($('#cfgMsg').textContent = ''), 3000);
+  try { await setDoc(doc(db, 'config', 'pay'), data); cfg = data; toast('اتحفظ ✓', 'ok'); renderHome(); }
+  catch (e) { toast('محفظش: ' + (e.code || e.message), 'err'); }
 };
 
+// ---------- one streamer ----------
 function openUser(uid) {
   const i = installs.find((x) => x.uid === uid) || {};
   const list = sessions.filter((s) => s.uid === uid);
   $('#dTitle').innerHTML = name(esc(i.tiktokUser || (list[0] || {}).tiktokUser));
-  $('#dSub').textContent = `${list.length} لايف · آخر ظهور ${ago(ts(i.lastSeen))}`;
+  $('#dSub').textContent = `${list.length} لايف · آخر ظهور ${ago(ts(i.lastSeen))}${i.accountEmail ? ' · ' + i.accountEmail : ''}`;
   $('#dRows').innerHTML = list.length ? list.map(sessionRow(false)).join('') : '<tr><td colspan="10" class="empty">لسه معملش لايف بالبرنامج</td></tr>';
-  drawChart(list.slice().reverse());
   $('#detail').classList.remove('hidden');
+  drawChart(list.slice().reverse());
 }
-
 function drawChart(list) {
   const svg = $('#dChart');
-  const W = svg.clientWidth || 800, H = 220, P = 30;
+  const W = svg.clientWidth || 800, H = 230, P = 30;
   if (!list.length) { svg.innerHTML = ''; return; }
   const max = Math.max(1, ...list.map((s) => Number(s.peakViewers || 0)));
   const x = (k) => (list.length === 1 ? W / 2 : P + (k * (W - 2 * P)) / (list.length - 1));
   const y = (v) => H - P - (v / max) * (H - 2 * P);
   const line = (f, color) => `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${list.map((s, k) => `${x(k)},${y(f(s))}`).join(' ')}"/>`
     + list.map((s, k) => `<circle cx="${x(k)}" cy="${y(f(s))}" r="3.5" fill="${color}"><title>${when(ts(s.startedAt))}: ${fmt(f(s))}</title></circle>`).join('');
-  const grid = [0, 0.5, 1].map((t) => `<line x1="${P}" x2="${W - P}" y1="${y(max * t)}" y2="${y(max * t)}" stroke="rgba(255,255,255,.07)"/><text x="${W - P + 4}" y="${y(max * t) + 4}" fill="#8b93a1" font-size="11">${fmt(Math.round(max * t))}</text>`).join('');
+  const grid = [0, 0.5, 1].map((t) => `<line x1="${P}" x2="${W - P}" y1="${y(max * t)}" y2="${y(max * t)}" stroke="rgba(255,255,255,.07)"/><text x="${W - P + 4}" y="${y(max * t) + 4}" fill="#8a94a6" font-size="11">${fmt(Math.round(max * t))}</text>`).join('');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.innerHTML = grid + line((s) => Number(s.peakViewers || 0), '#60a5fa') + line((s) => Number(s.avgViewers || 0), '#ff8a1f');
+  svg.innerHTML = grid + line((s) => Number(s.peakViewers || 0), '#ffc443') + line((s) => Number(s.avgViewers || 0), '#2fb4ff');
 }
 </script>
 </body>
