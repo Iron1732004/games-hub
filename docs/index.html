@@ -213,7 +213,7 @@ const firebaseConfig = {
   messagingSenderId: "603121835880",
   appId: "1:603121835880:web:55110b1a0e3b480d8bc0dd"
 };
-const GAME_NAMES = { anime_race: 'سباق الأنمي', tuktuk_corniche: 'التوك توك', shred_mod: 'مود SHRED A BILLION' };
+const GAME_NAMES = { anime_race: 'سباق الأنمي', tuktuk_corniche: 'التوك توك', shred_mod: 'SHRED A BILLION' };
 const ONLINE_MS = 3 * 60 * 1000;
 
 const app = initializeApp(firebaseConfig);
@@ -383,7 +383,7 @@ function renderUsers() {
 // ---------- sales: each game is a monthly subscription ----------
 const GAMES = [
   { id: 'tuktuk_corniche', name: 'التوك توك', egp: '750', usd: '15' },
-  { id: 'shred_mod', name: 'مود SHRED A BILLION', egp: '650', usd: '13' },
+  { id: 'shred_mod', name: 'SHRED A BILLION', egp: '650', usd: '13' },
 ];
 const gameName = (id) => (GAMES.find((g) => g.id === id) || { name: id || '—' }).name;
 const METHOD = { orange: 'أورنج كاش', instapay: 'إنستا باي', paypal: 'باي بال', wallet: 'محفظة' };
