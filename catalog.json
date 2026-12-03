@@ -29,6 +29,26 @@
       "commands": [],
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion.png",
       "isNew": true
+    },
+    {
+      "id": "shred_demo",
+      "kind": "mod",
+      "name": "SHRED A BILLION DEMO",
+      "nameEn": "SHRED A BILLION DEMO",
+      "version": "1.0.0",
+      "steamFolder": "SHRED A BILLION Demo",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/shred-a-billion-demo-1.0.0/SHRED-A-BILLION-DEMO.zip",
+      "description": "مود تيك توك لديمو SHRED A BILLION على ستيم (الديمو مجاني على ستيم): الهدايا بتضيف وبتشيل فلوس من الخزنة. اشتراك SHRED A BILLION بيشغّل الديمو كمان.",
+      "descriptionEn": "TikTok mod for the SHRED A BILLION demo on Steam (the demo is free on Steam): gifts add and remove money from the vault. The SHRED A BILLION subscription covers the demo too.",
+      "commands": [],
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion_demo.png",
+      "isNew": true,
+      "steamFolders": [
+        "SHRED A BILLION DEMO",
+        "ShredABillionDemo",
+        "SHRED A BILLION Demo",
+        "Shred a Billion Demo"
+      ]
     }
   ]
 }
