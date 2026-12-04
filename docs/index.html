@@ -143,8 +143,9 @@ tr.click { cursor: pointer; }
 
 /* settings forms */
 .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-.form label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); font-weight: 800; }
-.form input, .form select { font: inherit; font-size: 15px; font-weight: 700; padding: 10px 13px; border-radius: 12px; background: var(--panel3); color: var(--text); border: 1px solid var(--line2); color-scheme: dark; }
+.form label { min-width: 0; display: grid; gap: 6px; font-size: 13px; color: var(--muted); font-weight: 800; }
+.form textarea { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 14px; font-weight: 700; padding: 10px 13px; border-radius: 12px; background: var(--panel3); color: var(--text); border: 1px solid var(--line2); resize: vertical; }
+.form input, .form select { width: 100%; min-width: 0; box-sizing: border-box; text-overflow: ellipsis; font: inherit; font-size: 15px; font-weight: 700; padding: 10px 13px; border-radius: 12px; background: var(--panel3); color: var(--text); border: 1px solid var(--line2); color-scheme: dark; }
 .form input:focus, .form select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,180,255,.15); }
 .form .row { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .linkrow { display: grid; grid-template-columns: 150px 1fr auto; gap: 10px; align-items: center; margin-bottom: 8px; }
@@ -318,10 +319,15 @@ tr.click { cursor: pointer; }
           </div>
         </div>
         <div class="panel">
-          <div class="panel-h"><h2>🎁 لعبة مجانية للكل</h2><span class="muted" style="font-size:13px;font-weight:700">بتتفتح لأي حد من غير اشتراك لحد التاريخ ده</span></div>
+          <div class="panel-h"><h2>🎁 لعبة مجانية</h2><span class="muted" style="font-size:13px;font-weight:700">بتتفتح من غير اشتراك لحد التاريخ ده — للكل أو لناس معينة</span></div>
           <div class="form">
             <label>اللعبة<select id="cfgFree"><option value="">مفيش</option><option value="shred_mod">SHRED A BILLION</option><option value="shred_dmo">SHRED A BILLION DEMO</option></select></label>
             <label>مفتوحة لحد آخر يوم<input id="cfgFreeUntil" type="date" dir="ltr" /></label>
+            <label>لمين<select id="cfgFreeWho"><option value="all">للكل</option><option value="some">لحسابات معينة بس</option></select></label>
+          </div>
+          <div id="freeSome" class="form hidden" style="margin-top:14px">
+            <label>ضيف حساب من اللي سجّلوا في البرنامج<select id="freeAdd"></select></label>
+            <label style="grid-column:1/-1">الإيميلات (كل إيميل في سطر)<textarea id="cfgFreeFor" rows="4" dir="ltr" spellcheck="false" placeholder="name@gmail.com"></textarea></label>
           </div>
         </div>
         <div class="panel">
@@ -859,7 +865,16 @@ function renderGiftUsers() {
     .map((i) => `<option value="${esc(i.accountUid)}" data-email="${esc(i.accountEmail || '')}" data-name="${esc(i.accountName || '')}">${esc(i.accountName || '')} · ${esc(i.accountEmail || '')}</option>`).join('')
     || '<option value="">مفيش حد سجّل دخول بالبرنامج لسه</option>';
   if (keep) $('#giftUser').value = keep;
+  const em = [...new Set(people.map((i) => String(i.accountEmail || '').toLowerCase()).filter(Boolean))];
+  $('#freeAdd').innerHTML = '<option value="">اختار حساب يتضاف…</option>' + em.map((e) => `<option value="${esc(e)}">${esc(e)}</option>`).join('');
 }
+const freeList = () => [...new Set($('#cfgFreeFor').value.split(/[\s,;]+/).map((x) => x.trim().toLowerCase()).filter((x) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)))];
+$('#cfgFreeWho').onchange = () => $('#freeSome').classList.toggle('hidden', $('#cfgFreeWho').value !== 'some');
+$('#freeAdd').onchange = () => {
+  const e = $('#freeAdd').value;
+  if (e && !freeList().includes(e)) $('#cfgFreeFor').value = [...freeList(), e].join('\n');
+  $('#freeAdd').value = '';
+};
 $('#giftBtn').onclick = async () => {
   const o = $('#giftUser').selectedOptions[0], game = $('#giftGame').value;
   const days = Math.max(1, Math.min(365, parseInt($('#giftDays').value, 10) || 30));
@@ -876,6 +891,9 @@ function fillCfg() {
   $('#cfgPaypal').value = cfg.paypal || '';
   $('#cfgContact').value = cfg.contact || '';
   $('#cfgFree').value = cfg.free_game || '';
+  $('#cfgFreeFor').value = String(cfg.free_for || '').split(',').filter(Boolean).join('\n');
+  $('#cfgFreeWho').value = cfg.free_for ? 'some' : 'all';
+  $('#freeSome').classList.toggle('hidden', !cfg.free_for);
   const fu = Number(cfg.free_until) || Date.UTC(2026, 11, 31, 22);
   $('#cfgFreeUntil').value = new Date(fu - 1).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
 }
@@ -883,6 +901,8 @@ $('#cfgSave').onclick = async () => {
   const v = (id) => $(id).value.trim().slice(0, 120);
   const data = { orange: v('#cfgOrange'), instapay: v('#cfgInsta'), paypal: v('#cfgPaypal'), contact: v('#cfgContact'), free_game: $('#cfgFree').value };
   // open until the END of the chosen day (Cairo time)
+  data.free_for = $('#cfgFreeWho').value === 'some' ? freeList().join(',') : '';
+  if ($('#cfgFreeWho').value === 'some' && !data.free_for && data.free_game) { toast('اكتب إيميل واحد على الأقل أو اختار "للكل"', 'err'); return; }
   const d = $('#cfgFreeUntil').value;
   data.free_until = d ? String(Date.parse(d + 'T00:00:00+02:00') + DAY) : String(Date.UTC(2026, 11, 31, 22));
   for (const g of GAMES) { data['p_' + g.id + '_egp'] = v('#pe_' + g.id); data['p_' + g.id + '_usd'] = v('#pu_' + g.id); }
