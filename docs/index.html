@@ -331,7 +331,7 @@ tr.click { cursor: pointer; }
           </div>
         </div>
         <div class="panel">
-          <div class="panel-h"><h2>🏷️ سعر اشتراك PRO (شهري)</h2></div>
+          <div class="panel-h"><h2>🏷️ الأسعار (اشتراك شهري لكل لعبة، وPRO لحساب التجربة)</h2></div>
           <div class="form" id="cfgPrices"></div>
           <div class="form" style="margin-top:14px"><div class="row"><button id="cfgSave" class="btn primary">حفظ الأرقام والأسعار</button></div></div>
         </div>
@@ -385,11 +385,14 @@ const firebaseConfig = {
   appId: "1:603121835880:web:55110b1a0e3b480d8bc0dd"
 };
 // one subscription for the whole program: IRON PRO opens every game
+// for now every game is still sold on its own; IRON PRO is only shown to the test account
 const GAMES = [
+  { id: 'shred_mod', name: 'SHRED A BILLION', egp: '750', usd: '15', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion.png' },
+  { id: 'shred_dmo', name: 'SHRED A BILLION DEMO', egp: '650', usd: '13', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion_demo.png' },
   { id: 'pro', name: 'IRON PRO', egp: '750', usd: '15', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/renderer/icon.png' },
 ];
 // subscriptions/payments from before PRO (still shown by name)
-const OLD_GAMES = { anime_race: 'سباق الأنمي', shred_mod: 'SHRED A BILLION', shred_dmo: 'SHRED A BILLION DEMO' };
+const OLD_GAMES = { anime_race: 'سباق الأنمي', tuktuk_corniche: 'التوك توك' };
 const LINKS = [
   ['تحميل البرنامج', 'https://github.com/Iron1732004/games-hub/releases/latest'],
   ['لوحة التحكم', 'https://iron1732004.github.io/games-hub/'],
@@ -811,8 +814,10 @@ async function act(fn, done) {
 // add days to one game; the account's computer and contact details are kept
 function extend(uid, game, days, extra = {}) {
   const cur = subs.find((s) => s.uid === uid) || {};
-  game = 'pro'; // everything is IRON PRO now; days already paid for a single game carry over
-  const base = Math.max(Date.now(), ...Object.entries(cur).filter(([k]) => k.startsWith('exp_')).map(([, v]) => Number(v) || 0));
+  // PRO continues from the latest paid date of any game; a single game from its own date
+  const base = game === 'pro'
+    ? Math.max(Date.now(), ...Object.entries(cur).filter(([k]) => k.startsWith('exp_')).map(([, v]) => Number(v) || 0))
+    : Math.max(Date.now(), Number(cur['exp_' + game] || 0));
   const out = { uid, ['exp_' + game]: base + days * DAY, updatedAt: Date.now(), email: extra.email || cur.email || '', name: extra.name || cur.name || '' };
   if (!cur.device) { out.device = ''; out.deviceName = ''; }
   return out;
@@ -845,7 +850,7 @@ async function stopSub(uid, game) {
   if (!(await ask('إيقاف الاشتراك', `إيقاف ${gameName(game)} عند الحساب ده دلوقتي؟`, { yes: 'إيقاف' }))) return;
   const cur = subs.find((s) => s.uid === uid) || {};
   const out = { updatedAt: Date.now() };
-  for (const k of Object.keys(cur)) if (k.startsWith('exp_')) out[k] = Date.now() - 1000; // PRO stops = every game stops
+  if (game === 'pro') for (const k of Object.keys(cur)) if (k.startsWith('exp_')) out[k] = Date.now() - 1000; // PRO stops = every game stops
   out['exp_' + game] = Date.now() - 1000;
   act(() => setDoc(doc(db, 'subs', uid), out, { merge: true }), 'اتوقف');
 }
