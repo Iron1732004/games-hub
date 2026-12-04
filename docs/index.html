@@ -318,7 +318,14 @@ tr.click { cursor: pointer; }
           </div>
         </div>
         <div class="panel">
-          <div class="panel-h"><h2>🏷️ الأسعار (اشتراك شهري لكل لعبة)</h2></div>
+          <div class="panel-h"><h2>🎁 لعبة مجانية للكل</h2><span class="muted" style="font-size:13px;font-weight:700">بتتفتح لأي حد من غير اشتراك لحد التاريخ ده</span></div>
+          <div class="form">
+            <label>اللعبة<select id="cfgFree"><option value="">مفيش</option><option value="shred_mod">SHRED A BILLION</option><option value="shred_dmo">SHRED A BILLION DEMO</option></select></label>
+            <label>مفتوحة لحد آخر يوم<input id="cfgFreeUntil" type="date" dir="ltr" /></label>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><h2>🏷️ سعر اشتراك PRO (شهري)</h2></div>
           <div class="form" id="cfgPrices"></div>
           <div class="form" style="margin-top:14px"><div class="row"><button id="cfgSave" class="btn primary">حفظ الأرقام والأسعار</button></div></div>
         </div>
@@ -868,10 +875,16 @@ function fillCfg() {
   $('#cfgInsta').value = cfg.instapay || '';
   $('#cfgPaypal').value = cfg.paypal || '';
   $('#cfgContact').value = cfg.contact || '';
+  $('#cfgFree').value = cfg.free_game || '';
+  const fu = Number(cfg.free_until) || Date.UTC(2026, 11, 31, 22);
+  $('#cfgFreeUntil').value = new Date(fu - 1).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
 }
 $('#cfgSave').onclick = async () => {
   const v = (id) => $(id).value.trim().slice(0, 120);
-  const data = { orange: v('#cfgOrange'), instapay: v('#cfgInsta'), paypal: v('#cfgPaypal'), contact: v('#cfgContact') };
+  const data = { orange: v('#cfgOrange'), instapay: v('#cfgInsta'), paypal: v('#cfgPaypal'), contact: v('#cfgContact'), free_game: $('#cfgFree').value };
+  // open until the END of the chosen day (Cairo time)
+  const d = $('#cfgFreeUntil').value;
+  data.free_until = d ? String(Date.parse(d + 'T00:00:00+02:00') + DAY) : String(Date.UTC(2026, 11, 31, 22));
   for (const g of GAMES) { data['p_' + g.id + '_egp'] = v('#pe_' + g.id); data['p_' + g.id + '_usd'] = v('#pu_' + g.id); }
   try { await setDoc(doc(db, 'config', 'pay'), data); cfg = data; toast('اتحفظ ✓', 'ok'); renderHome(); }
   catch (e) { toast('محفظش: ' + (e.code || e.message), 'err'); }
