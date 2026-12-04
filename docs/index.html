@@ -175,6 +175,13 @@ tr.click { cursor: pointer; }
   .top { padding: 12px 14px; }
   .linkrow { grid-template-columns: 1fr; }
 }
+.shot-btn { margin-inline-start: 6px; padding: 3px 9px; border-radius: 8px; border: 1px solid rgba(37,211,102,.55); background: rgba(37,211,102,.12); color: #b9ffd0; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.shot-btn:hover { background: rgba(37,211,102,.22); }
+.shot-view { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.82); display: grid; place-items: center; cursor: zoom-out; padding: 30px; }
+.shot-view figure { margin: 0; display: grid; gap: 10px; justify-items: center; max-width: 92vw; }
+.shot-view img { max-width: 92vw; max-height: 80vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.shot-view figcaption { font-weight: 800; color: #fff; }
+.shot-view small { color: #aaa; }
 </style>
 </head>
 <body>
@@ -428,6 +435,8 @@ const gameName = (id) => (gameOf(id) || { name: OLD_GAMES[id] || id || '—' }).
 const gtag = (id) => { const g = gameOf(id); return `<span class="gtag">${g ? `<img src="${esc(g.img)}" alt="" onerror="this.remove()">` : ''}${esc(gameName(id))}</span>`; };
 const name = (u) => (u ? '@' + u : '<span class="muted">مربطش يوزر</span>');
 const copyable = (v) => (v ? `<span class="copy num" data-copy="${esc(v)}" title="دوس عشان تنسخ">${esc(v)}</span>` : '—');
+// the transfer screenshot a buyer attached (optional)
+const shotBtn = (p) => (p.shot ? `<button class="shot-btn" data-shot="${esc(p.id)}" title="سكرين شوت التحويل">📷 الصورة</button>` : '');
 const acct = (o) => `<div class="acct"><b>${esc(o.name || '—')}</b><small>${o.email ? copyable(o.email) : esc(o.uid || '')}</small></div>`;
 
 let installs = [], sessions = [], subs = [], payments = [], median = 0, cfg = {}, cfgLoaded = false;
@@ -490,6 +499,18 @@ document.addEventListener('click', (e) => {
   if (c) { e.stopPropagation(); navigator.clipboard.writeText(c.dataset.copy).then(() => toast('اتنسخ ✓', 'ok')); return; }
   const g = e.target.closest('[data-go]');
   if (g) { e.preventDefault(); go(g.dataset.go); }
+  const sb = e.target.closest('[data-shot]');
+  if (sb) {
+    e.stopPropagation();
+    const pay = payments.find((x) => x.id === sb.dataset.shot);
+    if (pay && /^data:image\/jpeg;base64,/.test(pay.shot || '')) {
+      $('#shotImg').src = pay.shot;
+      $('#shotCap').textContent = `${pay.name || pay.email || ''} · ${METHOD[pay.method] || pay.method} · ${pay.amount} ${pay.currency}`;
+      $('#shotView').classList.remove('hidden');
+    }
+    return;
+  }
+  if (e.target.closest('#shotView')) $('#shotView').classList.add('hidden');
 }, true);
 
 // ---------- pages ----------
@@ -684,7 +705,7 @@ function renderPending() {
   const pend = payments.filter((p) => p.status === 'pending');
   $('#cPending').textContent = pend.length;
   $('#tPending').innerHTML = pend.length ? pend.map((p) => `<tr><td>${acct(p)}</td><td>${gtag(p.game)}</td><td>${esc(METHOD[p.method] || p.method)}</td>
-    <td>${copyable(p.sender)}</td><td>${copyable(p.ref)}</td><td class="num"><b>${esc(p.amount)} ${esc(p.currency)}</b></td>
+    <td>${copyable(p.sender)}</td><td>${copyable(p.ref)}${shotBtn(p)}</td><td class="num"><b>${esc(p.amount)} ${esc(p.currency)}</b></td>
     <td>${when(ts(p.createdAt))}</td><td class="muted">${esc(p.deviceName || '')}</td>
     <td><div class="act"><select data-days="${esc(p.id)}"><option value="30">شهر</option><option value="60">شهرين</option><option value="90">3 شهور</option></select></div></td>
     <td><div class="act"><button class="btn s ok" data-approve="${esc(p.id)}">✓ فعّل</button><button class="btn s no" data-reject="${esc(p.id)}">✕ رفض</button></div></td></tr>`).join('')
@@ -739,7 +760,7 @@ function renderHist() {
   const hist = histList();
   $('#cHist').textContent = hist.length;
   $('#tHist').innerHTML = hist.length ? hist.slice(0, 300).map((p) => `<tr><td>${acct(p)}</td><td>${gtag(p.game)}</td><td>${esc(METHOD[p.method] || p.method)}</td>
-    <td>${copyable(p.sender)}</td><td>${copyable(p.ref)}</td><td class="num">${esc(p.amount)} ${esc(p.currency)}</td>
+    <td>${copyable(p.sender)}</td><td>${copyable(p.ref)}${shotBtn(p)}</td><td class="num">${esc(p.amount)} ${esc(p.currency)}</td>
     <td>${p.status === 'approved' ? '<span class="tag good">اتفعّل</span>' : `<span class="tag low">اترفض</span>${p.note ? ` <span class="muted">${esc(p.note)}</span>` : ''}`}</td>
     <td>${when(ts(p.decidedAt || p.createdAt))}</td></tr>`).join('') : '<tr><td colspan="8" class="empty">لسه مفيش</td></tr>';
 }
@@ -939,5 +960,6 @@ function drawChart(list) {
   svg.innerHTML = grid + line((s) => Number(s.peakViewers || 0), '#ffc443') + line((s) => Number(s.avgViewers || 0), '#2fb4ff');
 }
 </script>
+<div id="shotView" class="shot-view hidden"><figure><img id="shotImg" alt="" /><figcaption id="shotCap"></figcaption><small>دوس في أي حتة عشان تقفل</small></figure></div>
 </body>
 </html>
