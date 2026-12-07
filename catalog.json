@@ -56,5 +56,243 @@
         "Shred a Billion Demo"
       ]
     }
+  ],
+  "ownerGames": [
+    {
+      "id": "bomb_run",
+      "kind": "game",
+      "name": "BOMB RUN",
+      "nameEn": "BOMB RUN",
+      "version": "1.0.48",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/bomb-run-1.0.48/BOMB-RUN.zip",
+      "exe": "Bomb Run.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/bomb_run.jpg",
+      "description": "لعبة فيرست بيرسون: ماسك قنبلة وبتجري في 50 جولة جوه استاد. الهدايا بتساعدك أو بتخرّبك (سجن، بوكس، رجوع جولة، وقت زيادة…). كل التأثيرات بتتظبط من زرار الإعدادات.",
+      "descriptionEn": "First-person run with a bomb in your hands through 50 rounds in a stadium. Gifts help or sabotage you (jail, punches, send back, extra time…). Every effect is set from the Settings button.",
+      "isNew": true,
+      "only": [
+        "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com"
+      ],
+      "commands": [
+        {
+          "id": "add_time",
+          "label": "زوّد وقت القنبلة",
+          "labelEn": "Add bomb time",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 10,
+            "min": 1,
+            "max": 300
+          }
+        },
+        {
+          "id": "free_jail",
+          "label": "خروج من السجن (يقلّل مدة السجن)",
+          "labelEn": "Free from jail (cuts the jail time)",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 5,
+            "min": 0.5,
+            "max": 120
+          }
+        },
+        {
+          "id": "skip_round",
+          "label": "تخطي جولة (طيران في السما)",
+          "labelEn": "Skip round (fly through the sky)",
+          "group": "help",
+          "duration": {
+            "unit": "rounds",
+            "default": 1,
+            "min": 1,
+            "max": 49,
+            "step": 1
+          }
+        },
+        {
+          "id": "win_add",
+          "label": "فوز (+ونات واحتفال)",
+          "labelEn": "Win (+wins, celebration)",
+          "group": "help",
+          "duration": {
+            "unit": "wins",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "wins_5",
+          "label": "5 مرات فوز (احتفال كبير)",
+          "labelEn": "5 full wins (big celebration)",
+          "group": "help",
+          "duration": {
+            "unit": "wins",
+            "default": 5,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "like",
+          "label": "سرعة جري (لكل لايك)",
+          "labelEn": "Speed boost (per like)",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 0.2,
+            "min": 0.05,
+            "max": 15,
+            "step": 0.05
+          }
+        },
+        {
+          "id": "punch_left",
+          "label": "بوكس من الشمال",
+          "labelEn": "Punch from the left",
+          "group": "sabotage",
+          "duration": {
+            "unit": "force",
+            "default": 9,
+            "min": 1,
+            "max": 30
+          }
+        },
+        {
+          "id": "punch_right",
+          "label": "بوكس من اليمين",
+          "labelEn": "Punch from the right",
+          "group": "sabotage",
+          "duration": {
+            "unit": "force",
+            "default": 9,
+            "min": 1,
+            "max": 30
+          }
+        },
+        {
+          "id": "punch_random",
+          "label": "بوكس من جنب عشوائي",
+          "labelEn": "Punch (random side)",
+          "group": "sabotage",
+          "duration": {
+            "unit": "force",
+            "default": 9,
+            "min": 1,
+            "max": 30
+          }
+        },
+        {
+          "id": "jail",
+          "label": "سجن",
+          "labelEn": "Jail",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 5,
+            "min": 0.5,
+            "max": 120
+          }
+        },
+        {
+          "id": "send_back",
+          "label": "رجوع جولة (فتحة في الأرض)",
+          "labelEn": "Send back a round (hatch)",
+          "group": "sabotage",
+          "duration": {
+            "unit": "rounds",
+            "default": 1,
+            "min": 1,
+            "max": 49,
+            "step": 1
+          }
+        },
+        {
+          "id": "lose_wins",
+          "label": "خصم ونات",
+          "labelEn": "Lose wins",
+          "group": "sabotage",
+          "duration": {
+            "unit": "wins",
+            "default": 5,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "follow",
+          "label": "تبطيء (لكل فولو)",
+          "labelEn": "Slow down (per follow)",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 2,
+            "min": 0.5,
+            "max": 15
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "command": "like",
+          "type": "like",
+          "count": 1
+        },
+        {
+          "command": "follow",
+          "type": "follow",
+          "count": 1
+        }
+      ],
+      "options": [
+        {
+          "id": "round_time",
+          "label": "وقت القنبلة في كل جولة",
+          "labelEn": "Bomb time every round",
+          "min": 5,
+          "max": 300,
+          "step": 1,
+          "default": 30,
+          "unit": "s"
+        },
+        {
+          "id": "max_time",
+          "label": "أقصى وقت بعد الإضافة",
+          "labelEn": "Most bomb time after adding",
+          "min": 10,
+          "max": 600,
+          "step": 1,
+          "default": 60,
+          "unit": "s"
+        },
+        {
+          "id": "goal",
+          "label": "هدف الونات",
+          "labelEn": "Wins goal",
+          "min": 1,
+          "max": 100000000,
+          "step": 1,
+          "default": 1000,
+          "unit": "wins"
+        },
+        {
+          "id": "set_wins",
+          "label": "عدد الونات دلوقتي",
+          "labelEn": "Wins right now",
+          "min": -1000000000,
+          "max": 1000000000,
+          "step": 1,
+          "default": 0,
+          "unit": "wins",
+          "action": true
+        }
+      ]
+    }
   ]
 }
