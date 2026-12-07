@@ -72,7 +72,8 @@
       "isNew": true,
       "only": [
         "hassaniron70@gmail.com",
-        "hgomaa916@gmail.com"
+        "hgomaa916@gmail.com",
+        "abdelrahmangomaa220@gmail.com"
       ],
       "commands": [
         {
@@ -291,6 +292,107 @@
           "default": 0,
           "unit": "wins",
           "action": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "d1",
+          "cmd": "add_time",
+          "type": "gift",
+          "value": "TikTok",
+          "count": 1,
+          "on": true,
+          "dur": 10
+        },
+        {
+          "id": "d2",
+          "cmd": "free_jail",
+          "type": "gift",
+          "value": "G O A T Busker",
+          "count": 1,
+          "on": true,
+          "dur": 5
+        },
+        {
+          "id": "d3",
+          "cmd": "skip_round",
+          "type": "gift",
+          "value": "Witchy Kitty",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "d4",
+          "cmd": "skip_round",
+          "type": "gift",
+          "value": "Hat and Mustache",
+          "count": 1,
+          "on": true,
+          "dur": 10
+        },
+        {
+          "id": "d5",
+          "cmd": "wins_5",
+          "type": "gift",
+          "value": "Manifesting",
+          "count": 1,
+          "on": true,
+          "dur": 5
+        },
+        {
+          "id": "d6",
+          "cmd": "like",
+          "type": "like",
+          "value": "",
+          "count": 100,
+          "on": true,
+          "dur": 0.5
+        },
+        {
+          "id": "d7",
+          "cmd": "punch_random",
+          "type": "gift",
+          "value": "Rose",
+          "count": 1,
+          "on": true,
+          "dur": 9
+        },
+        {
+          "id": "d8",
+          "cmd": "jail",
+          "type": "gift",
+          "value": "Perfume",
+          "count": 1,
+          "on": true,
+          "dur": 5
+        },
+        {
+          "id": "d9",
+          "cmd": "send_back",
+          "type": "gift",
+          "value": "Doughnut",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "d10",
+          "cmd": "send_back",
+          "type": "gift",
+          "value": "Cap",
+          "count": 1,
+          "on": true,
+          "dur": 10
+        },
+        {
+          "id": "d11",
+          "cmd": "lose_wins",
+          "type": "gift",
+          "value": "Money Gun",
+          "count": 1,
+          "on": true,
+          "dur": 5
         }
       ]
     }
