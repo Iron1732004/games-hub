@@ -820,7 +820,7 @@ function renderUsers() {
     <td>${isLive(i) ? '<span class="tag good">لايف</span>' : isOnline(i) ? '<span class="tag blue">فاتح البرنامج</span>' : '<span class="tag gray">مش لايف</span>'}</td>
     <td>${i.linked ? '<span class="tag good">مربوط</span>' : '<span class="tag low">مش مربوط</span>'}</td>
     <td class="num">${fmt(count[i.uid])}</td><td class="num">${count[i.uid] ? fmt(Math.round(avg[i.uid] / count[i.uid])) : '—'}</td>
-    <td>${ago(last[i.uid])}</td><td>${ago(ts(i.lastSeen))}</td><td class="num">${esc(i.version || '')}</td><td>${subTag(i.accountUid || '', i.accountEmail)}</td></tr>`).join('')
+    <td>${ago(last[i.uid])}</td><td>${ago(ts(i.lastSeen))}</td><td class="num">${esc(i.version || '')}${i.catalogState && i.catalogState !== 'ok' ? `<div style="color:#ff6b6b;font-size:11px" title="${esc(i.catalogError || '')}">القايمة: ${esc(i.catalogState)}</div>` : ''}${i.catalogGames !== undefined ? `<div style="opacity:.6;font-size:10px" dir="ltr">${esc(i.catalogGames)}${i.catalogFrom && i.catalogFrom !== 'main' ? ' · ' + esc(i.catalogFrom) : ''}</div>` : ''}</td><td>${subTag(i.accountUid || '', i.accountEmail)}</td></tr>`).join('')
     : '<tr><td colspan="9" class="empty">مفيش حد هنا</td></tr>';
   wireRows('#tUsers');
 }
