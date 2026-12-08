@@ -63,8 +63,8 @@
       "kind": "game",
       "name": "BOMB RUN",
       "nameEn": "BOMB RUN",
-      "version": "1.0.49",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/bomb-run-1.0.49/BOMB-RUN.zip",
+      "version": "1.0.50",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/bomb-run-1.0.50/BOMB-RUN.zip",
       "exe": "Bomb Run.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/bomb_run.jpg",
       "description": "لعبة فيرست بيرسون: ماسك قنبلة وبتجري في 50 جولة جوه استاد. الهدايا بتساعدك أو بتخرّبك (سجن، بوكس، رجوع جولة، وقت زيادة…). كل التأثيرات بتتظبط من زرار الإعدادات.",
@@ -401,12 +401,12 @@
       "kind": "game",
       "name": "DRINK OCEAN",
       "nameEn": "DRINK OCEAN",
-      "version": "1.0.60",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/drink-ocean-1.0.60/DRINK-OCEAN.zip",
+      "version": "1.0.61",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/drink-ocean-1.0.61/DRINK-OCEAN.zip",
       "exe": "Drink Ocean.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/drink_ocean.jpg",
-      "description": "لعبة فيرست بيرسون: معاك خرطوم بتشفط بيه مية البحر لحد ما توصل صفر وتكسب. الهدايا بتزوّد المية أو بتشيلها، وكل هدية وكميتها بتتظبط من زرار الإعدادات.",
-      "descriptionEn": "First-person: suck the whole sea dry with a hose until it reaches zero and win. Gifts add or remove water; every gift and its amount is set from the Settings button.",
+      "description": "لعبة فيرست بيرسون: معاك خرطوم بتشفط بيه مية البحر لحد ما توصل صفر وتكسب. الهدايا بتزوّد المية أو تشيلها، وبتسرّع الشفط أو تبطّأه أو توقفه، أو بتفضّي خزنة الخرطوم. كل هدية وكميتها بتتظبط من زرار الإعدادات.",
+      "descriptionEn": "First-person: suck the whole sea dry with a hose until it reaches zero and win. Gifts add or remove water, speed up, slow down or stop the suction, or empty the hose storage; every gift and its amount is set from the Settings button.",
       "isNew": true,
       "commands": [
         {
@@ -434,6 +434,51 @@
             "step": 1
           },
           "group": "help"
+        },
+        {
+          "id": "speed_boost",
+          "label": "شفط أسرع (×2)",
+          "labelEn": "Fast suction (x2)",
+          "duration": {
+            "unit": "s",
+            "default": 10,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          },
+          "group": "help"
+        },
+        {
+          "id": "empty_storage",
+          "label": "فضّي خزنة الخرطوم",
+          "labelEn": "Empty hose storage",
+          "group": "help"
+        },
+        {
+          "id": "slow_suction",
+          "label": "شفط أبطأ",
+          "labelEn": "Slow suction",
+          "duration": {
+            "unit": "s",
+            "default": 10,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          },
+          "group": "sabotage"
+        },
+        {
+          "id": "stop_suction",
+          "label": "وقف الشفط",
+          "labelEn": "Stop suction",
+          "duration": {
+            "unit": "s",
+            "default": 5,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          },
+          "group": "sabotage"
         }
       ],
       "rules": [
