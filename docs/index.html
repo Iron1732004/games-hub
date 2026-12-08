@@ -391,15 +391,12 @@ const firebaseConfig = {
   messagingSenderId: "603121835880",
   appId: "1:603121835880:web:55110b1a0e3b480d8bc0dd"
 };
-// one subscription for the whole program: IRON PRO opens every game
-// for now every game is still sold on its own; IRON PRO is only shown to the test account
+// one subscription for the whole program: "pro" opens every game (per-game subscriptions ended Dec 2026)
 const GAMES = [
-  { id: 'shred_mod', name: 'SHRED A BILLION', egp: '750', usd: '15', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion.png' },
-  { id: 'shred_dmo', name: 'SHRED A BILLION DEMO', egp: '650', usd: '13', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion_demo.png' },
-  { id: 'pro', name: 'IRON PRO', egp: '750', usd: '15', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/renderer/icon.png' },
+  { id: 'pro', name: 'اشتراك IRON', egp: '750', usd: '15', wasEgp: '1000', wasUsd: '20', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/build/icon.png' },
 ];
-// subscriptions/payments from before PRO (still shown by name)
-const OLD_GAMES = { anime_race: 'سباق الأنمي', tuktuk_corniche: 'التوك توك' };
+// subscriptions/payments from before (still shown by name)
+const OLD_GAMES = { anime_race: 'سباق الأنمي', tuktuk_corniche: 'التوك توك', shred_mod: 'SHRED A BILLION', shred_dmo: 'SHRED A BILLION DEMO' };
 const LINKS = [
   ['تحميل البرنامج', 'https://github.com/Iron1732004/games-hub/releases/latest'],
   ['لوحة التحكم', 'https://iron1732004.github.io/games-hub/'],
@@ -840,7 +837,8 @@ function extend(uid, game, days, extra = {}) {
     ? Math.max(Date.now(), ...Object.entries(cur).filter(([k]) => k.startsWith('exp_')).map(([, v]) => Number(v) || 0))
     : Math.max(Date.now(), Number(cur['exp_' + game] || 0));
   const out = { uid, ['exp_' + game]: base + days * DAY, updatedAt: Date.now(), email: extra.email || cur.email || '', name: extra.name || cur.name || '' };
-  if (!cur.device) { out.device = ''; out.deviceName = ''; }
+  // the account is tied to the computer that paid (if it has none yet); "فك الجهاز" frees it again
+  if (!cur.device) { out.device = /^[0-9a-f]{32}$/.test(extra.device || '') ? extra.device : ''; out.deviceName = out.device ? String(extra.deviceName || '').slice(0, 40) : ''; if (out.device) out.boundAt = Date.now(); }
   return out;
 }
 async function approve(id, days) {
@@ -911,7 +909,9 @@ $('#giftBtn').onclick = async () => {
 function fillCfg() {
   cfgLoaded = true;
   $('#cfgPrices').innerHTML = GAMES.map((g) => `<label>${esc(g.name)} بالجنيه<input id="pe_${g.id}" type="text" dir="ltr" value="${esc(cfg['p_' + g.id + '_egp'] || g.egp)}" /></label>
-    <label>${esc(g.name)} بالدولار<input id="pu_${g.id}" type="text" dir="ltr" value="${esc(cfg['p_' + g.id + '_usd'] || g.usd)}" /></label>`).join('');
+    <label>${esc(g.name)} بالدولار<input id="pu_${g.id}" type="text" dir="ltr" value="${esc(cfg['p_' + g.id + '_usd'] || g.usd)}" /></label>
+    <label>السعر القديم (متشطّب) بالجنيه — 0 = من غير عرض<input id="pwe_${g.id}" type="text" dir="ltr" value="${esc(cfg['p_' + g.id + '_was_egp'] ?? g.wasEgp ?? '')}" /></label>
+    <label>السعر القديم (متشطّب) بالدولار — 0 = من غير عرض<input id="pwu_${g.id}" type="text" dir="ltr" value="${esc(cfg['p_' + g.id + '_was_usd'] ?? g.wasUsd ?? '')}" /></label>`).join('');
   $('#cfgOrange').value = cfg.orange || '';
   $('#cfgInsta').value = cfg.instapay || '';
   $('#cfgPaypal').value = cfg.paypal || '';
@@ -931,7 +931,7 @@ $('#cfgSave').onclick = async () => {
   if ($('#cfgFreeWho').value === 'some' && !data.free_for && data.free_game) { toast('اكتب إيميل واحد على الأقل أو اختار "للكل"', 'err'); return; }
   const d = $('#cfgFreeUntil').value;
   data.free_until = d ? String(Date.parse(d + 'T00:00:00+02:00') + DAY) : String(Date.UTC(2026, 11, 31, 22));
-  for (const g of GAMES) { data['p_' + g.id + '_egp'] = v('#pe_' + g.id); data['p_' + g.id + '_usd'] = v('#pu_' + g.id); }
+  for (const g of GAMES) { data['p_' + g.id + '_egp'] = v('#pe_' + g.id); data['p_' + g.id + '_usd'] = v('#pu_' + g.id); data['p_' + g.id + '_was_egp'] = v('#pwe_' + g.id); data['p_' + g.id + '_was_usd'] = v('#pwu_' + g.id); }
   try { await setDoc(doc(db, 'config', 'pay'), data); cfg = data; toast('اتحفظ ✓', 'ok'); renderHome(); }
   catch (e) { toast('محفظش: ' + (e.code || e.message), 'err'); }
 };
