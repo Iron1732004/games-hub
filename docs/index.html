@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>IRON — لوحة التحكم</title>
+<title>Iron.Live — لوحة التحكم</title>
 <link rel="icon" href="icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -187,7 +187,7 @@ tr.click { cursor: pointer; }
 <body>
 <div id="gate" class="gate">
   <img src="icon.png" alt="" />
-  <h1>لوحة تحكم IRON</h1>
+  <h1>لوحة تحكم Iron.Live</h1>
   <p>الصفحة دي لصاحب البرنامج بس.</p>
   <button id="signin" class="btn primary">تسجيل الدخول بجوجل</button>
   <div id="gateErr" class="err hidden"></div>
@@ -195,7 +195,7 @@ tr.click { cursor: pointer; }
 
 <div id="app" class="shell hidden">
   <aside>
-    <div class="brand"><img src="icon.png" alt="" /><div><b>IRON</b><small>لوحة التحكم</small></div></div>
+    <div class="brand"><img src="icon.png" alt="" /><div><b>Iron.Live</b><small>لوحة التحكم</small></div></div>
     <button class="nav on" data-p="home"><i>🏠</i>الرئيسية</button>
     <button class="nav" data-p="pending"><i>🧾</i>طلبات الدفع<span class="badge" id="bPending"></span></button>
     <button class="nav" data-p="subs"><i>👥</i>المشتركين</button>
@@ -393,7 +393,7 @@ const firebaseConfig = {
 };
 // one subscription for the whole program: "pro" opens every game (per-game subscriptions ended Dec 2026)
 const GAMES = [
-  { id: 'pro', name: 'اشتراك IRON', egp: '750', usd: '15', wasEgp: '1000', wasUsd: '20', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/build/icon.png' },
+  { id: 'pro', name: 'اشتراك Iron.Live', egp: '750', usd: '15', wasEgp: '1000', wasUsd: '20', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/build/icon.png' },
 ];
 // subscriptions/payments from before (still shown by name)
 const OLD_GAMES = { anime_race: 'سباق الأنمي', tuktuk_corniche: 'التوك توك', shred_mod: 'SHRED A BILLION', shred_dmo: 'SHRED A BILLION DEMO' };
@@ -590,7 +590,7 @@ async function load() {
     if (fresh.length) { beep(); toast(`🧾 ${fresh.length} طلب دفع جديد`, 'ok'); }
   }
   knownPending = new Set(pend);
-  document.title = (pend.length ? `(${pend.length}) ` : '') + 'IRON — لوحة التحكم';
+  document.title = (pend.length ? `(${pend.length}) ` : '') + 'Iron.Live — لوحة التحكم';
   render();
   return true;
 }
