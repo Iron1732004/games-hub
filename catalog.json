@@ -1,602 +1,1153 @@
 {
-  "games": [
+ "games": [
+  {
+   "id": "shred_mod",
+   "kind": "mod",
+   "name": "SHRED A BILLION",
+   "nameEn": "SHRED A BILLION",
+   "version": "1.0.5",
+   "steamFolder": "SHRED A BILLION",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/shred-a-billion-1.0.5/SHRED-A-BILLION.zip",
+   "description": "مود تيك توك للعبة SHRED A BILLION على ستيم: الهدايا بتضيف وبتشيل فلوس من الخزنة. محتاج اللعبة تكون متسطّبة عندك من ستيم.",
+   "descriptionEn": "TikTok mod for SHRED A BILLION on Steam: gifts add and remove money from the vault. Requires the game installed from Steam.",
+   "commands": [],
+   "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion.png",
+   "isNew": true,
+   "extras": [
     {
-      "id": "shred_mod",
-      "kind": "mod",
-      "name": "SHRED A BILLION",
-      "nameEn": "SHRED A BILLION",
-      "version": "1.0.5",
-      "steamFolder": "SHRED A BILLION",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/shred-a-billion-1.0.5/SHRED-A-BILLION.zip",
-      "description": "مود تيك توك للعبة SHRED A BILLION على ستيم: الهدايا بتضيف وبتشيل فلوس من الخزنة. محتاج اللعبة تكون متسطّبة عندك من ستيم.",
-      "descriptionEn": "TikTok mod for SHRED A BILLION on Steam: gifts add and remove money from the vault. Requires the game installed from Steam.",
-      "commands": [],
-      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion.png",
-      "isNew": true,
-      "extras": [
-        {
-          "name": "ملف قواعد الهدايا (VIEWERS VS STREAMER)",
-          "name_en": "Gift rules file (VIEWERS VS STREAMER)",
-          "file": "VIEWERS_VS_STREAMER.json",
-          "url": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/extras/shred_mod/VIEWERS_VS_STREAMER.json"
-        },
-        {
-          "name": "صورة الهدايا للبث",
-          "name_en": "Gifts picture for the stream",
-          "file": "SHRED_gifts.png",
-          "url": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/extras/shred_mod/SHRED_gifts.png"
-        }
-      ],
-      "hold": {
-        "accounts": [
-          "karimammar50505050@gmail.com",
-          "sayd.nemo@gmail.com"
-        ],
-        "version": "1.0.4",
-        "download": "https://github.com/Iron1732004/iron-games/releases/download/shred-a-billion-1.0.4/SHRED-A-BILLION.zip"
-      }
+     "name": "ملف قواعد الهدايا (VIEWERS VS STREAMER)",
+     "name_en": "Gift rules file (VIEWERS VS STREAMER)",
+     "file": "VIEWERS_VS_STREAMER.json",
+     "url": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/extras/shred_mod/VIEWERS_VS_STREAMER.json"
     },
     {
-      "id": "shred_dmo",
-      "kind": "mod",
-      "name": "SHRED A BILLION DEMO",
-      "nameEn": "SHRED A BILLION DEMO",
-      "version": "1.0.0",
-      "steamFolder": "SHRED A BILLION Demo",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/shred-a-billion-demo-1.0.0/SHRED-A-BILLION-DEMO.zip",
-      "description": "مود تيك توك لديمو SHRED A BILLION على ستيم (الديمو نفسه مجاني على ستيم): الهدايا بتضيف وبتشيل فلوس من الخزنة.",
-      "descriptionEn": "TikTok mod for the SHRED A BILLION demo on Steam (the demo itself is free on Steam): gifts add and remove money from the vault.",
-      "commands": [],
-      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion_demo.png",
-      "isNew": true,
-      "steamFolders": [
-        "SHRED A BILLION DEMO",
-        "ShredABillionDemo",
-        "SHRED A BILLION Demo",
-        "Shred a Billion Demo"
-      ]
+     "name": "صورة الهدايا للبث",
+     "name_en": "Gifts picture for the stream",
+     "file": "SHRED_gifts.png",
+     "url": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/extras/shred_mod/SHRED_gifts.png"
     }
-  ],
-  "ownerGames": [
+   ],
+   "hold": {
+    "accounts": [
+     "karimammar50505050@gmail.com",
+     "sayd.nemo@gmail.com"
+    ],
+    "version": "1.0.4",
+    "download": "https://github.com/Iron1732004/iron-games/releases/download/shred-a-billion-1.0.4/SHRED-A-BILLION.zip"
+   }
+  },
+  {
+   "id": "shred_dmo",
+   "kind": "mod",
+   "name": "SHRED A BILLION DEMO",
+   "nameEn": "SHRED A BILLION DEMO",
+   "version": "1.0.0",
+   "steamFolder": "SHRED A BILLION Demo",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/shred-a-billion-demo-1.0.0/SHRED-A-BILLION-DEMO.zip",
+   "description": "مود تيك توك لديمو SHRED A BILLION على ستيم (الديمو نفسه مجاني على ستيم): الهدايا بتضيف وبتشيل فلوس من الخزنة.",
+   "descriptionEn": "TikTok mod for the SHRED A BILLION demo on Steam (the demo itself is free on Steam): gifts add and remove money from the vault.",
+   "commands": [],
+   "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/shred_a_billion_demo.png",
+   "isNew": true,
+   "steamFolders": [
+    "SHRED A BILLION DEMO",
+    "ShredABillionDemo",
+    "SHRED A BILLION Demo",
+    "Shred a Billion Demo"
+   ]
+  }
+ ],
+ "ownerGames": [
+  {
+   "id": "bomb_run",
+   "kind": "game",
+   "name": "BOMB RUN",
+   "nameEn": "BOMB RUN",
+   "version": "1.0.63",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/bomb-run-1.0.63/BOMB-RUN.zip",
+   "exe": "Bomb Run.exe",
+   "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/bomb_run.jpg",
+   "description": "لعبة فيرست بيرسون: ماسك قنبلة وبتجري في 50 جولة جوه استاد. الهدايا بتساعدك أو بتخرّبك (سجن، بوكس، رجوع جولة، وقت زيادة…). كل التأثيرات بتتظبط من زرار الإعدادات.",
+   "descriptionEn": "First-person run with a bomb in your hands through 50 rounds in a stadium. Gifts help or sabotage you (jail, punches, send back, extra time…). Every effect is set from the Settings button.",
+   "isNew": true,
+   "only": [
+    "hassaniron70@gmail.com",
+    "hgomaa916@gmail.com",
+    "abdelrahmangomaa220@gmail.com"
+   ],
+   "commands": [
     {
-      "id": "bomb_run",
-      "kind": "game",
-      "name": "BOMB RUN",
-      "nameEn": "BOMB RUN",
-      "version": "1.0.50",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/bomb-run-1.0.50/BOMB-RUN.zip",
-      "exe": "Bomb Run.exe",
-      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/bomb_run.jpg",
-      "description": "لعبة فيرست بيرسون: ماسك قنبلة وبتجري في 50 جولة جوه استاد. الهدايا بتساعدك أو بتخرّبك (سجن، بوكس، رجوع جولة، وقت زيادة…). كل التأثيرات بتتظبط من زرار الإعدادات.",
-      "descriptionEn": "First-person run with a bomb in your hands through 50 rounds in a stadium. Gifts help or sabotage you (jail, punches, send back, extra time…). Every effect is set from the Settings button.",
-      "isNew": true,
-      "only": [
-        "hassaniron70@gmail.com",
-        "hgomaa916@gmail.com",
-        "abdelrahmangomaa220@gmail.com"
-      ],
-      "commands": [
-        {
-          "id": "add_time",
-          "label": "زوّد وقت القنبلة",
-          "labelEn": "Add bomb time",
-          "group": "help",
-          "duration": {
-            "unit": "s",
-            "default": 10,
-            "min": 1,
-            "max": 300
-          }
-        },
-        {
-          "id": "free_jail",
-          "label": "خروج من السجن (يقلّل مدة السجن)",
-          "labelEn": "Free from jail (cuts the jail time)",
-          "group": "help",
-          "duration": {
-            "unit": "s",
-            "default": 5,
-            "min": 0.5,
-            "max": 120
-          }
-        },
-        {
-          "id": "skip_round",
-          "label": "تخطي جولة (طيران في السما)",
-          "labelEn": "Skip round (fly through the sky)",
-          "group": "help",
-          "duration": {
-            "unit": "rounds",
-            "default": 1,
-            "min": 1,
-            "max": 49,
-            "step": 1
-          }
-        },
-        {
-          "id": "win_add",
-          "label": "فوز (+ونات واحتفال)",
-          "labelEn": "Win (+wins, celebration)",
-          "group": "help",
-          "duration": {
-            "unit": "wins",
-            "default": 1,
-            "min": 1,
-            "max": 1000000,
-            "step": 1
-          }
-        },
-        {
-          "id": "wins_5",
-          "label": "5 مرات فوز (احتفال كبير)",
-          "labelEn": "5 full wins (big celebration)",
-          "group": "help",
-          "duration": {
-            "unit": "wins",
-            "default": 5,
-            "min": 1,
-            "max": 1000000,
-            "step": 1
-          }
-        },
-        {
-          "id": "like",
-          "label": "سرعة جري (لكل لايك)",
-          "labelEn": "Speed boost (per like)",
-          "group": "help",
-          "duration": {
-            "unit": "s",
-            "default": 0.2,
-            "min": 0.05,
-            "max": 15,
-            "step": 0.05
-          }
-        },
-        {
-          "id": "punch_left",
-          "label": "بوكس من الشمال",
-          "labelEn": "Punch from the left",
-          "group": "sabotage",
-          "duration": {
-            "unit": "force",
-            "default": 9,
-            "min": 1,
-            "max": 30
-          }
-        },
-        {
-          "id": "punch_right",
-          "label": "بوكس من اليمين",
-          "labelEn": "Punch from the right",
-          "group": "sabotage",
-          "duration": {
-            "unit": "force",
-            "default": 9,
-            "min": 1,
-            "max": 30
-          }
-        },
-        {
-          "id": "punch_random",
-          "label": "بوكس من جنب عشوائي",
-          "labelEn": "Punch (random side)",
-          "group": "sabotage",
-          "duration": {
-            "unit": "force",
-            "default": 9,
-            "min": 1,
-            "max": 30
-          }
-        },
-        {
-          "id": "jail",
-          "label": "سجن",
-          "labelEn": "Jail",
-          "group": "sabotage",
-          "duration": {
-            "unit": "s",
-            "default": 5,
-            "min": 0.5,
-            "max": 120
-          }
-        },
-        {
-          "id": "send_back",
-          "label": "رجوع جولة (فتحة في الأرض)",
-          "labelEn": "Send back a round (hatch)",
-          "group": "sabotage",
-          "duration": {
-            "unit": "rounds",
-            "default": 1,
-            "min": 1,
-            "max": 49,
-            "step": 1
-          }
-        },
-        {
-          "id": "lose_wins",
-          "label": "خصم ونات",
-          "labelEn": "Lose wins",
-          "group": "sabotage",
-          "duration": {
-            "unit": "wins",
-            "default": 5,
-            "min": 1,
-            "max": 1000000,
-            "step": 1
-          }
-        },
-        {
-          "id": "follow",
-          "label": "تبطيء (لكل فولو)",
-          "labelEn": "Slow down (per follow)",
-          "group": "sabotage",
-          "duration": {
-            "unit": "s",
-            "default": 2,
-            "min": 0.5,
-            "max": 15
-          }
-        }
-      ],
-      "triggers": [
-        {
-          "command": "like",
-          "type": "like",
-          "count": 1
-        },
-        {
-          "command": "follow",
-          "type": "follow",
-          "count": 1
-        }
-      ],
-      "options": [
-        {
-          "id": "round_time",
-          "label": "وقت القنبلة في كل جولة",
-          "labelEn": "Bomb time every round",
-          "min": 5,
-          "max": 300,
-          "step": 1,
-          "default": 30,
-          "unit": "s"
-        },
-        {
-          "id": "max_time",
-          "label": "أقصى وقت بعد الإضافة",
-          "labelEn": "Most bomb time after adding",
-          "min": 10,
-          "max": 600,
-          "step": 1,
-          "default": 60,
-          "unit": "s"
-        },
-        {
-          "id": "goal",
-          "label": "هدف الونات",
-          "labelEn": "Wins goal",
-          "min": 1,
-          "max": 100000000,
-          "step": 1,
-          "default": 1000,
-          "unit": "wins"
-        },
-        {
-          "id": "set_wins",
-          "label": "عدد الونات دلوقتي",
-          "labelEn": "Wins right now",
-          "min": -1000000000,
-          "max": 1000000000,
-          "step": 1,
-          "default": 0,
-          "unit": "wins",
-          "action": true
-        }
-      ],
-      "rules": [
-        {
-          "id": "d1",
-          "cmd": "add_time",
-          "type": "gift",
-          "value": "TikTok",
-          "count": 1,
-          "on": true,
-          "dur": 10
-        },
-        {
-          "id": "d2",
-          "cmd": "free_jail",
-          "type": "gift",
-          "value": "G O A T Busker",
-          "count": 1,
-          "on": true,
-          "dur": 5
-        },
-        {
-          "id": "d3",
-          "cmd": "skip_round",
-          "type": "gift",
-          "value": "Witchy Kitty",
-          "count": 1,
-          "on": true,
-          "dur": 1
-        },
-        {
-          "id": "d4",
-          "cmd": "skip_round",
-          "type": "gift",
-          "value": "Hat and Mustache",
-          "count": 1,
-          "on": true,
-          "dur": 10
-        },
-        {
-          "id": "d5",
-          "cmd": "wins_5",
-          "type": "gift",
-          "value": "Manifesting",
-          "count": 1,
-          "on": true,
-          "dur": 5
-        },
-        {
-          "id": "d6",
-          "cmd": "like",
-          "type": "like",
-          "value": "",
-          "count": 100,
-          "on": true,
-          "dur": 0.5
-        },
-        {
-          "id": "d7",
-          "cmd": "punch_random",
-          "type": "gift",
-          "value": "Rose",
-          "count": 1,
-          "on": true,
-          "dur": 9
-        },
-        {
-          "id": "d8",
-          "cmd": "jail",
-          "type": "gift",
-          "value": "Perfume",
-          "count": 1,
-          "on": true,
-          "dur": 5
-        },
-        {
-          "id": "d9",
-          "cmd": "send_back",
-          "type": "gift",
-          "value": "Doughnut",
-          "count": 1,
-          "on": true,
-          "dur": 1
-        },
-        {
-          "id": "d10",
-          "cmd": "send_back",
-          "type": "gift",
-          "value": "Cap",
-          "count": 1,
-          "on": true,
-          "dur": 10
-        },
-        {
-          "id": "d11",
-          "cmd": "lose_wins",
-          "type": "gift",
-          "value": "Money Gun",
-          "count": 1,
-          "on": true,
-          "dur": 5
-        }
-      ]
+     "id": "add_time",
+     "label": "زوّد وقت القنبلة",
+     "labelEn": "Add bomb time",
+     "group": "help",
+     "duration": {
+      "unit": "s",
+      "default": 10,
+      "min": 1,
+      "max": 300
+     }
     },
     {
-      "id": "drink_ocean",
-      "kind": "game",
-      "name": "DRINK OCEAN",
-      "nameEn": "DRINK OCEAN",
-      "version": "1.0.61",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/drink-ocean-1.0.61/DRINK-OCEAN.zip",
-      "exe": "Drink Ocean.exe",
-      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/drink_ocean.jpg",
-      "description": "لعبة فيرست بيرسون: معاك خرطوم بتشفط بيه مية البحر لحد ما توصل صفر وتكسب. الهدايا بتزوّد المية أو تشيلها، وبتسرّع الشفط أو تبطّأه أو توقفه، أو بتفضّي خزنة الخرطوم. كل هدية وكميتها بتتظبط من زرار الإعدادات.",
-      "descriptionEn": "First-person: suck the whole sea dry with a hose until it reaches zero and win. Gifts add or remove water, speed up, slow down or stop the suction, or empty the hose storage; every gift and its amount is set from the Settings button.",
-      "isNew": true,
-      "commands": [
-        {
-          "id": "add_water",
-          "label": "زوّد مية",
-          "labelEn": "Add water",
-          "duration": {
-            "unit": "water",
-            "default": 100000,
-            "min": 1,
-            "max": 1000000000000000,
-            "step": 1
-          },
-          "group": "sabotage"
-        },
-        {
-          "id": "remove_water",
-          "label": "شيل مية",
-          "labelEn": "Remove water",
-          "duration": {
-            "unit": "water",
-            "default": 100000,
-            "min": 1,
-            "max": 1000000000000000,
-            "step": 1
-          },
-          "group": "help"
-        },
-        {
-          "id": "speed_boost",
-          "label": "شفط أسرع (×2)",
-          "labelEn": "Fast suction (x2)",
-          "duration": {
-            "unit": "s",
-            "default": 10,
-            "min": 1,
-            "max": 300,
-            "step": 1
-          },
-          "group": "help"
-        },
-        {
-          "id": "empty_storage",
-          "label": "فضّي خزنة الخرطوم",
-          "labelEn": "Empty hose storage",
-          "group": "help"
-        },
-        {
-          "id": "slow_suction",
-          "label": "شفط أبطأ",
-          "labelEn": "Slow suction",
-          "duration": {
-            "unit": "s",
-            "default": 10,
-            "min": 1,
-            "max": 300,
-            "step": 1
-          },
-          "group": "sabotage"
-        },
-        {
-          "id": "stop_suction",
-          "label": "وقف الشفط",
-          "labelEn": "Stop suction",
-          "duration": {
-            "unit": "s",
-            "default": 5,
-            "min": 1,
-            "max": 300,
-            "step": 1
-          },
-          "group": "sabotage"
-        }
-      ],
-      "rules": [
-        {
-          "id": "d1",
-          "cmd": "remove_water",
-          "type": "gift",
-          "value": "Rose",
-          "count": 1,
-          "on": true,
-          "dur": 10000
-        },
-        {
-          "id": "d2",
-          "cmd": "add_water",
-          "type": "gift",
-          "value": "TikTok",
-          "count": 1,
-          "on": true,
-          "dur": 100000
-        },
-        {
-          "id": "d3",
-          "cmd": "add_water",
-          "type": "gift",
-          "value": "Doughnut",
-          "count": 1,
-          "on": true,
-          "dur": 1000000
-        },
-        {
-          "id": "d4",
-          "cmd": "remove_water",
-          "type": "gift",
-          "value": "Perfume",
-          "count": 1,
-          "on": true,
-          "dur": 500000
-        },
-        {
-          "id": "d5",
-          "cmd": "add_water",
-          "type": "gift",
-          "value": "Hat and Mustache",
-          "count": 1,
-          "on": true,
-          "dur": 2000000
-        },
-        {
-          "id": "d6",
-          "cmd": "remove_water",
-          "type": "gift",
-          "value": "Confetti",
-          "count": 1,
-          "on": true,
-          "dur": 2000000
-        },
-        {
-          "id": "d7",
-          "cmd": "add_water",
-          "type": "gift",
-          "value": "Galaxy",
-          "count": 1,
-          "on": true,
-          "dur": 20000000
-        },
-        {
-          "id": "d8",
-          "cmd": "remove_water",
-          "type": "gift",
-          "value": "Fireworks",
-          "count": 1,
-          "on": true,
-          "dur": 20000000
-        },
-        {
-          "id": "d9",
-          "cmd": "add_water",
-          "type": "gift",
-          "value": "Flying Jets",
-          "count": 1,
-          "on": true,
-          "dur": 100000000
-        },
-        {
-          "id": "d10",
-          "cmd": "remove_water",
-          "type": "gift",
-          "value": "Unicorn Fantasy",
-          "count": 1,
-          "on": true,
-          "dur": 100000000
-        },
-        {
-          "id": "d11",
-          "cmd": "add_water",
-          "type": "gift",
-          "value": "Lion",
-          "count": 1,
-          "on": true,
-          "dur": 500000000
-        },
-        {
-          "id": "d12",
-          "cmd": "remove_water",
-          "type": "gift",
-          "value": "Sports Car",
-          "count": 1,
-          "on": true,
-          "dur": 500000000
-        }
-      ],
-      "only": [
-        "hassaniron70@gmail.com",
-        "hgomaa916@gmail.com",
-        "karimammar50505050@gmail.com",
-        "karimammar20002@gmail.com"
-      ]
+     "id": "free_jail",
+     "label": "خروج من السجن (يقلّل مدة السجن)",
+     "labelEn": "Free from jail (cuts the jail time)",
+     "group": "help",
+     "duration": {
+      "unit": "s",
+      "default": 5,
+      "min": 0.5,
+      "max": 120
+     }
+    },
+    {
+     "id": "skip_round",
+     "label": "تخطي جولة (طيران في السما)",
+     "labelEn": "Skip round (fly through the sky)",
+     "group": "help",
+     "duration": {
+      "unit": "rounds",
+      "default": 1,
+      "min": 1,
+      "max": 49,
+      "step": 1
+     }
+    },
+    {
+     "id": "win_add",
+     "label": "فوز (+ونات واحتفال)",
+     "labelEn": "Win (+wins, celebration)",
+     "group": "help",
+     "duration": {
+      "unit": "wins",
+      "default": 1,
+      "min": 1,
+      "max": 1000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "wins_5",
+     "label": "5 مرات فوز (احتفال كبير)",
+     "labelEn": "5 full wins (big celebration)",
+     "group": "help",
+     "duration": {
+      "unit": "wins",
+      "default": 5,
+      "min": 1,
+      "max": 1000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "like",
+     "label": "سرعة جري (لكل لايك)",
+     "labelEn": "Speed boost (per like)",
+     "group": "help",
+     "duration": {
+      "unit": "s",
+      "default": 0.2,
+      "min": 0.05,
+      "max": 15,
+      "step": 0.05
+     }
+    },
+    {
+     "id": "punch_left",
+     "label": "بوكس من الشمال",
+     "labelEn": "Punch from the left",
+     "group": "sabotage",
+     "duration": {
+      "unit": "force",
+      "default": 9,
+      "min": 1,
+      "max": 30
+     }
+    },
+    {
+     "id": "punch_right",
+     "label": "بوكس من اليمين",
+     "labelEn": "Punch from the right",
+     "group": "sabotage",
+     "duration": {
+      "unit": "force",
+      "default": 9,
+      "min": 1,
+      "max": 30
+     }
+    },
+    {
+     "id": "punch_random",
+     "label": "بوكس من جنب عشوائي",
+     "labelEn": "Punch (random side)",
+     "group": "sabotage",
+     "duration": {
+      "unit": "force",
+      "default": 9,
+      "min": 1,
+      "max": 30
+     }
+    },
+    {
+     "id": "jail",
+     "label": "سجن",
+     "labelEn": "Jail",
+     "group": "sabotage",
+     "duration": {
+      "unit": "s",
+      "default": 5,
+      "min": 0.5,
+      "max": 120
+     }
+    },
+    {
+     "id": "send_back",
+     "label": "رجوع جولة (فتحة في الأرض)",
+     "labelEn": "Send back a round (hatch)",
+     "group": "sabotage",
+     "duration": {
+      "unit": "rounds",
+      "default": 1,
+      "min": 1,
+      "max": 49,
+      "step": 1
+     }
+    },
+    {
+     "id": "lose_wins",
+     "label": "خصم ونات",
+     "labelEn": "Lose wins",
+     "group": "sabotage",
+     "duration": {
+      "unit": "wins",
+      "default": 5,
+      "min": 1,
+      "max": 1000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "follow",
+     "label": "تبطيء (لكل فولو)",
+     "labelEn": "Slow down (per follow)",
+     "group": "sabotage",
+     "duration": {
+      "unit": "s",
+      "default": 2,
+      "min": 0.5,
+      "max": 15
+     }
     }
-  ]
+   ],
+   "triggers": [
+    {
+     "command": "like",
+     "type": "like",
+     "count": 1
+    },
+    {
+     "command": "follow",
+     "type": "follow",
+     "count": 1
+    }
+   ],
+   "options": [
+    {
+     "id": "round_time",
+     "label": "وقت القنبلة في كل جولة",
+     "labelEn": "Bomb time every round",
+     "min": 5,
+     "max": 300,
+     "step": 1,
+     "default": 30,
+     "unit": "s"
+    },
+    {
+     "id": "max_time",
+     "label": "أقصى وقت بعد الإضافة",
+     "labelEn": "Most bomb time after adding",
+     "min": 10,
+     "max": 600,
+     "step": 1,
+     "default": 60,
+     "unit": "s"
+    },
+    {
+     "id": "goal",
+     "label": "هدف الونات",
+     "labelEn": "Wins goal",
+     "min": 1,
+     "max": 100000000,
+     "step": 1,
+     "default": 1000,
+     "unit": "wins"
+    },
+    {
+     "id": "set_wins",
+     "label": "عدد الونات دلوقتي",
+     "labelEn": "Wins right now",
+     "min": -1000000000,
+     "max": 1000000000,
+     "step": 1,
+     "default": 0,
+     "unit": "wins",
+     "action": true
+    }
+   ],
+   "rules": [
+    {
+     "id": "d1",
+     "cmd": "add_time",
+     "type": "gift",
+     "value": "TikTok",
+     "count": 1,
+     "on": true,
+     "dur": 10
+    },
+    {
+     "id": "d2",
+     "cmd": "free_jail",
+     "type": "gift",
+     "value": "G O A T Busker",
+     "count": 1,
+     "on": true,
+     "dur": 5
+    },
+    {
+     "id": "d3",
+     "cmd": "skip_round",
+     "type": "gift",
+     "value": "Witchy Kitty",
+     "count": 1,
+     "on": true,
+     "dur": 1
+    },
+    {
+     "id": "d4",
+     "cmd": "skip_round",
+     "type": "gift",
+     "value": "Hat and Mustache",
+     "count": 1,
+     "on": true,
+     "dur": 10
+    },
+    {
+     "id": "d5",
+     "cmd": "wins_5",
+     "type": "gift",
+     "value": "Manifesting",
+     "count": 1,
+     "on": true,
+     "dur": 5
+    },
+    {
+     "id": "d6",
+     "cmd": "like",
+     "type": "like",
+     "value": "",
+     "count": 100,
+     "on": true,
+     "dur": 0.5
+    },
+    {
+     "id": "d7",
+     "cmd": "punch_random",
+     "type": "gift",
+     "value": "Rose",
+     "count": 1,
+     "on": true,
+     "dur": 9
+    },
+    {
+     "id": "d8",
+     "cmd": "jail",
+     "type": "gift",
+     "value": "Perfume",
+     "count": 1,
+     "on": true,
+     "dur": 5
+    },
+    {
+     "id": "d9",
+     "cmd": "send_back",
+     "type": "gift",
+     "value": "Doughnut",
+     "count": 1,
+     "on": true,
+     "dur": 1
+    },
+    {
+     "id": "d10",
+     "cmd": "send_back",
+     "type": "gift",
+     "value": "Cap",
+     "count": 1,
+     "on": true,
+     "dur": 10
+    },
+    {
+     "id": "d11",
+     "cmd": "lose_wins",
+     "type": "gift",
+     "value": "Money Gun",
+     "count": 1,
+     "on": true,
+     "dur": 5
+    }
+   ]
+  },
+  {
+   "id": "drink_ocean",
+   "kind": "game",
+   "name": "DRINK OCEAN",
+   "nameEn": "DRINK OCEAN",
+   "version": "1.0.93",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/drink-ocean-1.0.93/DRINK-OCEAN.zip",
+   "exe": "Drink Ocean.exe",
+   "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/drink_ocean.jpg",
+   "description": "لعبة فيرست بيرسون: معاك خرطوم بتشفط بيه مية البحر لحد ما توصل صفر وتكسب. الهدايا بتساعدك (دوامة للخزان، جيت سكي، شعاع تبخير، شفط أسرع…) أو بتخرّبك (انفجار الخزان في البحر، تسونامي، وقف الشفط، زيادة مية…). كل التأثيرات بتتظبط من زرار الإعدادات.",
+   "descriptionEn": "First-person: suck the whole sea dry with a hose until it reaches zero and win. Gifts help you (vortex to the tank, jet ski, evaporator ray, faster suction…) or sabotage you (tank bursts into the sea, tsunami, suction stop, more water…). Every effect is set from the Settings button.",
+   "isNew": true,
+   "commands": [
+    {
+     "id": "remove_water",
+     "label": "شيل مية",
+     "labelEn": "Remove water",
+     "group": "help",
+     "duration": {
+      "unit": "water",
+      "default": 100000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "ocean_to_tank",
+     "label": "دوامة: البحر يتشفط للخزان",
+     "labelEn": "Vortex: ocean into the tank",
+     "group": "help",
+     "duration": {
+      "unit": "water",
+      "default": 300000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "jetski",
+     "label": "جيت سكي يشفط من البحر",
+     "labelEn": "Jet ski sucks the sea",
+     "group": "help",
+     "duration": {
+      "unit": "water",
+      "default": 5000000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "evaporate",
+     "label": "شعاع التبخير",
+     "labelEn": "Evaporator ray",
+     "group": "help",
+     "duration": {
+      "unit": "water",
+      "default": 10000000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "speed_boost",
+     "label": "شفط أسرع (×2)",
+     "labelEn": "Fast suction (x2)",
+     "group": "help",
+     "duration": {
+      "unit": "s",
+      "default": 10,
+      "min": 1,
+      "max": 300,
+      "step": 1
+     }
+    },
+    {
+     "id": "empty_storage",
+     "label": "فضّي خزنة الخرطوم",
+     "labelEn": "Empty hose storage",
+     "group": "help"
+    },
+    {
+     "id": "win_add",
+     "label": "فوز (+ونات)",
+     "labelEn": "Win (+wins)",
+     "group": "help",
+     "duration": {
+      "unit": "wins",
+      "default": 1,
+      "min": 1,
+      "max": 1000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "add_water",
+     "label": "زوّد مية",
+     "labelEn": "Add water",
+     "group": "sabotage",
+     "duration": {
+      "unit": "water",
+      "default": 100000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "tank_to_ocean",
+     "label": "انفجار الخزان في البحر",
+     "labelEn": "Tank erupts into the ocean",
+     "group": "sabotage",
+     "duration": {
+      "unit": "water",
+      "default": 300000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "tsunami",
+     "label": "تسونامي",
+     "labelEn": "Tsunami",
+     "group": "sabotage",
+     "duration": {
+      "unit": "s",
+      "default": 14,
+      "min": 4,
+      "max": 60,
+      "step": 1
+     }
+    },
+    {
+     "id": "slow_suction",
+     "label": "شفط أبطأ",
+     "labelEn": "Slow suction",
+     "group": "sabotage",
+     "duration": {
+      "unit": "s",
+      "default": 10,
+      "min": 1,
+      "max": 300,
+      "step": 1
+     }
+    },
+    {
+     "id": "stop_suction",
+     "label": "وقف الشفط",
+     "labelEn": "Stop suction",
+     "group": "sabotage",
+     "duration": {
+      "unit": "s",
+      "default": 5,
+      "min": 1,
+      "max": 300,
+      "step": 1
+     }
+    },
+    {
+     "id": "lose_wins",
+     "label": "خصم ونات",
+     "labelEn": "Lose wins",
+     "group": "sabotage",
+     "duration": {
+      "unit": "wins",
+      "default": 1,
+      "min": 1,
+      "max": 1000000,
+      "step": 1
+     }
+    }
+   ],
+   "rules": [
+    {
+     "id": "d1",
+     "cmd": "remove_water",
+     "type": "gift",
+     "value": "Rose",
+     "count": 1,
+     "on": true,
+     "dur": 10000
+    },
+    {
+     "id": "d2",
+     "cmd": "add_water",
+     "type": "gift",
+     "value": "TikTok",
+     "count": 1,
+     "on": true,
+     "dur": 100000
+    },
+    {
+     "id": "d3",
+     "cmd": "add_water",
+     "type": "gift",
+     "value": "Doughnut",
+     "count": 1,
+     "on": true,
+     "dur": 1000000
+    },
+    {
+     "id": "d4",
+     "cmd": "remove_water",
+     "type": "gift",
+     "value": "Perfume",
+     "count": 1,
+     "on": true,
+     "dur": 500000
+    },
+    {
+     "id": "d5",
+     "cmd": "add_water",
+     "type": "gift",
+     "value": "Hat and Mustache",
+     "count": 1,
+     "on": true,
+     "dur": 2000000
+    },
+    {
+     "id": "d6",
+     "cmd": "remove_water",
+     "type": "gift",
+     "value": "Confetti",
+     "count": 1,
+     "on": true,
+     "dur": 2000000
+    },
+    {
+     "id": "d7",
+     "cmd": "add_water",
+     "type": "gift",
+     "value": "Galaxy",
+     "count": 1,
+     "on": true,
+     "dur": 20000000
+    },
+    {
+     "id": "d8",
+     "cmd": "remove_water",
+     "type": "gift",
+     "value": "Fireworks",
+     "count": 1,
+     "on": true,
+     "dur": 20000000
+    },
+    {
+     "id": "d9",
+     "cmd": "add_water",
+     "type": "gift",
+     "value": "Flying Jets",
+     "count": 1,
+     "on": true,
+     "dur": 100000000
+    },
+    {
+     "id": "d10",
+     "cmd": "remove_water",
+     "type": "gift",
+     "value": "Unicorn Fantasy",
+     "count": 1,
+     "on": true,
+     "dur": 100000000
+    },
+    {
+     "id": "d11",
+     "cmd": "add_water",
+     "type": "gift",
+     "value": "Lion",
+     "count": 1,
+     "on": true,
+     "dur": 500000000
+    },
+    {
+     "id": "d12",
+     "cmd": "remove_water",
+     "type": "gift",
+     "value": "Sports Car",
+     "count": 1,
+     "on": true,
+     "dur": 500000000
+    },
+    {
+     "id": "d13",
+     "cmd": "ocean_to_tank",
+     "type": "gift",
+     "value": "Corgi",
+     "count": 1,
+     "on": true,
+     "dur": 300000
+    },
+    {
+     "id": "d14",
+     "cmd": "jetski",
+     "type": "gift",
+     "value": "Swan",
+     "count": 1,
+     "on": true,
+     "dur": 5000000
+    },
+    {
+     "id": "d15",
+     "cmd": "evaporate",
+     "type": "gift",
+     "value": "Money Gun",
+     "count": 1,
+     "on": true,
+     "dur": 10000000
+    },
+    {
+     "id": "d16",
+     "cmd": "tank_to_ocean",
+     "type": "gift",
+     "value": "Ice Queen",
+     "count": 1,
+     "on": true,
+     "dur": 300000
+    },
+    {
+     "id": "d17",
+     "cmd": "tsunami",
+     "type": "gift",
+     "value": "Whale Diving",
+     "count": 1,
+     "on": true,
+     "dur": 14
+    }
+   ],
+   "only": [
+    "hassaniron70@gmail.com",
+    "hgomaa916@gmail.com",
+    "karimammar50505050@gmail.com",
+    "karimammar20002@gmail.com"
+   ],
+   "options": [
+    {
+     "id": "goal",
+     "label": "هدف الونات",
+     "labelEn": "Wins goal",
+     "min": 1,
+     "max": 100000000,
+     "step": 1,
+     "default": 5,
+     "unit": "wins"
+    },
+    {
+     "id": "set_wins",
+     "label": "عدد الونات دلوقتي",
+     "labelEn": "Wins right now",
+     "min": -1000000000,
+     "max": 1000000000,
+     "step": 1,
+     "default": 0,
+     "unit": "wins",
+     "action": true
+    }
+   ]
+  },
+  {
+   "id": "iron_barber",
+   "kind": "game",
+   "name": "IRON BARBER",
+   "nameEn": "IRON BARBER",
+   "version": "1.0.14",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.14/IRON-BARBER.zip",
+   "exe": "IRON Barber.exe",
+   "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_barber.jpg",
+   "description": "لعبة حلاق: بتحلق شعر الزبون بالماكينة لحد ما يخلص وتكسب. الهدايا بتساعدك (ماكينة مساعدة بتشيل شعر) أو بتخرّبك (زراعة شعر، الشعر يطلع تاني). Q و E للقلم. كل تأثير وكميته بتتظبط من زرار الإعدادات.",
+   "descriptionEn": "Barber game: shave the customer's hair to zero and win. Gifts help (a helper clipper removes hair) or sabotage (hair transplant, shaved hair grows back). Q and E slap. Every effect and its amount is set from the Settings button.",
+   "isNew": true,
+   "only": [
+    "hassaniron70@gmail.com",
+    "hgomaa916@gmail.com"
+   ],
+   "commands": [
+    {
+     "id": "scissors",
+     "label": "ماكينة مساعدة (تشيل شعر)",
+     "labelEn": "Helper clipper (removes hair)",
+     "group": "help",
+     "duration": {
+      "unit": "hairs",
+      "default": 5000,
+      "min": 1,
+      "max": 1000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "hair",
+     "label": "زراعة شعر",
+     "labelEn": "Hair transplant",
+     "group": "sabotage",
+     "duration": {
+      "unit": "hairs",
+      "default": 5000,
+      "min": 1,
+      "max": 1000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "regrow",
+     "label": "الشعر يطلع تاني",
+     "labelEn": "Shaved hair grows back",
+     "group": "sabotage",
+     "duration": {
+      "unit": "hairs",
+      "default": 5000,
+      "min": 1,
+      "max": 1000000000000,
+      "step": 1
+     }
+    }
+   ],
+   "options": [
+    {
+     "id": "start_hairs",
+     "label": "شعر كل زبون جديد",
+     "labelEn": "Hair on every new customer",
+     "min": 1000,
+     "max": 1000000000000,
+     "step": 1000,
+     "default": 250000,
+     "unit": "hairs"
+    },
+    {
+     "id": "set_wins",
+     "label": "عدد الونات دلوقتي",
+     "labelEn": "Wins right now",
+     "min": -1000000000,
+     "max": 1000000000,
+     "step": 1,
+     "default": 0,
+     "unit": "wins",
+     "action": true
+    }
+   ],
+   "rules": [
+    {
+     "id": "d1",
+     "cmd": "scissors",
+     "type": "gift",
+     "value": "Rose",
+     "count": 1,
+     "on": true,
+     "dur": 5000
+    },
+    {
+     "id": "d2",
+     "cmd": "hair",
+     "type": "gift",
+     "value": "GG",
+     "count": 1,
+     "on": true,
+     "dur": 5000
+    },
+    {
+     "id": "d3",
+     "cmd": "regrow",
+     "type": "gift",
+     "value": "Ice Cream Cone",
+     "count": 1,
+     "on": true,
+     "dur": 5000
+    }
+   ]
+  },
+  {
+   "id": "carpet_wash",
+   "kind": "game",
+   "name": "CARPET CLEANER",
+   "nameEn": "CARPET CLEANER",
+   "version": "1.0.32",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/carpet-wash-1.0.32/CARPET-CLEANER.zip",
+   "exe": "Carpet Cleaner.exe",
+   "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/carpet_wash.jpg",
+   "description": "لعبة غسيل سجاد: بتسوق مكنة الغسيل على سجادة متوسخة لحد ما الوساخة توصل صفر وتكسب. الهدايا بتساعدك (طيارة مياه، أخطبوط، بالونة صابون، عمال، روبوت) أو بتخرّبك (إعصار، نيازك طين، عربية زبالة، حمام، درون). كل تأثير وكميته بتتظبط من زرار الإعدادات.",
+   "descriptionEn": "Carpet washing: drive the washer over a dirty carpet until the dirt reaches zero and win. Gifts help (water plane, octopus, soap balloon, workers, robot) or sabotage (tornado, mud meteors, garbage truck, pigeons, drone). Every effect and its amount is set from the Settings button.",
+   "isNew": true,
+   "only": [
+    "hassaniron70@gmail.com",
+    "hgomaa916@gmail.com"
+   ],
+   "commands": [
+    {
+     "id": "plane",
+     "label": "طيارة المياه (تنضف)",
+     "labelEn": "Water plane (cleans)",
+     "group": "help",
+     "duration": {
+      "unit": "x",
+      "default": 300000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "octopus",
+     "label": "الأخطبوط (ينضف)",
+     "labelEn": "Cleaning octopus",
+     "group": "help",
+     "duration": {
+      "unit": "x",
+      "default": 500000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "balloon",
+     "label": "بالونة الصابون",
+     "labelEn": "Soap balloon",
+     "group": "help",
+     "duration": {
+      "unit": "x",
+      "default": 100000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "workers",
+     "label": "عمال النضافة",
+     "labelEn": "Cleaning workers",
+     "group": "help",
+     "duration": {
+      "unit": "x",
+      "default": 200000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "robot",
+     "label": "روبوت التنضيف",
+     "labelEn": "Cleaning robot",
+     "group": "help",
+     "duration": {
+      "unit": "x",
+      "default": 50000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "win_add",
+     "label": "فوز (+ونات)",
+     "labelEn": "Win (+wins)",
+     "group": "help",
+     "duration": {
+      "unit": "wins",
+      "default": 1,
+      "min": 1,
+      "max": 1000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "storm",
+     "label": "إعصار (يوسّخ)",
+     "labelEn": "Tornado (dirties)",
+     "group": "sabotage",
+     "duration": {
+      "unit": "x",
+      "default": 300000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "meteors",
+     "label": "نيازك طين",
+     "labelEn": "Mud meteors",
+     "group": "sabotage",
+     "duration": {
+      "unit": "x",
+      "default": 200000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "truck",
+     "label": "عربية الزبالة",
+     "labelEn": "Garbage truck",
+     "group": "sabotage",
+     "duration": {
+      "unit": "x",
+      "default": 500000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "pigeons",
+     "label": "حمام",
+     "labelEn": "Pigeons",
+     "group": "sabotage",
+     "duration": {
+      "unit": "x",
+      "default": 100000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "drone",
+     "label": "درون التخريب",
+     "labelEn": "Sabotage drone",
+     "group": "sabotage",
+     "duration": {
+      "unit": "x",
+      "default": 50000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "lose_wins",
+     "label": "خصم ونات",
+     "labelEn": "Lose wins",
+     "group": "sabotage",
+     "duration": {
+      "unit": "wins",
+      "default": 1,
+      "min": 1,
+      "max": 1000000,
+      "step": 1
+     }
+    }
+   ],
+   "options": [
+    {
+     "id": "start_units",
+     "label": "الوساخة في أول كل جولة",
+     "labelEn": "Dirt at the start of every round",
+     "min": 1000,
+     "max": 1000000000000000,
+     "step": 1000,
+     "default": 1000000,
+     "unit": "x"
+    },
+    {
+     "id": "goal",
+     "label": "هدف الونات",
+     "labelEn": "Wins goal",
+     "min": 1,
+     "max": 999999,
+     "step": 1,
+     "default": 10,
+     "unit": "wins"
+    },
+    {
+     "id": "set_wins",
+     "label": "عدد الونات دلوقتي",
+     "labelEn": "Wins right now",
+     "min": 0,
+     "max": 1000000000,
+     "step": 1,
+     "default": 0,
+     "unit": "wins",
+     "action": true
+    }
+   ],
+   "rules": [
+    {
+     "id": "d1",
+     "cmd": "robot",
+     "type": "gift",
+     "value": "Rose",
+     "count": 1,
+     "on": true,
+     "dur": 50000
+    },
+    {
+     "id": "d2",
+     "cmd": "drone",
+     "type": "gift",
+     "value": "TikTok",
+     "count": 1,
+     "on": true,
+     "dur": 50000
+    },
+    {
+     "id": "d3",
+     "cmd": "balloon",
+     "type": "gift",
+     "value": "Finger Heart",
+     "count": 1,
+     "on": true,
+     "dur": 100000
+    },
+    {
+     "id": "d4",
+     "cmd": "pigeons",
+     "type": "gift",
+     "value": "Doughnut",
+     "count": 1,
+     "on": true,
+     "dur": 100000
+    },
+    {
+     "id": "d5",
+     "cmd": "plane",
+     "type": "gift",
+     "value": "Perfume",
+     "count": 1,
+     "on": true,
+     "dur": 300000
+    },
+    {
+     "id": "d6",
+     "cmd": "storm",
+     "type": "gift",
+     "value": "Galaxy",
+     "count": 1,
+     "on": true,
+     "dur": 300000
+    },
+    {
+     "id": "d7",
+     "cmd": "octopus",
+     "type": "gift",
+     "value": "Corgi",
+     "count": 1,
+     "on": true,
+     "dur": 500000
+    },
+    {
+     "id": "d8",
+     "cmd": "truck",
+     "type": "gift",
+     "value": "Money Gun",
+     "count": 1,
+     "on": true,
+     "dur": 500000
+    }
+   ]
+  }
+ ]
 }
