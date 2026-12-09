@@ -436,6 +436,7 @@ const copyable = (v) => (v ? `<span class="copy num" data-copy="${esc(v)}" title
 const shotBtn = (p) => (p.shot ? `<button class="shot-btn" data-shot="${esc(p.id)}" title="سكرين شوت التحويل">📷 الصورة</button>` : '');
 const acct = (o) => `<div class="acct"><b>${esc(o.name || '—')}</b><small>${o.email ? copyable(o.email) : esc(o.uid || '')}</small></div>`;
 
+const isLinked = (i) => !!(i.linked || i.tiktokUser); // older versions always sent linked=false
 let installs = [], sessions = [], subs = [], payments = [], median = 0, cfg = {}, cfgLoaded = false;
 let page = 'home', userFilter = 'all', stTab = 'users', subState = 'all', histState = 'all', cur = 'EGP';
 let knownPending = null; // ids of the pending payments already seen (for the new-request alert)
@@ -791,7 +792,7 @@ function renderStreamers() {
   $('#kLive2').textContent = fmt(live.length);
   $('#kViewers').textContent = fmt(live.reduce((n, i) => n + Number(i.viewers || 0), 0));
   $('#kInstalls').textContent = fmt(installs.length);
-  $('#kLinked').textContent = fmt(installs.filter((i) => i.linked).length);
+  $('#kLinked').textContent = fmt(installs.filter((i) => isLinked(i)).length);
   $('#kOnline').textContent = fmt(installs.filter(isOnline).length);
   $('#kWeek').textContent = fmt(sessions.filter((s) => ts(s.startedAt) > Date.now() - 7 * DAY).length);
   renderUsers();
@@ -829,14 +830,14 @@ function renderUsers() {
   }
   const q = $('#userSearch').value.trim().toLowerCase();
   const paid = (i) => subTag(i.accountUid || '', i.accountEmail).includes('good');
-  const list = installs.filter((i) => (userFilter === 'all' || (userFilter === 'linked' && i.linked) || (userFilter === 'unlinked' && !i.linked)
+  const list = installs.filter((i) => (userFilter === 'all' || (userFilter === 'linked' && isLinked(i)) || (userFilter === 'unlinked' && !isLinked(i))
     || (userFilter === 'live' && isLive(i)) || (userFilter === 'paid' && paid(i))) &&
     (!q || `${i.tiktokUser || ''} ${i.accountEmail || ''} ${i.accountName || ''}`.toLowerCase().includes(q)))
     .sort((a, b) => (isLive(b) - isLive(a)) || (ts(b.lastSeen) - ts(a.lastSeen)));
   $('#tUsers').innerHTML = list.length ? list.map((i) => `<tr class="click" data-uid="${esc(i.uid)}">
     <td class="user"><span class="dot ${isLive(i) ? 'on' : ''}"></span>${name(esc(i.tiktokUser))}${i.accountEmail ? `<div class="muted" style="font-size:12px;font-weight:600">${esc(i.accountName || '')} · ${esc(i.accountEmail)}</div>` : ''}</td>
     <td>${isLive(i) ? '<span class="tag good">لايف</span>' : isOnline(i) ? '<span class="tag blue">فاتح البرنامج</span>' : '<span class="tag gray">مش لايف</span>'}</td>
-    <td>${i.linked ? '<span class="tag good">مربوط</span>' : '<span class="tag low">مش مربوط</span>'}</td>
+    <td>${isLinked(i) ? '<span class="tag good">مربوط</span>' : '<span class="tag low">مش مربوط</span>'}</td>
     <td class="num">${fmt(count[i.uid])}</td><td class="num">${count[i.uid] ? fmt(Math.round(avg[i.uid] / count[i.uid])) : '—'}</td>
     <td>${ago(last[i.uid])}</td><td>${ago(ts(i.lastSeen))}</td><td class="num">${esc(i.version || '')}${i.catalogState && i.catalogState !== 'ok' ? `<div style="color:#ff6b6b;font-size:11px" title="${esc(i.catalogError || '')}">القايمة: ${esc(i.catalogState)}</div>` : ''}${i.catalogGames !== undefined ? `<div style="opacity:.6;font-size:10px" dir="ltr">${esc(i.catalogGames)}${i.catalogFrom && i.catalogFrom !== 'main' ? ' · ' + esc(i.catalogFrom) : ''}</div>` : ''}</td><td>${subTag(i.accountUid || '', i.accountEmail)}</td></tr>`).join('')
     : '<tr><td colspan="9" class="empty">مفيش حد هنا</td></tr>';
