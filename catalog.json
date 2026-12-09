@@ -55,9 +55,7 @@
     "SHRED A BILLION Demo",
     "Shred a Billion Demo"
    ]
-  }
- ],
- "ownerGames": [
+  },
   {
    "id": "bomb_run",
    "kind": "game",
@@ -70,11 +68,6 @@
    "description": "لعبة فيرست بيرسون: ماسك قنبلة وبتجري في 50 جولة جوه استاد. الهدايا بتساعدك أو بتخرّبك (سجن، بوكس، رجوع جولة، وقت زيادة…). كل التأثيرات بتتظبط من زرار الإعدادات.",
    "descriptionEn": "First-person run with a bomb in your hands through 50 rounds in a stadium. Gifts help or sabotage you (jail, punches, send back, extra time…). Every effect is set from the Settings button.",
    "isNew": true,
-   "only": [
-    "hassaniron70@gmail.com",
-    "hgomaa916@gmail.com",
-    "abdelrahmangomaa220@gmail.com"
-   ],
    "commands": [
     {
      "id": "add_time",
@@ -727,12 +720,6 @@
      "dur": 14
     }
    ],
-   "only": [
-    "hassaniron70@gmail.com",
-    "hgomaa916@gmail.com",
-    "karimammar50505050@gmail.com",
-    "karimammar20002@gmail.com"
-   ],
    "options": [
     {
      "id": "goal",
@@ -769,10 +756,6 @@
    "description": "لعبة حلاق: بتحلق شعر الزبون بالماكينة لحد ما يخلص وتكسب. الهدايا بتساعدك (ماكينة مساعدة بتشيل شعر) أو بتخرّبك (زراعة شعر، الشعر يطلع تاني). Q و E للقلم. كل تأثير وكميته بتتظبط من زرار الإعدادات.",
    "descriptionEn": "Barber game: shave the customer's hair to zero and win. Gifts help (a helper clipper removes hair) or sabotage (hair transplant, shaved hair grows back). Q and E slap. Every effect and its amount is set from the Settings button.",
    "isNew": true,
-   "only": [
-    "hassaniron70@gmail.com",
-    "hgomaa916@gmail.com"
-   ],
    "commands": [
     {
      "id": "scissors",
@@ -879,10 +862,6 @@
    "description": "لعبة غسيل سجاد: بتسوق مكنة الغسيل على سجادة متوسخة لحد ما الوساخة توصل صفر وتكسب. الهدايا بتساعدك (طيارة مياه، أخطبوط، بالونة صابون، عمال، روبوت) أو بتخرّبك (إعصار، نيازك طين، عربية زبالة، حمام، درون). كل تأثير وكميته بتتظبط من زرار الإعدادات.",
    "descriptionEn": "Carpet washing: drive the washer over a dirty carpet until the dirt reaches zero and win. Gifts help (water plane, octopus, soap balloon, workers, robot) or sabotage (tornado, mud meteors, garbage truck, pigeons, drone). Every effect and its amount is set from the Settings button.",
    "isNew": true,
-   "only": [
-    "hassaniron70@gmail.com",
-    "hgomaa916@gmail.com"
-   ],
    "commands": [
     {
      "id": "plane",
@@ -1149,5 +1128,6 @@
     }
    ]
   }
- ]
+ ],
+ "ownerGames": []
 }
