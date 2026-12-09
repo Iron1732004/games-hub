@@ -590,9 +590,30 @@ async function load() {
     if (fresh.length) { beep(); toast(`🧾 ${fresh.length} طلب دفع جديد`, 'ok'); }
   }
   knownPending = new Set(pend);
+  savePopular();
   document.title = (pend.length ? `(${pend.length}) ` : '') + 'Iron.Live — لوحة التحكم';
   render();
   return true;
+}
+
+// ---------- the games people play most -> the order of the games list in the program ----------
+// a game's score = how many different streamers did a LIVE with it in the last 30 days (5 minutes or more),
+// then how many LIVEs, then how many minutes. Saved in config/pay "popular" (ids, most played first) only when it changes.
+async function savePopular() {
+  const since = Date.now() - 30 * DAY;
+  const by = {};
+  for (const s of sessions) {
+    const g = String(s.game || '');
+    if (!g || ts(s.startedAt) < since || Number(s.minutes || 0) < 5) continue;
+    const x = by[g] || (by[g] = { users: new Set(), lives: 0, minutes: 0 });
+    x.users.add(s.uid);
+    x.lives++;
+    x.minutes += Number(s.minutes || 0);
+  }
+  const ids = Object.keys(by).sort((a, b) => by[b].users.size - by[a].users.size || by[b].lives - by[a].lives || by[b].minutes - by[a].minutes);
+  const popular = ids.join(',');
+  if (!popular || popular === String(cfg.popular || '')) return;
+  try { await setDoc(doc(db, 'config', 'pay'), { popular }, { merge: true }); cfg.popular = popular; } catch (e) {}
 }
 
 // ---------- shared numbers ----------
@@ -932,6 +953,7 @@ $('#cfgSave').onclick = async () => {
   const d = $('#cfgFreeUntil').value;
   data.free_until = d ? String(Date.parse(d + 'T00:00:00+02:00') + DAY) : String(Date.UTC(2026, 11, 31, 22));
   for (const g of GAMES) { data['p_' + g.id + '_egp'] = v('#pe_' + g.id); data['p_' + g.id + '_usd'] = v('#pu_' + g.id); data['p_' + g.id + '_was_egp'] = v('#pwe_' + g.id); data['p_' + g.id + '_was_usd'] = v('#pwu_' + g.id); }
+  if (cfg.popular) data.popular = cfg.popular; // the games ranking is kept
   try { await setDoc(doc(db, 'config', 'pay'), data); cfg = data; toast('اتحفظ ✓', 'ok'); renderHome(); }
   catch (e) { toast('محفظش: ' + (e.code || e.message), 'err'); }
 };
