@@ -730,6 +730,8 @@ async function savePopular() {
   try { await setDoc(doc(db, 'config', 'pay'), { popular }, { merge: true }); cfg.popular = popular; } catch (e) {}
 }
 
+// LIVE length as HH:MM:SS (newer program versions send the exact seconds)
+const hms = (t) => { t = Math.max(0, Math.round(t)); const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), x = t % 60; return [h, m, x].map((v) => String(v).padStart(2, '0')).join(':'); };
 // ---------- shared numbers ----------
 function subRows() {
   const rows = [];
@@ -930,7 +932,7 @@ function renderStreamers() {
 const sessionRow = (withUser) => (s) => `<tr class="click" data-uid="${esc(s.uid)}">
   ${withUser ? `<td class="user">${s.endedAt ? '' : '<span class="dot on"></span>'}${name(esc(s.tiktokUser))}</td>` : ''}
   ${withUser ? `<td>${gtag(s.game)}</td><td>${when(ts(s.startedAt))}</td>` : `<td>${when(ts(s.startedAt))}</td><td>${gtag(s.game)}</td>`}
-  <td>${dur(Number(s.minutes || 0))}</td><td class="num">${fmt(s.avgViewers)}</td><td class="num">${fmt(s.peakViewers)}</td>
+  <td class="num">${s.seconds != null ? hms(Number(s.seconds)) : dur(Number(s.minutes || 0))}</td><td class="num">${fmt(s.avgViewers)}</td><td class="num">${fmt(s.peakViewers)}</td>
   <td class="num">${fmt(s.likes)}</td><td class="num">${fmt(s.comments)}</td><td class="num">${fmt(s.shares)}</td><td class="num">${fmt(s.follows)}</td>
   <td>${reach(Number(s.avgViewers || 0))}</td></tr>`;
 function renderUsers() {
