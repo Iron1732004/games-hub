@@ -5,8 +5,8 @@
    "kind": "game",
    "name": "CARPET CLEANER",
    "nameEn": "CARPET CLEANER",
-   "version": "1.0.34",
-   "download": "https://github.com/Iron1732004/iron-games/releases/download/carpet-wash-1.0.34/CARPET-CLEANER.zip",
+   "version": "1.0.35",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/carpet-wash-1.0.35/CARPET-CLEANER.zip",
    "exe": "Carpet Cleaner.exe",
    "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/carpet_wash.jpg",
    "description": "لعبة غسيل سجاد: بتسوق مكنة الغسيل على سجادة متوسخة لحد ما الوساخة توصل صفر وتكسب. الهدايا بتساعدك (طيارة مياه، أخطبوط، بالونة صابون، عمال، روبوت) أو بتخرّبك (إعصار، نيازك طين، عربية زبالة، حمام، درون). كل تأثير وكميته بتتظبط من زرار الإعدادات.",
@@ -283,8 +283,8 @@
    "kind": "game",
    "name": "BARBER",
    "nameEn": "BARBER",
-   "version": "1.0.21",
-   "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.21/IRON-BARBER.zip",
+   "version": "1.0.23",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.23/IRON-BARBER.zip",
    "exe": "Barber.exe",
    "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_barber.jpg",
    "description": "لعبة حلاق: بتحلق شعر الزبون بالماكينة لحد ما يخلص وتكسب. الهدايا بتساعدك (ماكينة مساعدة بتشيل شعر) أو بتخرّبك (زراعة شعر، الشعر يطلع تاني). Q و E للقلم. كل تأثير وكميته بتتظبط من زرار الإعدادات.",
@@ -359,30 +359,139 @@
      "id": "d1",
      "cmd": "scissors",
      "type": "gift",
-     "value": "Rose",
+     "value": "TikTok",
      "count": 1,
      "on": true,
-     "dur": 5000
+     "dur": 20000
     },
     {
      "id": "d2",
      "cmd": "hair",
      "type": "gift",
-     "value": "GG",
+     "value": "Rose",
      "count": 1,
      "on": true,
-     "dur": 5000
+     "dur": 20000
     },
     {
      "id": "d3",
-     "cmd": "regrow",
+     "cmd": "scissors",
      "type": "gift",
-     "value": "Ice Cream Cone",
+     "value": "Witchy Kitty",
      "count": 1,
      "on": true,
-     "dur": 5000
+     "dur": 600000
+    },
+    {
+     "id": "d4",
+     "cmd": "hair",
+     "type": "gift",
+     "value": "Doughnut",
+     "count": 1,
+     "on": true,
+     "dur": 600000
+    },
+    {
+     "id": "d5",
+     "cmd": "hair",
+     "type": "gift",
+     "value": "Hat and Mustache",
+     "count": 1,
+     "on": true,
+     "dur": 2000000
+    },
+    {
+     "id": "d6",
+     "cmd": "scissors",
+     "type": "gift",
+     "value": "Confetti",
+     "count": 1,
+     "on": true,
+     "dur": 2000000
+    },
+    {
+     "id": "d7",
+     "cmd": "hair",
+     "type": "gift",
+     "value": "Galaxy",
+     "count": 1,
+     "on": true,
+     "dur": 20000000
+    },
+    {
+     "id": "d8",
+     "cmd": "scissors",
+     "type": "gift",
+     "value": "Fireworks",
+     "count": 1,
+     "on": true,
+     "dur": 20000000
+    },
+    {
+     "id": "d9",
+     "cmd": "hair",
+     "type": "gift",
+     "value": "Flying Jets",
+     "count": 1,
+     "on": true,
+     "dur": 60000000
+    },
+    {
+     "id": "d10",
+     "cmd": "scissors",
+     "type": "gift",
+     "value": "Unicorn Fantasy",
+     "count": 1,
+     "on": true,
+     "dur": 60000000
+    },
+    {
+     "id": "d11",
+     "cmd": "scissors",
+     "type": "gift",
+     "value": "Golden sports car",
+     "count": 1,
+     "on": true,
+     "dur": 600000000
+    },
+    {
+     "id": "d12",
+     "cmd": "hair",
+     "type": "gift",
+     "value": "Lion",
+     "count": 1,
+     "on": true,
+     "dur": 600000000
+    },
+    {
+     "id": "d13",
+     "cmd": "scissors",
+     "type": "like",
+     "value": "",
+     "count": 100,
+     "on": true,
+     "dur": 10000
+    },
+    {
+     "id": "d14",
+     "cmd": "regrow",
+     "type": "follow",
+     "value": "",
+     "count": 1,
+     "on": true,
+     "dur": 10000
+    },
+    {
+     "id": "d15",
+     "cmd": "regrow",
+     "type": "share",
+     "value": "",
+     "count": 1,
+     "on": true,
+     "dur": 1000
     }
-   ]
+   ],
+   "rulesVersion": 2
   },
   {
    "id": "shred_mod",
@@ -445,8 +554,8 @@
    "kind": "game",
    "name": "BOMB RUN",
    "nameEn": "BOMB RUN",
-   "version": "1.0.65",
-   "download": "https://github.com/Iron1732004/iron-games/releases/download/bomb-run-1.0.65/BOMB-RUN.zip",
+   "version": "1.0.66",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/bomb-run-1.0.66/BOMB-RUN.zip",
    "exe": "Bomb Run.exe",
    "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/bomb_run.jpg",
    "description": "لعبة فيرست بيرسون: ماسك قنبلة وبتجري في 50 جولة جوه استاد. الهدايا بتساعدك أو بتخرّبك (سجن، بوكس، رجوع جولة، وقت زيادة…). كل التأثيرات بتتظبط من زرار الإعدادات.",
@@ -778,8 +887,8 @@
    "kind": "game",
    "name": "DRINK OCEAN",
    "nameEn": "DRINK OCEAN",
-   "version": "1.0.95",
-   "download": "https://github.com/Iron1732004/iron-games/releases/download/drink-ocean-1.0.95/DRINK-OCEAN.zip",
+   "version": "1.0.96",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/drink-ocean-1.0.96/DRINK-OCEAN.zip",
    "exe": "Drink Ocean.exe",
    "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/drink_ocean.jpg",
    "description": "لعبة فيرست بيرسون: معاك خرطوم بتشفط بيه مية البحر لحد ما توصل صفر وتكسب. الهدايا بتساعدك (دوامة للخزان، جيت سكي، شعاع تبخير، شفط أسرع…) أو بتخرّبك (انفجار الخزان في البحر، تسونامي، وقف الشفط، زيادة مية…). كل التأثيرات بتتظبط من زرار الإعدادات.",
