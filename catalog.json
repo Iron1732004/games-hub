@@ -1136,21 +1136,21 @@
    "rules": [
     {
      "id": "d1",
-     "cmd": "remove_water",
+     "cmd": "add_water",
      "type": "gift",
      "value": "Rose",
      "count": 1,
      "on": true,
-     "dur": 10000
+     "dur": 1000000
     },
     {
      "id": "d2",
-     "cmd": "add_water",
+     "cmd": "remove_water",
      "type": "gift",
      "value": "TikTok",
      "count": 1,
      "on": true,
-     "dur": 100000
+     "dur": 1000000
     },
     {
      "id": "d3",
@@ -1159,16 +1159,16 @@
      "value": "Doughnut",
      "count": 1,
      "on": true,
-     "dur": 1000000
+     "dur": 30000000
     },
     {
      "id": "d4",
      "cmd": "remove_water",
      "type": "gift",
-     "value": "Perfume",
+     "value": "Witchy Kitty",
      "count": 1,
      "on": true,
-     "dur": 500000
+     "dur": 30000000
     },
     {
      "id": "d5",
@@ -1177,7 +1177,7 @@
      "value": "Hat and Mustache",
      "count": 1,
      "on": true,
-     "dur": 2000000
+     "dur": 100000000
     },
     {
      "id": "d6",
@@ -1186,106 +1186,97 @@
      "value": "Confetti",
      "count": 1,
      "on": true,
-     "dur": 2000000
+     "dur": 100000000
     },
     {
      "id": "d7",
-     "cmd": "add_water",
+     "cmd": "tank_to_ocean",
      "type": "gift",
      "value": "Galaxy",
      "count": 1,
      "on": true,
-     "dur": 20000000
+     "dur": 1000000000
     },
     {
      "id": "d8",
-     "cmd": "remove_water",
+     "cmd": "ocean_to_tank",
      "type": "gift",
      "value": "Fireworks",
      "count": 1,
      "on": true,
-     "dur": 20000000
+     "dur": 1000000000
     },
     {
      "id": "d9",
-     "cmd": "add_water",
+     "cmd": "tank_to_ocean",
      "type": "gift",
      "value": "Flying Jets",
      "count": 1,
      "on": true,
-     "dur": 100000000
+     "dur": 5000000000
     },
     {
      "id": "d10",
-     "cmd": "remove_water",
+     "cmd": "ocean_to_tank",
      "type": "gift",
      "value": "Unicorn Fantasy",
      "count": 1,
      "on": true,
-     "dur": 100000000
+     "dur": 5000000000
     },
     {
      "id": "d11",
-     "cmd": "add_water",
+     "cmd": "tank_to_ocean",
      "type": "gift",
      "value": "Lion",
      "count": 1,
      "on": true,
-     "dur": 500000000
+     "dur": 30000000000
     },
     {
      "id": "d12",
-     "cmd": "remove_water",
+     "cmd": "ocean_to_tank",
      "type": "gift",
-     "value": "Sports Car",
+     "value": "Golden sports car",
      "count": 1,
      "on": true,
-     "dur": 500000000
+     "dur": 30000000000
     },
     {
      "id": "d13",
-     "cmd": "ocean_to_tank",
-     "type": "gift",
-     "value": "Corgi",
-     "count": 1,
+     "cmd": "remove_water",
+     "type": "like",
+     "value": "",
+     "count": 100,
      "on": true,
-     "dur": 10000000
+     "dur": 1000000
     },
     {
      "id": "d14",
-     "cmd": "remove_water",
-     "type": "gift",
-     "value": "Swan",
+     "cmd": "add_water",
+     "type": "follow",
+     "value": "",
      "count": 1,
      "on": true,
-     "dur": 5000000
+     "dur": 1000000
     },
     {
      "id": "d15",
-     "cmd": "remove_water",
+     "cmd": "stop_suction",
      "type": "gift",
-     "value": "Money Gun",
+     "value": "You are on a Roll",
      "count": 1,
      "on": true,
-     "dur": 10000000
+     "dur": 10
     },
     {
      "id": "d16",
-     "cmd": "tank_to_ocean",
-     "type": "gift",
-     "value": "Ice Queen",
-     "count": 1,
-     "on": true,
-     "dur": 25000000
-    },
-    {
-     "id": "d17",
      "cmd": "giant_wave",
      "type": "gift",
-     "value": "Whale Diving",
+     "value": "Sceptre",
      "count": 1,
      "on": true,
-     "dur": 50000000
+     "dur": 150000000
     }
    ],
    "options": [
@@ -1311,7 +1302,8 @@
      "action": true
     }
    ],
-   "badge": "NEW FULL UPDATE"
+   "badge": "NEW FULL UPDATE",
+   "rulesVersion": 1
   }
  ],
  "ownerGames": []
