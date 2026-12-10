@@ -897,44 +897,18 @@
    "kind": "game",
    "name": "DRINK OCEAN",
    "nameEn": "DRINK OCEAN",
-   "version": "1.0.98",
-   "download": "https://github.com/Iron1732004/iron-games/releases/download/drink-ocean-1.0.98/DRINK-OCEAN.zip",
+   "version": "1.0.99",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/drink-ocean-1.0.99/DRINK-OCEAN.zip",
    "exe": "Drink Ocean.exe",
    "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/drink_ocean.jpg",
-   "description": "لعبة فيرست بيرسون: معاك خرطوم بتشفط بيه مية البحر لحد ما توصل صفر وتكسب. الهدايا بتساعدك (دوامة للخزان، جيت سكي، شعاع تبخير، شفط أسرع…) أو بتخرّبك (انفجار الخزان في البحر، تسونامي، وقف الشفط، زيادة مية…). كل التأثيرات بتتظبط من زرار الإعدادات.",
-   "descriptionEn": "First-person: suck the whole sea dry with a hose until it reaches zero and win. Gifts help you (vortex to the tank, jet ski, evaporator ray, faster suction…) or sabotage you (tank bursts into the sea, tsunami, suction stop, more water…). Every effect is set from the Settings button.",
-   "isNew": false,
+   "description": "لعبة فيرست بيرسون على جزيرة استوائية: معاك خرطوم بتشفط بيه مية البحيرة كلها لحد ما العداد يوصل صفر وتكسب، والمية بتنزل قدامك فعلًا وقاع البحيرة بيبان. فيها جيت سكي تركبه وتشفط وانت ماشي، وحمّام تفضّي فيه خزان الخرطوم. الهدايا بتساعدك (شيل مية، البحر يتشفط للخزان) أو بتخرّبك (زوّد مية، الخزان يفضى في البحر).",
+   "descriptionEn": "First-person on a tropical island: suck the whole lagoon dry with a hose until the counter hits zero and win - the water really drops and the lagoon bed shows. Ride a jet ski and keep sucking while you drive, empty the hose tank in the WC. Gifts help you (remove water, sea to tank) or sabotage you (add water, tank to sea).",
+   "isNew": true,
    "commands": [
     {
      "id": "remove_water",
      "label": "شيل مية",
      "labelEn": "Remove water",
-     "group": "help",
-     "duration": {
-      "unit": "water",
-      "default": 100000,
-      "min": 1,
-      "max": 1000000000000000,
-      "step": 1
-     }
-    },
-    {
-     "id": "ocean_to_tank",
-     "label": "دوامة: البحر يتشفط للخزان",
-     "labelEn": "Vortex: ocean into the tank",
-     "group": "help",
-     "duration": {
-      "unit": "water",
-      "default": 300000,
-      "min": 1,
-      "max": 1000000000000000,
-      "step": 1
-     }
-    },
-    {
-     "id": "jetski",
-     "label": "جيت سكي يشفط من البحر",
-     "labelEn": "Jet ski sucks the sea",
      "group": "help",
      "duration": {
       "unit": "water",
@@ -945,9 +919,9 @@
      }
     },
     {
-     "id": "evaporate",
-     "label": "شعاع التبخير",
-     "labelEn": "Evaporator ray",
+     "id": "ocean_to_tank",
+     "label": "البحر يتشفط للخزان",
+     "labelEn": "Sea to tank",
      "group": "help",
      "duration": {
       "unit": "water",
@@ -956,25 +930,6 @@
       "max": 1000000000000000,
       "step": 1
      }
-    },
-    {
-     "id": "speed_boost",
-     "label": "شفط أسرع (×2)",
-     "labelEn": "Fast suction (x2)",
-     "group": "help",
-     "duration": {
-      "unit": "s",
-      "default": 10,
-      "min": 1,
-      "max": 300,
-      "step": 1
-     }
-    },
-    {
-     "id": "empty_storage",
-     "label": "فضّي خزنة الخرطوم",
-     "labelEn": "Empty hose storage",
-     "group": "help"
     },
     {
      "id": "win_add",
@@ -996,7 +951,7 @@
      "group": "sabotage",
      "duration": {
       "unit": "water",
-      "default": 100000,
+      "default": 1000000,
       "min": 1,
       "max": 1000000000000000,
       "step": 1
@@ -1004,53 +959,14 @@
     },
     {
      "id": "tank_to_ocean",
-     "label": "انفجار الخزان في البحر",
-     "labelEn": "Tank erupts into the ocean",
+     "label": "الخزان يفضى في البحر",
+     "labelEn": "Tank to sea",
      "group": "sabotage",
      "duration": {
       "unit": "water",
-      "default": 300000,
+      "default": 25000000,
       "min": 1,
       "max": 1000000000000000,
-      "step": 1
-     }
-    },
-    {
-     "id": "tsunami",
-     "label": "تسونامي",
-     "labelEn": "Tsunami",
-     "group": "sabotage",
-     "duration": {
-      "unit": "s",
-      "default": 14,
-      "min": 4,
-      "max": 60,
-      "step": 1
-     }
-    },
-    {
-     "id": "slow_suction",
-     "label": "شفط أبطأ",
-     "labelEn": "Slow suction",
-     "group": "sabotage",
-     "duration": {
-      "unit": "s",
-      "default": 10,
-      "min": 1,
-      "max": 300,
-      "step": 1
-     }
-    },
-    {
-     "id": "stop_suction",
-     "label": "وقف الشفط",
-     "labelEn": "Stop suction",
-     "group": "sabotage",
-     "duration": {
-      "unit": "s",
-      "default": 5,
-      "min": 1,
-      "max": 300,
       "step": 1
      }
     },
@@ -1184,11 +1100,11 @@
      "value": "Corgi",
      "count": 1,
      "on": true,
-     "dur": 300000
+     "dur": 10000000
     },
     {
      "id": "d14",
-     "cmd": "jetski",
+     "cmd": "remove_water",
      "type": "gift",
      "value": "Swan",
      "count": 1,
@@ -1197,7 +1113,7 @@
     },
     {
      "id": "d15",
-     "cmd": "evaporate",
+     "cmd": "remove_water",
      "type": "gift",
      "value": "Money Gun",
      "count": 1,
@@ -1211,16 +1127,16 @@
      "value": "Ice Queen",
      "count": 1,
      "on": true,
-     "dur": 300000
+     "dur": 25000000
     },
     {
      "id": "d17",
-     "cmd": "tsunami",
+     "cmd": "tank_to_ocean",
      "type": "gift",
      "value": "Whale Diving",
      "count": 1,
      "on": true,
-     "dur": 14
+     "dur": 50000000
     }
    ],
    "options": [
@@ -1245,7 +1161,8 @@
      "unit": "wins",
      "action": true
     }
-   ]
+   ],
+   "badge": "NEW FULL UPDATE"
   }
  ],
  "ownerGames": []
