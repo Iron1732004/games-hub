@@ -5,8 +5,8 @@
    "kind": "game",
    "name": "CARPET CLEANER",
    "nameEn": "CARPET CLEANER",
-   "version": "1.0.37",
-   "download": "https://github.com/Iron1732004/iron-games/releases/download/carpet-wash-1.0.37/CARPET-CLEANER.zip",
+   "version": "1.0.38",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/carpet-wash-1.0.38/CARPET-CLEANER.zip",
    "exe": "Carpet Cleaner.exe",
    "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/carpet_wash.jpg",
    "description": "لعبة غسيل سجاد: بتسوق مكنة الغسيل على سجادة متوسخة لحد ما الوساخة توصل صفر وتكسب. الهدايا بتساعدك (طيارة مياه، أخطبوط، بالونة صابون، عمال، روبوت) أو بتخرّبك (إعصار، نيازك طين، عربية زبالة، حمام، درون). كل تأثير وكميته بتتظبط من زرار الإعدادات.",
@@ -283,8 +283,8 @@
    "kind": "game",
    "name": "BARBER",
    "nameEn": "BARBER",
-   "version": "1.0.31",
-   "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.31/IRON-BARBER.zip",
+   "version": "1.0.32",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.32/IRON-BARBER.zip",
    "exe": "Barber.exe",
    "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_barber.jpg",
    "description": "لعبة حلاق: بتحلق شعر الزبون بالماكينة لحد ما يخلص وتكسب. الهدايا بتساعدك (ماكينة مساعدة بتشيل شعر) أو بتخرّبك (زراعة شعر، الشعر يطلع تاني). Q و E للقلم. كل تأثير وكميته بتتظبط من زرار الإعدادات.",
@@ -554,8 +554,8 @@
    "kind": "game",
    "name": "BOMB RUN",
    "nameEn": "BOMB RUN",
-   "version": "1.0.68",
-   "download": "https://github.com/Iron1732004/iron-games/releases/download/bomb-run-1.0.68/BOMB-RUN.zip",
+   "version": "1.0.69",
+   "download": "https://github.com/Iron1732004/iron-games/releases/download/bomb-run-1.0.69/BOMB-RUN.zip",
    "exe": "Bomb Run.exe",
    "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/bomb_run.jpg",
    "description": "لعبة فيرست بيرسون: ماسك قنبلة وبتجري في 50 جولة جوه استاد. الهدايا بتساعدك أو بتخرّبك (سجن، بوكس، رجوع جولة، وقت زيادة…). كل التأثيرات بتتظبط من زرار الإعدادات.",
@@ -932,6 +932,90 @@
      }
     },
     {
+     "id": "speed_boost",
+     "label": "شفط أسرع (×2)",
+     "labelEn": "Faster suction (x2)",
+     "group": "help",
+     "duration": {
+      "unit": "s",
+      "default": 20,
+      "min": 1,
+      "max": 300,
+      "step": 1
+     }
+    },
+    {
+     "id": "double_power",
+     "label": "قوة شفط ×2",
+     "labelEn": "Double suction power",
+     "group": "help",
+     "duration": {
+      "unit": "s",
+      "default": 30,
+      "min": 1,
+      "max": 300,
+      "step": 1
+     }
+    },
+    {
+     "id": "turbo",
+     "label": "تيربو (×3)",
+     "labelEn": "Turbo boost (x3)",
+     "group": "help",
+     "duration": {
+      "unit": "s",
+      "default": 8,
+      "min": 1,
+      "max": 300,
+      "step": 1
+     }
+    },
+    {
+     "id": "auto_suction",
+     "label": "شفط تلقائي",
+     "labelEn": "Auto suction",
+     "group": "help",
+     "duration": {
+      "unit": "s",
+      "default": 25,
+      "min": 1,
+      "max": 300,
+      "step": 1
+     }
+    },
+    {
+     "id": "bigger_tank",
+     "label": "خزان خرطوم أكبر (×2)",
+     "labelEn": "Bigger hose tank (x2)",
+     "group": "help",
+     "duration": {
+      "unit": "s",
+      "default": 60,
+      "min": 1,
+      "max": 300,
+      "step": 1
+     }
+    },
+    {
+     "id": "calm_waves",
+     "label": "تهدية الموج",
+     "labelEn": "Calm the waves",
+     "group": "help",
+     "duration": {
+      "unit": "s",
+      "default": 60,
+      "min": 1,
+      "max": 300,
+      "step": 1
+     }
+    },
+    {
+     "id": "stop_wave",
+     "label": "وقف الموجة العملاقة",
+     "labelEn": "Stop the giant wave",
+     "group": "help"
+    },
+    {
      "id": "win_add",
      "label": "فوز (+ونات)",
      "labelEn": "Win (+wins)",
@@ -967,6 +1051,71 @@
       "default": 25000000,
       "min": 1,
       "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "giant_wave",
+     "label": "موجة عملاقة",
+     "labelEn": "Giant wave",
+     "group": "sabotage",
+     "duration": {
+      "unit": "water",
+      "default": 50000000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "giant_vortex",
+     "label": "دوامة عملاقة",
+     "labelEn": "Giant whirlpool",
+     "group": "sabotage",
+     "duration": {
+      "unit": "water",
+      "default": 30000000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "raise_level",
+     "label": "المية تعلى",
+     "labelEn": "Sea level rise",
+     "group": "sabotage",
+     "duration": {
+      "unit": "water",
+      "default": 20000000,
+      "min": 1,
+      "max": 1000000000000000,
+      "step": 1
+     }
+    },
+    {
+     "id": "stop_suction",
+     "label": "وقف الشفط",
+     "labelEn": "Suction disabled",
+     "group": "sabotage",
+     "duration": {
+      "unit": "s",
+      "default": 8,
+      "min": 1,
+      "max": 300,
+      "step": 1
+     }
+    },
+    {
+     "id": "slow_suction",
+     "label": "شفط أبطأ",
+     "labelEn": "Slow suction",
+     "group": "sabotage",
+     "duration": {
+      "unit": "s",
+      "default": 20,
+      "min": 1,
+      "max": 300,
       "step": 1
      }
     },
@@ -1131,7 +1280,7 @@
     },
     {
      "id": "d17",
-     "cmd": "tank_to_ocean",
+     "cmd": "giant_wave",
      "type": "gift",
      "value": "Whale Diving",
      "count": 1,
