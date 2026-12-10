@@ -328,7 +328,7 @@ tr.click { cursor: pointer; }
         <div class="panel">
           <div class="panel-h"><h2>🎁 لعبة مجانية</h2><span class="muted" style="font-size:13px;font-weight:700">بتتفتح من غير اشتراك لحد التاريخ ده — للكل أو لناس معينة</span></div>
           <div class="form">
-            <label>اللعبة<select id="cfgFree"><option value="">مفيش</option><option value="shred_mod">SHRED A BILLION</option><option value="shred_dmo">SHRED A BILLION DEMO</option></select></label>
+            <label>اللعبة<select id="cfgFree"><option value="">مفيش</option><option value="carpet_wash">Carpet Wash</option><option value="iron_barber">BARBER</option><option value="bomb_run">BOMB RUN</option><option value="drink_ocean">Drink Ocean</option><option value="shred_mod">SHRED A BILLION</option><option value="shred_dmo">SHRED A BILLION DEMO</option></select></label>
             <label>مفتوحة لحد آخر يوم<input id="cfgFreeUntil" type="date" dir="ltr" /></label>
             <label>لمين<select id="cfgFreeWho"><option value="all">للكل</option><option value="some">لحسابات معينة بس</option></select></label>
           </div>
@@ -395,6 +395,16 @@ const firebaseConfig = {
 const GAMES = [
   { id: 'pro', name: 'اشتراك Iron.Live', egp: '750', usd: '15', wasEgp: '1000', wasUsd: '20', img: 'https://raw.githubusercontent.com/Iron1732004/games-hub/main/build/icon.png' },
 ];
+// every game and mod on its own too: a subscription to one game opens only that game (the program checks exp_<game>)
+const ONE_GAMES = [
+  { id: 'carpet_wash', name: 'Carpet Wash' },
+  { id: 'iron_barber', name: 'BARBER' },
+  { id: 'bomb_run', name: 'BOMB RUN' },
+  { id: 'drink_ocean', name: 'Drink Ocean' },
+  { id: 'shred_mod', name: 'SHRED A BILLION' },
+  { id: 'shred_dmo', name: 'SHRED A BILLION DEMO' },
+];
+const ALL_GAMES = [...GAMES, ...ONE_GAMES];
 // subscriptions/payments from before (still shown by name)
 const OLD_GAMES = { anime_race: 'سباق الأنمي', tuktuk_corniche: 'التوك توك', shred_mod: 'SHRED A BILLION', shred_dmo: 'SHRED A BILLION DEMO' };
 const LINKS = [
@@ -427,7 +437,7 @@ const dur = (min) => (min >= 60 ? `${Math.floor(min / 60)}س ${min % 60}د` : `$
 const when = (d) => (d ? d.toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—');
 const dateAr = (ms) => (ms ? new Date(ms).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 const left = (ms) => Math.ceil((Number(ms || 0) - Date.now()) / DAY);
-const gameOf = (id) => GAMES.find((g) => g.id === id);
+const gameOf = (id) => ALL_GAMES.find((g) => g.id === id);
 const gameName = (id) => (gameOf(id) || { name: OLD_GAMES[id] || id || '—' }).name;
 const gtag = (id) => { const g = gameOf(id); return `<span class="gtag">${g ? `<img src="${esc(g.img)}" alt="" onerror="this.remove()">` : ''}${esc(gameName(id))}</span>`; };
 const name = (u) => (u ? '@' + u : '<span class="muted">مربطش يوزر</span>');
@@ -897,7 +907,8 @@ async function stopSub(uid, game) {
 }
 
 // ---------- settings ----------
-const gameOpts = (all) => (all ? '<option value="all">الكل</option>' : '') + GAMES.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join('');
+const gameOpts = (all) => (all ? '<option value="all">الكل</option>' : '') + GAMES.map((g) => `<option value="${g.id}">${esc(g.name)} (كل الألعاب)</option>`).join('')
+  + '<optgroup label="لعبة واحدة بس">' + ONE_GAMES.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join('') + '</optgroup>';
 $('#subGame').innerHTML = gameOpts(true);
 $('#histGame').innerHTML = gameOpts(true);
 $('#giftGame').innerHTML = gameOpts(false);
