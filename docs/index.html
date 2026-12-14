@@ -395,7 +395,7 @@ tr.click { cursor: pointer; }
               <tbody id="tUsers"></tbody></table></div>
           </div>
           <div id="st-rank" class="hidden"><div class="tablewrap"><table>
-            <thead><tr><th>#</th><th>الستريمر</th><th>لايفات</th><th>متوسط المشاهدين</th><th>أعلى مشاهدين</th><th>تفاعل لكل مشاهد</th><th>الريتش</th></tr></thead>
+            <thead><tr><th>#</th><th>الستريمر</th><th>لايفات (آخر 30 يوم)</th><th>متوسط المشاهدين</th><th>أعلى مشاهدين</th><th>تفاعل لكل مشاهد</th><th>الريتش</th></tr></thead>
             <tbody id="tRank"></tbody></table></div></div>
           <div id="st-sessions" class="hidden"><div class="tablewrap"><table>
             <thead><tr><th>الستريمر</th><th>اللعبة</th><th>البداية</th><th>المدة</th><th>متوسط</th><th>أعلى</th><th>لايكات</th><th>كومنتات</th><th>شير</th><th>فولو</th><th>الريتش</th></tr></thead>
@@ -470,7 +470,7 @@ tr.click { cursor: pointer; }
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, getDocs, getDoc, doc, setDoc, writeBatch, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, getDocs, getDoc, doc, setDoc, writeBatch, query, orderBy, limit, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyB0g-ENYWyBHY-x3RAjZX3qHE30KpOkY_s",
@@ -643,46 +643,60 @@ $('#signin').onclick = async () => {
 };
 getRedirectResult(auth).catch(() => {});
 $('#signout').onclick = () => signOut(auth);
-$('#refresh').onclick = () => load().then((ok) => ok && toast('اتحدّث ✓', 'ok'));
+$('#refresh').onclick = () => load().then((ok) => ok && toast('اتحدّث ✓ — اللوحة بتتحدث لوحدها', 'ok'));
 $('#dClose').onclick = () => $('#detail').classList.add('hidden');
 $('#detail').onclick = (e) => { if (e.target.id === 'detail') $('#detail').classList.add('hidden'); };
 
 let timer = null;
 onAuthStateChanged(auth, (u) => {
   clearInterval(timer);
-  if (!u) { $('#app').classList.add('hidden'); $('#gate').classList.remove('hidden'); return; }
+  if (!u) { stopLive(); $('#app').classList.add('hidden'); $('#gate').classList.remove('hidden'); return; }
   load().then((ok) => {
     if (!ok) return;
     $('#who').textContent = u.email || '';
     $('#gate').classList.add('hidden');
     $('#app').classList.remove('hidden');
     drawRevenue();
-    timer = setInterval(load, 45000);
+    // the data itself comes in live; this only refreshes "online / LIVE now / minutes ago" as time passes
+    timer = setInterval(() => { if (!document.hidden) { renderPop(); render(); } }, 15000);
   });
 });
 
-async function load() {
-  try {
-    const [a, b, c, p, cf] = await Promise.all([
-      getDocs(collection(db, 'installs')),
-      getDocs(query(collection(db, 'sessions'), orderBy('startedAt', 'desc'), limit(1000))),
-      getDocs(collection(db, 'subs')),
-      getDocs(query(collection(db, 'payments'), orderBy('createdAt', 'desc'), limit(800))),
-      getDoc(doc(db, 'config', 'pay')),
-    ]);
-    installs = a.docs.map((d) => ({ id: d.id, ...d.data() }));
-    sessions = b.docs.map((d) => ({ id: d.id, ...d.data() }));
-    subs = c.docs.map((d) => ({ uid: d.id, ...d.data() }));
-    payments = p.docs.map((d) => ({ id: d.id, ...d.data() }));
-    cfg = cf.exists() ? cf.data() : {};
-    if (!cfgLoaded) fillCfg();
-  } catch (e) {
-    if (!$('#app').classList.contains('hidden')) { toast('مقدرتش أحدّث: ' + (e.code || e.message), 'err'); return false; }
-    await signOut(auth);
-    $('#gateErr').textContent = e.code === 'permission-denied' ? 'الحساب ده مش مسموح له يفتح اللوحة. ادخل بحساب hassaniron70@gmail.com.' : 'حصلت مشكلة: ' + (e.code || e.message);
-    $('#gateErr').classList.remove('hidden');
-    return false;
-  }
+// Live data: every list listens to the database and the page redraws by itself the moment anything changes
+// (a streamer goes LIVE, viewers change, a payment arrives). No refresh needed.
+let unsubs = [];
+let drawTimer = null;
+let lastData = 0;
+function stopLive() { unsubs.forEach((f) => { try { f(); } catch (e) {} }); unsubs = []; }
+function scheduleDraw() {
+  clearTimeout(drawTimer);
+  drawTimer = setTimeout(afterData, 250);
+}
+function liveFail(e) {
+  if (!$('#app').classList.contains('hidden')) { toast('الاتصال بالبيانات وقف، بحاول تاني…', 'err'); setTimeout(() => load(), 5000); return; }
+  signOut(auth);
+  $('#gateErr').textContent = e && e.code === 'permission-denied' ? 'الحساب ده مش مسموح له يفتح اللوحة. ادخل بحساب hassaniron70@gmail.com.' : 'حصلت مشكلة: ' + ((e && (e.code || e.message)) || '');
+  $('#gateErr').classList.remove('hidden');
+}
+function load() {
+  stopLive();
+  return new Promise((resolve) => {
+    const need = new Set(['installs', 'sessions', 'subs', 'payments', 'cfg']);
+    let done = false;
+    const got = (k) => {
+      lastData = Date.now();
+      need.delete(k);
+      if (!done && !need.size) { done = true; afterData(); resolve(true); } else if (done) scheduleDraw();
+    };
+    const fail = (e) => { if (!done) { done = true; resolve(false); } liveFail(e); };
+    unsubs.push(onSnapshot(collection(db, 'installs'), (q) => { installs = q.docs.map((d) => ({ id: d.id, ...d.data() })); got('installs'); }, fail));
+    unsubs.push(onSnapshot(query(collection(db, 'sessions'), orderBy('startedAt', 'desc'), limit(1000)), (q) => { sessions = q.docs.map((d) => ({ id: d.id, ...d.data() })); got('sessions'); }, fail));
+    unsubs.push(onSnapshot(collection(db, 'subs'), (q) => { subs = q.docs.map((d) => ({ uid: d.id, ...d.data() })); got('subs'); }, fail));
+    unsubs.push(onSnapshot(query(collection(db, 'payments'), orderBy('createdAt', 'desc'), limit(800)), (q) => { payments = q.docs.map((d) => ({ id: d.id, ...d.data() })); got('payments'); }, fail));
+    unsubs.push(onSnapshot(doc(db, 'config', 'pay'), (d) => { cfg = d.exists() ? d.data() : {}; if (!cfgLoaded) fillCfg(); got('cfg'); }, fail));
+  });
+}
+function afterData() {
   // a new payment request: sound + message
   const pend = payments.filter((x) => x.status === 'pending').map((x) => x.id);
   if (knownPending) {
@@ -694,8 +708,9 @@ async function load() {
   renderPop();
   document.title = (pend.length ? `(${pend.length}) ` : '') + 'Iron.Live — لوحة التحكم';
   render();
-  return true;
 }
+// back to the tab: redraw right away
+document.addEventListener('visibilitychange', () => { if (!document.hidden && unsubs.length) { renderPop(); render(); } });
 
 // ---------- the games people play most -> the order of the games list in the program ----------
 // a game's score = how many different streamers did a LIVE with it in the last 30 days (5 minutes or more),
@@ -746,6 +761,8 @@ function money(list) {
 const paidAt = (p) => Number(p.decidedAt || p.createdAt || 0);
 const isOnline = (i) => ts(i.lastSeen) && Date.now() - ts(i.lastSeen) < ONLINE_MS;
 const isLive = (i) => i.live && isOnline(i);
+const OPEN_MS = 5 * 60 * 1000;
+const isOpen = (s) => !s.endedAt && ts(s.lastUpdate || s.startedAt) && Date.now() - ts(s.lastUpdate || s.startedAt) < OPEN_MS;
 const engagement = (s) => Number(s.likes || 0) / 20 + Number(s.comments || 0) + Number(s.shares || 0) * 3 + Number(s.follows || 0) * 5;
 function reach(avg) {
   if (!sessions.length || !median) return '<span class="tag gray">—</span>';
@@ -760,7 +777,7 @@ function subTag(uid, email) {
 }
 
 function render() {
-  $('#updated').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+  $('#updated').textContent = '● مباشر — آخر تغيير ' + new Date(lastData || Date.now()).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
   const avgs = sessions.map((s) => Number(s.avgViewers || 0)).filter((x) => x > 0).sort((x, y) => x - y);
   median = avgs.length ? avgs[Math.floor(avgs.length / 2)] : 0;
   renderHome();
@@ -804,8 +821,9 @@ function renderHome() {
   $('#soonList').innerHTML = soon.length ? soon.slice(0, 12).map((r) => `<div class="li"><div class="grow"><b>${esc(r.name || '—')}</b><small>${copyable(r.email)}</small></div>
     ${gtag(r.game)}<span class="tag ${left(r.exp) <= 1 ? 'low' : 'mid'}">${left(r.exp)} يوم</span></div>`).join('') : '<div class="empty">مفيش حد قرّب يخلص 👌</div>';
   $('#cLive').textContent = live.length;
+  live.sort((x, y) => Number(y.viewers || 0) - Number(x.viewers || 0));
   $('#tLive').innerHTML = live.length ? live.map((i) => {
-    const s = sessions.find((x) => x.uid === i.uid && !x.endedAt) || {};
+    const s = sessions.filter((x) => x.uid === i.uid && isOpen(x)).sort((x, y) => ts(y.startedAt) - ts(x.startedAt))[0] || {};
     return `<tr class="click" data-uid="${esc(i.uid)}"><td class="user"><span class="dot on"></span>${name(esc(i.tiktokUser))}</td><td>${gtag(i.game)}</td>
       <td>${ago(ts(i.liveSince)).replace('من ', '')}</td><td class="num">${fmt(i.viewers)}</td><td class="num">${fmt(s.peakViewers)}</td>
       <td class="num">${fmt(s.likes)}</td><td class="num">${fmt(s.comments)}</td></tr>`;
@@ -913,16 +931,20 @@ function renderStreamers() {
   renderUsers();
   const q = $('#userSearch').value.trim().toLowerCase();
   const by = {};
+  const since = Date.now() - 30 * DAY;
   for (const s of sessions) {
-    const r = (by[s.uid] ||= { uid: s.uid, user: s.tiktokUser, n: 0, avgSum: 0, peak: 0, eng: 0 });
-    r.n += 1; r.avgSum += Number(s.avgViewers || 0); r.peak = Math.max(r.peak, Number(s.peakViewers || 0));
+    const mins = s.seconds != null ? Number(s.seconds) / 60 : Number(s.minutes || 0);
+    if (ts(s.startedAt) < since || mins < 5 || !(Number(s.avgViewers) > 0)) continue;
+    const r = (by[s.uid] ||= { uid: s.uid, user: s.tiktokUser, n: 0, w: 0, avgSum: 0, peak: 0, eng: 0, live: false });
+    r.n += 1; r.w += mins; r.avgSum += Number(s.avgViewers || 0) * mins; r.peak = Math.max(r.peak, Number(s.peakViewers || 0));
     r.eng += engagement(s) / Math.max(1, Number(s.avgViewers || 0));
+    if (isOpen(s)) r.live = true;
     if (s.tiktokUser) r.user = s.tiktokUser;
   }
   const rank = Object.values(by).filter((r) => !q || String(r.user || '').toLowerCase().includes(q))
-    .map((r) => ({ ...r, avg: Math.round(r.avgSum / r.n), engPer: r.eng / r.n })).sort((a, b) => b.avg - a.avg || b.peak - a.peak);
+    .map((r) => ({ ...r, avg: Math.round(r.avgSum / Math.max(1, r.w)), engPer: r.eng / r.n })).sort((a, b) => b.avg - a.avg || b.peak - a.peak);
   const medal = (i) => ['🥇', '🥈', '🥉'][i] || i + 1;
-  $('#tRank').innerHTML = rank.length ? rank.map((r, i) => `<tr class="click" data-uid="${esc(r.uid)}"><td class="num">${medal(i)}</td><td class="user">${name(esc(r.user))}</td>
+  $('#tRank').innerHTML = rank.length ? rank.map((r, i) => `<tr class="click" data-uid="${esc(r.uid)}"><td class="num">${medal(i)}</td><td class="user">${r.live ? '<span class="dot on"></span>' : ''}${name(esc(r.user))}</td>
     <td class="num">${fmt(r.n)}</td><td class="num">${fmt(r.avg)}</td><td class="num">${fmt(r.peak)}</td><td class="num">${r.engPer.toFixed(1)}</td><td>${reach(r.avg)}</td></tr>`).join('')
     : '<tr><td colspan="7" class="empty">لسه مفيش لايفات</td></tr>';
   const ss = sessions.filter((s) => !q || String(s.tiktokUser || '').toLowerCase().includes(q));
@@ -930,7 +952,7 @@ function renderStreamers() {
   wireRows('#tRank'); wireRows('#tSessions');
 }
 const sessionRow = (withUser) => (s) => `<tr class="click" data-uid="${esc(s.uid)}">
-  ${withUser ? `<td class="user">${s.endedAt ? '' : '<span class="dot on"></span>'}${name(esc(s.tiktokUser))}</td>` : ''}
+  ${withUser ? `<td class="user">${isOpen(s) ? '<span class="dot on"></span>' : ''}${name(esc(s.tiktokUser))}</td>` : ''}
   ${withUser ? `<td>${gtag(s.game)}</td><td>${when(ts(s.startedAt))}</td>` : `<td>${when(ts(s.startedAt))}</td><td>${gtag(s.game)}</td>`}
   <td class="num">${s.seconds != null ? hms(Number(s.seconds)) : dur(Number(s.minutes || 0))}</td><td class="num">${fmt(s.avgViewers)}</td><td class="num">${fmt(s.peakViewers)}</td>
   <td class="num">${fmt(s.likes)}</td><td class="num">${fmt(s.comments)}</td><td class="num">${fmt(s.shares)}</td><td class="num">${fmt(s.follows)}</td>
@@ -964,7 +986,7 @@ $('#userSearch').oninput = () => renderStreamers();
 // ---------- writing ----------
 async function act(fn, done) {
   try { await fn(); if (done) toast(done, 'ok'); } catch (e) { toast('حصلت مشكلة: ' + (e.code || e.message), 'err'); }
-  await load();
+  scheduleDraw(); // the change comes back by itself through the live data
 }
 // add days to one game; the account's computer and contact details are kept
 function extend(uid, game, days, extra = {}) {
