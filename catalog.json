@@ -1304,9 +1304,7 @@
       ],
       "badge": "NEW FULL UPDATE",
       "rulesVersion": 1
-    }
-  ],
-  "ownerGames": [
+    },
     {
       "id": "ice_cleaning",
       "kind": "game",
@@ -1433,11 +1431,8 @@
           "on": true,
           "dur": 300000
         }
-      ],
-      "only": [
-        "hassaniron70@gmail.com",
-        "hgomaa916@gmail.com"
       ]
     }
-  ]
+  ],
+  "ownerGames": []
 }
