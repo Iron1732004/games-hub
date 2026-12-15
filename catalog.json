@@ -1432,6 +1432,400 @@
           "dur": 300000
         }
       ]
+    },
+    {
+      "id": "cleaner_robot",
+      "kind": "game",
+      "name": "CLEANER ROBOT",
+      "nameEn": "CLEANER ROBOT",
+      "version": "1.0.0",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/cleaner-robot-1.0.0/CLEANER-ROBOT.zip",
+      "exe": "CLEANER_ROBOT.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/cleaner_robot.jpg",
+      "description": "روبوت تنضيف بيمسح وساخة السوبر ماركت وساحة الثلج. عدّاد الوساخة بيوصل لتريليونات، هدايا التنضيف بتشيل وساخة والمساعدين (درون، رش، فقاعات، زلزال، روبوتات) بينضفوا، وهدايا التخريب (مطر، فيضان، عربية) بتوسّخ. صورة كل داعم بتظهر على هديته، وبتكسب المرحلة لما العداد يوصل صفر.",
+      "descriptionEn": "A cleaning robot wipes a supermarket and a snow arena. The dirt counter goes up to trillions: cleaning gifts remove dirt, helper gifts (drone, spray, bubbles, quake, robots) clean for you, and sabotage gifts (rain, flood, runaway cart) make a mess. Each supporter's picture shows on their gift, and you win a stage when the counter hits zero.",
+      "isNew": true,
+      "commands": [
+        {
+          "id": "remove_dirt",
+          "label": "شيل وساخة",
+          "labelEn": "Remove dirt",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 50000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "mega_clean",
+          "label": "تنظيف شامل",
+          "labelEn": "Mega clean wave",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 500000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "helper_drone",
+          "label": "مساعد: درون تنضيف",
+          "labelEn": "Helper: cleaning drone",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 80000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "helper_spray",
+          "label": "مساعد: رش مياه",
+          "labelEn": "Helper: water spray",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 70000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "helper_bubble",
+          "label": "مساعد: قنبلة فقاعات",
+          "labelEn": "Helper: bubble bomb",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 120000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "helper_mecha",
+          "label": "مساعد: روبوت سريع آيرون داش",
+          "labelEn": "Helper: Iron Dash speed robot",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 200000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "helper_quake",
+          "label": "مساعد: زلزال نظيف",
+          "labelEn": "Helper: clean quake",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 150000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "like_clean",
+          "label": "لايكات: موجة تنضيف",
+          "labelEn": "Likes: cleaning shock-wave",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 15000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "extra_robot",
+          "label": "روبوت إضافي",
+          "labelEn": "Extra robot",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 30,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "auto_clean",
+          "label": "تنظيف تلقائي تيربو",
+          "labelEn": "Auto clean turbo",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 20,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "speed_up",
+          "label": "سرّع الروبوت",
+          "labelEn": "Speed up",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 20,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "win_add",
+          "label": "فوز (+ونات)",
+          "labelEn": "Win (+wins)",
+          "group": "help",
+          "duration": {
+            "unit": "wins",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "add_dirt",
+          "label": "زوّد وساخة",
+          "labelEn": "Add dirt",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 60000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "add_heavy_stains",
+          "label": "بقع قوية",
+          "labelEn": "Heavy stains",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 100000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "sab_rain",
+          "label": "تخريب: مطر وساخة",
+          "labelEn": "Sabotage: dirt rain",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 150000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "sab_spill",
+          "label": "تخريب: انسكاب زجاجة",
+          "labelEn": "Sabotage: bottle spill",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 60000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "sab_cart",
+          "label": "تخريب: عربية هاربة",
+          "labelEn": "Sabotage: runaway cart / snowball",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 100000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "sab_flood",
+          "label": "تخريب: فيضان",
+          "labelEn": "Sabotage: flood wave",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 180000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "follow_dirt",
+          "label": "فولو: كورة وساخة من السما",
+          "labelEn": "Follow: dirt ball from the sky",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 80000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "slow_down",
+          "label": "بطّأ الروبوت",
+          "labelEn": "Slow down",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 15,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "lose_wins",
+          "label": "خصم ونات",
+          "labelEn": "Lose wins",
+          "group": "sabotage",
+          "duration": {
+            "unit": "wins",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        }
+      ],
+      "options": [
+        {
+          "id": "goal",
+          "label": "هدف الونات",
+          "labelEn": "Wins goal",
+          "min": 1,
+          "max": 999999,
+          "step": 1,
+          "default": 10,
+          "unit": "wins"
+        },
+        {
+          "id": "set_wins",
+          "label": "عدد الونات دلوقتي",
+          "labelEn": "Wins right now",
+          "min": 0,
+          "max": 1000000000,
+          "step": 1,
+          "default": 0,
+          "unit": "wins",
+          "action": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "c1",
+          "cmd": "remove_dirt",
+          "type": "gift",
+          "value": "Rose",
+          "count": 1,
+          "on": true,
+          "dur": 50000
+        },
+        {
+          "id": "c2",
+          "cmd": "helper_drone",
+          "type": "gift",
+          "value": "Finger Heart",
+          "count": 1,
+          "on": true,
+          "dur": 80000
+        },
+        {
+          "id": "c3",
+          "cmd": "helper_spray",
+          "type": "gift",
+          "value": "Heart Me",
+          "count": 1,
+          "on": true,
+          "dur": 70000
+        },
+        {
+          "id": "c4",
+          "cmd": "helper_mecha",
+          "type": "gift",
+          "value": "Hand Heart",
+          "count": 1,
+          "on": true,
+          "dur": 200000
+        },
+        {
+          "id": "c5",
+          "cmd": "add_dirt",
+          "type": "gift",
+          "value": "TikTok",
+          "count": 1,
+          "on": true,
+          "dur": 60000
+        },
+        {
+          "id": "c6",
+          "cmd": "sab_rain",
+          "type": "gift",
+          "value": "Doughnut",
+          "count": 1,
+          "on": true,
+          "dur": 150000
+        },
+        {
+          "id": "c7",
+          "cmd": "sab_flood",
+          "type": "gift",
+          "value": "Money Gun",
+          "count": 1,
+          "on": true,
+          "dur": 180000
+        },
+        {
+          "id": "c8",
+          "cmd": "follow_dirt",
+          "type": "follow",
+          "count": 1,
+          "on": true,
+          "dur": 80000,
+          "value": ""
+        },
+        {
+          "id": "c9",
+          "cmd": "like_clean",
+          "type": "like",
+          "count": 100,
+          "on": true,
+          "dur": 15000,
+          "value": ""
+        }
+      ]
     }
   ],
   "ownerGames": []
