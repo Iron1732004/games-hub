@@ -897,8 +897,8 @@
       "kind": "game",
       "name": "DRINK OCEAN",
       "nameEn": "DRINK OCEAN",
-      "version": "1.0.111",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/drink-ocean-1.0.111/DRINK-OCEAN.zip",
+      "version": "1.0.113",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/drink-ocean-1.0.113/DRINK-OCEAN.zip",
       "exe": "Drink Ocean.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/drink_ocean.jpg",
       "description": "لعبة فيرست بيرسون على جزيرة استوائية: معاك خرطوم بتشفط بيه مية البحيرة كلها لحد ما العداد يوصل صفر وتكسب، والمية بتنزل قدامك فعلًا وقاع البحيرة بيبان. فيها جيت سكي تركبه وتشفط وانت ماشي، وحمّام تفضّي فيه خزان الخرطوم. الهدايا بتساعدك (شيل مية، البحر يتشفط للخزان) أو بتخرّبك (زوّد مية، الخزان يفضى في البحر).",
@@ -1902,6 +1902,445 @@
           "on": true,
           "dur": 15000,
           "value": ""
+        }
+      ]
+    },
+    {
+      "id": "marshmallow_factory",
+      "kind": "game",
+      "name": "MARSHMALLOW",
+      "nameEn": "MARSHMALLOW",
+      "version": "1.0.1",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/marshmallow-factory-1.0.1/MARSHMALLOW-FACTORY.zip",
+      "exe": "Marshmallow.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/marshmallow_factory.jpg",
+      "description": "مصنع مارشميلو ضخم وإنت ماسك مكنسة بتشفط المارشميلو الملوّن لحد ما العداد يوصل صفر وتكسب. العداد بيستحمل لحد تريليون، هدايا المساعدة (قنبلة تنضيف، صاروخ، صاعقة، ليزر، إعصار، نيازك، دودة عملاقة) بتشيل مارشميلو بمشاهد قوية، وهدايا التخريب (بركان، ماكينة عملاقة، طوارئ، انهيار، سجن) بتزوّد. كل داعم اسمه بيظهر على هديته.",
+      "descriptionEn": "A giant marshmallow factory and a vacuum in your hands: suck up the colourful marshmallows until the counter hits zero and win. The counter handles up to a trillion; helper gifts (clean bomb, rocket, lightning, laser, tornado, meteors, giant worm) remove marshmallows with big effects, and sabotage gifts (volcano, giant machine, emergency, landslide, jail) add more. Each supporter's name shows on their gift.",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "rules": [
+        {
+          "id": "m1",
+          "cmd": "remove_marsh",
+          "type": "gift",
+          "value": "Rose",
+          "count": 1,
+          "on": true,
+          "dur": 100000
+        },
+        {
+          "id": "m2",
+          "cmd": "add_marsh",
+          "type": "gift",
+          "value": "TikTok",
+          "count": 1,
+          "on": true,
+          "dur": 100000
+        },
+        {
+          "id": "m3",
+          "cmd": "clean_bomb",
+          "type": "gift",
+          "value": "Finger Heart",
+          "count": 1,
+          "on": true,
+          "dur": 250000
+        },
+        {
+          "id": "m4",
+          "cmd": "volcano",
+          "type": "gift",
+          "value": "Doughnut",
+          "count": 1,
+          "on": true,
+          "dur": 300000
+        },
+        {
+          "id": "m5",
+          "cmd": "rocket",
+          "type": "gift",
+          "value": "Heart Me",
+          "count": 1,
+          "on": true,
+          "dur": 300000
+        },
+        {
+          "id": "m6",
+          "cmd": "landslide",
+          "type": "gift",
+          "value": "Witchy Kitty",
+          "count": 1,
+          "on": true,
+          "dur": 350000
+        },
+        {
+          "id": "m7",
+          "cmd": "lightning",
+          "type": "gift",
+          "value": "Hand Heart",
+          "count": 1,
+          "on": true,
+          "dur": 350000
+        },
+        {
+          "id": "m8",
+          "cmd": "emergency",
+          "type": "gift",
+          "value": "Hat and Mustache",
+          "count": 1,
+          "on": true,
+          "dur": 200000
+        },
+        {
+          "id": "m9",
+          "cmd": "laser_sweep",
+          "type": "gift",
+          "value": "Confetti",
+          "count": 1,
+          "on": true,
+          "dur": 400000
+        },
+        {
+          "id": "m10",
+          "cmd": "giant_machine",
+          "type": "gift",
+          "value": "Money Gun",
+          "count": 1,
+          "on": true,
+          "dur": 400000
+        },
+        {
+          "id": "m11",
+          "cmd": "tornado",
+          "type": "gift",
+          "value": "Galaxy",
+          "count": 1,
+          "on": true,
+          "dur": 450000
+        },
+        {
+          "id": "m12",
+          "cmd": "meteors",
+          "type": "gift",
+          "value": "Fireworks",
+          "count": 1,
+          "on": true,
+          "dur": 350000
+        },
+        {
+          "id": "m13",
+          "cmd": "worm",
+          "type": "gift",
+          "value": "Flying Jets",
+          "count": 1,
+          "on": true,
+          "dur": 500000
+        },
+        {
+          "id": "m14",
+          "cmd": "mega_clean",
+          "type": "gift",
+          "value": "Lion",
+          "count": 1,
+          "on": true,
+          "dur": 12
+        },
+        {
+          "id": "m15",
+          "cmd": "upgrade",
+          "type": "gift",
+          "value": "Unicorn Fantasy",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "m16",
+          "cmd": "jail",
+          "type": "gift",
+          "value": "You are on a Roll",
+          "count": 1,
+          "on": true,
+          "dur": 10
+        },
+        {
+          "id": "m17",
+          "cmd": "win_add",
+          "type": "gift",
+          "value": "Sceptre",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "m18",
+          "cmd": "add_marsh",
+          "type": "follow",
+          "value": "",
+          "count": 1,
+          "on": true,
+          "dur": 100000
+        },
+        {
+          "id": "m19",
+          "cmd": "remove_marsh",
+          "type": "like",
+          "value": "",
+          "count": 100,
+          "on": true,
+          "dur": 100000
+        }
+      ],
+      "rulesVersion": 1,
+      "options": [
+        {
+          "id": "goal",
+          "label": "هدف الونات",
+          "labelEn": "Wins goal",
+          "min": 1,
+          "max": 999999,
+          "step": 1,
+          "default": 10,
+          "unit": "wins"
+        },
+        {
+          "id": "set_wins",
+          "label": "عدد الونات دلوقتي",
+          "labelEn": "Wins right now",
+          "min": 0,
+          "max": 1000000000,
+          "step": 1,
+          "default": 0,
+          "unit": "wins",
+          "action": true
+        }
+      ],
+      "commands": [
+        {
+          "id": "remove_marsh",
+          "label": "شيل مارشميلو",
+          "labelEn": "Remove marshmallows",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 100000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "mega_clean",
+          "label": "تنضيف ميجا",
+          "labelEn": "Mega clean",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 12,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "upgrade",
+          "label": "ترقية الأداة",
+          "labelEn": "Tool upgrade",
+          "group": "help"
+        },
+        {
+          "id": "clean_bomb",
+          "label": "قنبلة تنضيف",
+          "labelEn": "Clean bomb",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 250000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "rocket",
+          "label": "صاروخ",
+          "labelEn": "Rocket",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 300000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "lightning",
+          "label": "صاعقة",
+          "labelEn": "Lightning",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 350000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "laser_sweep",
+          "label": "ليزر",
+          "labelEn": "Laser sweep",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 400000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "tornado",
+          "label": "إعصار",
+          "labelEn": "Tornado",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 450000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "meteors",
+          "label": "نيازك",
+          "labelEn": "Meteors",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 350000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "worm",
+          "label": "دودة عملاقة",
+          "labelEn": "Giant worm",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 500000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "win_add",
+          "label": "فوز (+ونات)",
+          "labelEn": "Win (+wins)",
+          "group": "help",
+          "duration": {
+            "unit": "wins",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "add_marsh",
+          "label": "زوّد مارشميلو",
+          "labelEn": "Add marshmallows",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 100000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "jail",
+          "label": "سجن",
+          "labelEn": "Jail",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 10,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "volcano",
+          "label": "بركان",
+          "labelEn": "Volcano",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 300000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "giant_machine",
+          "label": "ماكينة عملاقة",
+          "labelEn": "Giant machine",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 400000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "emergency",
+          "label": "طوارئ",
+          "labelEn": "Emergency",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 200000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "landslide",
+          "label": "انهيار",
+          "labelEn": "Landslide",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 350000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "lose_wins",
+          "label": "خصم ونات",
+          "labelEn": "Lose wins",
+          "group": "sabotage",
+          "duration": {
+            "unit": "wins",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
         }
       ]
     }
