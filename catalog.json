@@ -2377,8 +2377,8 @@
       "kind": "game",
       "name": "تحدي الأعلام",
       "nameEn": "FLAG CHALLENGE",
-      "version": "1.0.0",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/flag-challenge-1.0.0/FLAG-CHALLENGE.zip",
+      "version": "1.0.1",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/flag-challenge-1.0.1/FLAG-CHALLENGE.zip",
       "exe": "Flag Challenge.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/flag_challenge.jpg",
       "description": "المشاهد بيشارك بعلم بلده في الكومنت، وأي هدية ينزلها بتتحسب نقط لبلده. الدول بتتنافس على النقط لحد ما الوقت يخلص وإنت بتحلّق بالدرون بينهم. نقط كل عملة وكل لايك ومتابعة ومشاركة بتتحدد من إعدادات اللعبة هنا (لحد 1,000,000).",
@@ -2472,8 +2472,8 @@
         },
         {
           "id": "gift",
-          "label": "هدية (تلقائي: كل الهدايا بعملاتها)",
-          "labelEn": "Gift (auto: every gift, by coins)",
+          "label": "هدية بعملاتها (تلقائي لأي هدية ملهاش قاعدة)",
+          "labelEn": "Gift by coins (auto for any gift without its own rule)",
           "group": "help",
           "duration": {
             "unit": "x",
@@ -2500,6 +2500,19 @@
           "label": "متابعة",
           "labelEn": "Follow",
           "group": "help"
+        },
+        {
+          "id": "support",
+          "label": "نقاط ثابتة لدولة المشاهد (اكتب العدد)",
+          "labelEn": "Fixed points to the viewer's country (type the amount)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 100,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
         }
       ],
       "only": [
