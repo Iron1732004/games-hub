@@ -1421,7 +1421,6 @@
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/ice_cleaning.jpg",
       "description": "لعبة تنضيف جليد من منظور الشخص الأول في 4 مراحل (ملعب، وادي الشفق، كهوف الكريستال، ميناء القطب). عداد ICE LEFT بيوصل لتريليونات. هدية التنضيف بتشيل جليد، وهدية التخريب بتزوّده، والمعدّة بتكنس وتكسب المرحلة لما العداد يوصل صفر.",
       "descriptionEn": "First-person ice cleaning across 4 stages (arena, aurora valley, crystal caves, arctic harbor). The ICE LEFT counter goes up to trillions. Cleaning gifts remove ice, sabotage gifts add it, and you win a stage when the counter hits zero.",
-      "isNew": true,
       "commands": [
         {
           "id": "remove_ice",
@@ -1550,7 +1549,6 @@
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/cleaner_robot.jpg",
       "description": "روبوت تنضيف بيمسح وساخة السوبر ماركت وساحة الثلج. عدّاد الوساخة بيوصل لتريليونات، هدايا التنضيف بتشيل وساخة والمساعدين (درون، رش، فقاعات، زلزال، روبوتات) بينضفوا، وهدايا التخريب (مطر، فيضان، عربية) بتوسّخ. صورة كل داعم بتظهر على هديته، وبتكسب المرحلة لما العداد يوصل صفر.",
       "descriptionEn": "A cleaning robot wipes a supermarket and a snow arena. The dirt counter goes up to trillions: cleaning gifts remove dirt, helper gifts (drone, spray, bubbles, quake, robots) clean for you, and sabotage gifts (rain, flood, runaway cart) make a mess. Each supporter's picture shows on their gift, and you win a stage when the counter hits zero.",
-      "isNew": true,
       "commands": [
         {
           "id": "remove_dirt",
@@ -1945,7 +1943,6 @@
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/marshmallow_factory.jpg",
       "description": "مصنع مارشميلو ضخم وإنت ماسك مكنسة بتشفط المارشميلو الملوّن لحد ما العداد يوصل صفر وتكسب. العداد بيستحمل لحد تريليون، هدايا المساعدة (قنبلة تنضيف، صاروخ، صاعقة، ليزر، إعصار، نيازك، دودة عملاقة) بتشيل مارشميلو بمشاهد قوية، وهدايا التخريب (بركان، ماكينة عملاقة، طوارئ، انهيار، سجن) بتزوّد. كل داعم اسمه بيظهر على هديته.",
       "descriptionEn": "A giant marshmallow factory and a vacuum in your hands: suck up the colourful marshmallows until the counter hits zero and win. The counter handles up to a trillion; helper gifts (clean bomb, rocket, lightning, laser, tornado, meteors, giant worm) remove marshmallows with big effects, and sabotage gifts (volcano, giant machine, emergency, landslide, jail) add more. Each supporter's name shows on their gift.",
-      "isNew": true,
       "badge": "NEW GAME",
       "rules": [
         {
@@ -2520,6 +2517,77 @@
       ],
       "only": [
         "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com"
+      ]
+    },
+    {
+      "id": "messi_ronaldo",
+      "kind": "game",
+      "name": "ميسي ضد رونالدو",
+      "nameEn": "MESSI VS RONALDO",
+      "version": "1.0.1",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/messi-ronaldo-1.0.1/MESSI-RONALDO.zip",
+      "exe": "Messi vs Ronaldo.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/messi_ronaldo.jpg",
+      "description": "ميسي ورونالدو بيتنططوا بالكورة والعدّاد بيزيد مع كل لمسة، وانت الحكم. كل هدية أو لايك أو متابعة بتحدد إنت تعمل إيه: لمسات لميسي أو لرونالدو، أو حركة خاصة. اللي يخلص الجولة بأكتر لمسات هو الفايز ويحتفل.",
+      "descriptionEn": "Messi and Ronaldo juggle a football and the counter rises with every touch while you referee. You choose what each gift, like or follow does: touches for Messi or Ronaldo, or a special skill. The player with the most touches when the round ends wins and celebrates.",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "commands": [
+        {
+          "id": "touch_messi",
+          "label": "لمسات ميسي (اكتب العدد)",
+          "labelEn": "Messi touches (type the amount)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "touch_ronaldo",
+          "label": "لمسات رونالدو (اكتب العدد)",
+          "labelEn": "Ronaldo touches (type the amount)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "trick_messi",
+          "label": "حركة ميسي (الكرة على الذراع)",
+          "labelEn": "Messi skill (arm roll)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        {
+          "id": "trick_ronaldo",
+          "label": "حركة رونالدو (الكرة على الذراع)",
+          "labelEn": "Ronaldo skill (arm roll)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        }
+      ],
+      "only": [
         "hgomaa916@gmail.com"
       ]
     }
