@@ -2895,143 +2895,53 @@
       ],
       "rules": [
         {
-          "id": "k1",
-          "cmd": "remove_ducks",
+          "id": "p1",
+          "cmd": "add_ducks",
           "type": "gift",
           "value": "Rose",
           "count": 1,
           "on": true,
-          "dur": 1000
-        },
-        {
-          "id": "k2",
-          "cmd": "add_ducks",
-          "type": "gift",
-          "value": "TikTok",
-          "count": 1,
-          "on": true,
-          "dur": 1000
-        },
-        {
-          "id": "k3",
-          "cmd": "net_cannon",
-          "type": "gift",
-          "value": "Finger Heart",
-          "count": 1,
-          "on": true,
           "dur": 10000
         },
         {
-          "id": "k4",
-          "cmd": "duck_cannon",
-          "type": "gift",
-          "value": "Heart Me",
-          "count": 1,
-          "on": true,
-          "dur": 10000
-        },
-        {
-          "id": "k5",
-          "cmd": "park_crane",
+          "id": "p2",
+          "cmd": "water_slide",
           "type": "gift",
           "value": "Doughnut",
           "count": 1,
           "on": true,
-          "dur": 50000
+          "dur": 300000
         },
         {
-          "id": "k6",
-          "cmd": "water_slide",
-          "type": "gift",
-          "value": "Cap",
-          "count": 1,
-          "on": true,
-          "dur": 50000
-        },
-        {
-          "id": "k7",
-          "cmd": "mega_vortex",
-          "type": "gift",
-          "value": "Hand Heart",
-          "count": 1,
-          "on": true,
-          "dur": 100000
-        },
-        {
-          "id": "k8",
-          "cmd": "king_duck",
-          "type": "gift",
-          "value": "Confetti",
-          "count": 1,
-          "on": true,
-          "dur": 250000
-        },
-        {
-          "id": "k9",
-          "cmd": "hungry_duck",
+          "id": "p3",
+          "cmd": "duck_cannon",
           "type": "gift",
           "value": "Hat and Mustache",
           "count": 1,
           "on": true,
-          "dur": 250000
+          "dur": 1000000
         },
         {
-          "id": "k10",
-          "cmd": "jail",
+          "id": "p4",
+          "cmd": "king_duck",
           "type": "gift",
-          "value": "You are on a Roll",
+          "value": "You're Amazing",
           "count": 1,
           "on": true,
-          "dur": 15
+          "dur": 5000000
         },
         {
-          "id": "k11",
-          "cmd": "turbo_suction",
-          "type": "gift",
-          "value": "FEST Energy",
-          "count": 1,
-          "on": true,
-          "dur": 15
-        },
-        {
-          "id": "k12",
-          "cmd": "random_ride",
-          "type": "gift",
-          "value": "Corgi",
-          "count": 1,
-          "on": true,
-          "dur": 20
-        },
-        {
-          "id": "k13",
-          "cmd": "duck_tornado",
-          "type": "gift",
-          "value": "Money Gun",
-          "count": 1,
-          "on": true,
-          "dur": 500000
-        },
-        {
-          "id": "k14",
-          "cmd": "volcano",
+          "id": "p5",
+          "cmd": "duck_airship",
           "type": "gift",
           "value": "Travel with You",
           "count": 1,
           "on": true,
-          "dur": 1000000
+          "dur": 10000000
         },
         {
-          "id": "k15",
-          "cmd": "sink_volcano",
-          "type": "gift",
-          "value": "Galaxy",
-          "count": 1,
-          "on": true,
-          "dur": 1000000
-        },
-        {
-          "id": "k16",
-          "cmd": "duck_airship",
+          "id": "p6",
+          "cmd": "volcano",
           "type": "gift",
           "value": "Flying Jets",
           "count": 1,
@@ -3039,43 +2949,138 @@
           "dur": 5000000
         },
         {
-          "id": "k17",
-          "cmd": "clean_airship",
+          "id": "p7",
+          "cmd": "volcano",
+          "type": "gift",
+          "value": "Falcon",
+          "count": 1,
+          "on": true,
+          "dur": 10000000
+        },
+        {
+          "id": "p8",
+          "cmd": "volcano",
           "type": "gift",
           "value": "Lion",
           "count": 1,
           "on": true,
-          "dur": 5000000
+          "dur": 50000000
         },
         {
-          "id": "k18",
-          "cmd": "win_add",
-          "type": "gift",
-          "value": "Sceptre",
-          "count": 1,
-          "on": true,
-          "dur": 1
-        },
-        {
-          "id": "k19",
+          "id": "p9",
           "cmd": "add_ducks",
           "type": "follow",
           "value": "",
           "count": 1,
           "on": true,
-          "dur": 5000
+          "dur": 10000
         },
         {
-          "id": "k20",
+          "id": "p10",
+          "cmd": "jail",
+          "type": "gift",
+          "value": "Sceptre",
+          "count": 1,
+          "on": true,
+          "dur": 10
+        },
+        {
+          "id": "p11",
+          "cmd": "random_ride",
+          "type": "gift",
+          "value": "Heart Me",
+          "count": 1,
+          "on": true,
+          "dur": 10
+        },
+        {
+          "id": "p12",
+          "cmd": "remove_ducks",
+          "type": "gift",
+          "value": "TikTok",
+          "count": 1,
+          "on": true,
+          "dur": 10000
+        },
+        {
+          "id": "p13",
+          "cmd": "net_cannon",
+          "type": "gift",
+          "value": "Witchy Kitty",
+          "count": 1,
+          "on": true,
+          "dur": 300000
+        },
+        {
+          "id": "p14",
+          "cmd": "mega_vortex",
+          "type": "gift",
+          "value": "Hand Heart",
+          "count": 1,
+          "on": true,
+          "dur": 1000000
+        },
+        {
+          "id": "p15",
+          "cmd": "duck_tornado",
+          "type": "gift",
+          "value": "Money Gun",
+          "count": 1,
+          "on": true,
+          "dur": 5000000
+        },
+        {
+          "id": "p16",
+          "cmd": "hungry_duck",
+          "type": "gift",
+          "value": "Galaxy",
+          "count": 1,
+          "on": true,
+          "dur": 10000000
+        },
+        {
+          "id": "p17",
+          "cmd": "park_crane",
+          "type": "gift",
+          "value": "Leon the Kitten",
+          "count": 1,
+          "on": true,
+          "dur": 50000000
+        },
+        {
+          "id": "p18",
+          "cmd": "clean_airship",
+          "type": "gift",
+          "value": "Interstellar",
+          "count": 1,
+          "on": true,
+          "dur": 100000000
+        },
+        {
+          "id": "p19",
+          "cmd": "sink_volcano",
+          "type": "gift",
+          "value": "Golden Car",
+          "count": 1,
+          "on": true,
+          "dur": 300000000
+        },
+        {
+          "id": "p20",
           "cmd": "remove_ducks",
           "type": "like",
           "value": "",
           "count": 100,
           "on": true,
-          "dur": 1000
+          "dur": 10000
         }
       ],
-      "rulesVersion": 1
+      "rulesVersion": 2,
+      "giftImage": {
+        "style": "color",
+        "cols": 1,
+        "part": "sabotage"
+      }
     }
   ],
   "ownerGames": []
