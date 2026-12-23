@@ -1937,8 +1937,8 @@
       "isNew": true,
       "name": "MARSHMALLOW",
       "nameEn": "MARSHMALLOW",
-      "version": "1.0.7",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/marshmallow-factory-1.0.7/MARSHMALLOW-FACTORY.zip",
+      "version": "1.0.8",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/marshmallow-factory-1.0.8/MARSHMALLOW-FACTORY.zip",
       "exe": "Marshmallow.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/marshmallow_factory.jpg",
       "description": "مصنع مارشميلو كريسماس ضخم وإنت سايق مكنسة صناعية بتشفط المارشميلو لحد ما العداد يوصل صفر وتكسب. خمس راوندات في خمس أماكن وخمس مكانس. الهدايا والمتابعين بيساعدوك (شيل مارشميلو، شفط قوي، سرعة صناعية، ترقية المكنسة، قطر، روبوتات، بوابة شفط، كورة تلج، رجل تلج) أو بيعطلوك (زوّد مارشميلو، سجن، قفل العجل، تصغير المكنسة، رجّع كل المارشميلو، انفجار خزان، عربية نقل، هدية مفخخة، ماسورة مكسورة)، وصورة الداعم بتظهر جنب رقم هديته.",
@@ -1946,265 +1946,176 @@
       "badge": "NEW GAME",
       "rules": [
         {
-          "id": "n1",
-          "cmd": "power_boost",
+          "id": "k1",
+          "cmd": "add_marsh",
           "type": "gift",
           "value": "Rose",
           "count": 1,
           "on": true,
-          "dur": 15
+          "dur": 5000
         },
         {
-          "id": "n2",
-          "cmd": "industrial_boost",
-          "type": "gift",
-          "value": "TikTok",
-          "count": 1,
-          "on": true,
-          "dur": 15
-        },
-        {
-          "id": "n3",
-          "cmd": "remove_marsh",
-          "type": "gift",
-          "value": "Finger Heart",
-          "count": 1,
-          "on": true,
-          "dur": 100000
-        },
-        {
-          "id": "n4",
-          "cmd": "remove_marsh",
+          "id": "k2",
+          "cmd": "truck",
           "type": "gift",
           "value": "Doughnut",
-          "count": 1,
-          "on": true,
-          "dur": 200000
-        },
-        {
-          "id": "n5",
-          "cmd": "remove_marsh",
-          "type": "gift",
-          "value": "Cap",
-          "count": 1,
-          "on": true,
-          "dur": 300000
-        },
-        {
-          "id": "n6",
-          "cmd": "upgrade",
-          "type": "gift",
-          "value": "Heart Me",
-          "count": 1,
-          "on": true
-        },
-        {
-          "id": "n7",
-          "cmd": "downgrade",
-          "type": "gift",
-          "value": "Lightning Bolt",
-          "count": 1,
-          "on": true
-        },
-        {
-          "id": "n8",
-          "cmd": "add_marsh",
-          "type": "gift",
-          "value": "GG",
-          "count": 1,
-          "on": true,
-          "dur": 100000
-        },
-        {
-          "id": "n9",
-          "cmd": "add_marsh",
-          "type": "gift",
-          "value": "Ice Cream Cone",
-          "count": 1,
-          "on": true,
-          "dur": 200000
-        },
-        {
-          "id": "n10",
-          "cmd": "add_marsh",
-          "type": "gift",
-          "value": "Perfume",
-          "count": 1,
-          "on": true,
-          "dur": 300000
-        },
-        {
-          "id": "n11",
-          "cmd": "lock",
-          "type": "gift",
-          "value": "Hand Heart",
-          "count": 1,
-          "on": true,
-          "dur": 8
-        },
-        {
-          "id": "n12",
-          "cmd": "jail",
-          "type": "gift",
-          "value": "Money Gun",
-          "count": 1,
-          "on": true,
-          "dur": 10
-        },
-        {
-          "id": "n13",
-          "cmd": "all_back",
-          "type": "gift",
-          "value": "Galaxy",
-          "count": 1,
-          "on": true
-        },
-        {
-          "id": "n14",
-          "cmd": "win_add",
-          "type": "gift",
-          "value": "Sceptre",
-          "count": 1,
-          "on": true,
-          "dur": 1
-        },
-        {
-          "id": "n15",
-          "cmd": "industrial_boost",
-          "type": "follow",
-          "value": "",
-          "count": 1,
-          "on": true,
-          "dur": 15
-        },
-        {
-          "id": "n16",
-          "cmd": "remove_marsh",
-          "type": "share",
-          "value": "",
-          "count": 1,
-          "on": true,
-          "dur": 100000
-        },
-        {
-          "id": "n17",
-          "cmd": "power_boost",
-          "type": "like",
-          "value": "",
-          "count": 100,
-          "on": true,
-          "dur": 15
-        },
-        {
-          "id": "s1",
-          "cmd": "train",
-          "type": "gift",
-          "value": "Train",
           "count": 1,
           "on": true,
           "dur": 150000
         },
         {
-          "id": "s2",
-          "cmd": "robots",
-          "type": "gift",
-          "value": "Paper Crane",
-          "count": 1,
-          "on": true,
-          "dur": 60000
-        },
-        {
-          "id": "s3",
-          "cmd": "gate",
-          "type": "gift",
-          "value": "Little Crown",
-          "count": 1,
-          "on": true,
-          "dur": 200000
-        },
-        {
-          "id": "s4",
-          "cmd": "snowball",
-          "type": "gift",
-          "value": "Corgi",
-          "count": 1,
-          "on": true,
-          "dur": 120000
-        },
-        {
-          "id": "s5",
-          "cmd": "snowman",
-          "type": "gift",
-          "value": "Boxing Gloves",
-          "count": 1,
-          "on": true,
-          "dur": 80000
-        },
-        {
-          "id": "s6",
-          "cmd": "maker",
+          "id": "k3",
+          "cmd": "pipe",
           "type": "gift",
           "value": "Hat and Mustache",
           "count": 1,
           "on": true,
-          "dur": 100000
+          "dur": 500000
         },
         {
-          "id": "s7",
+          "id": "k4",
+          "cmd": "maker",
+          "type": "gift",
+          "value": "Money Gun",
+          "count": 1,
+          "on": true,
+          "dur": 2500000
+        },
+        {
+          "id": "k5",
           "cmd": "tank",
           "type": "gift",
           "value": "Fireworks",
           "count": 1,
           "on": true,
-          "dur": 200000
+          "dur": 5000000
         },
         {
-          "id": "s8",
-          "cmd": "truck",
+          "id": "k6",
+          "cmd": "giftbomb",
           "type": "gift",
-          "value": "Sports Car",
+          "value": "Flying Jets",
+          "count": 1,
+          "on": true,
+          "dur": 25000000
+        },
+        {
+          "id": "k7",
+          "cmd": "mega_chaos",
+          "type": "gift",
+          "value": "Lion",
+          "count": 1,
+          "on": true,
+          "dur": 150000000
+        },
+        {
+          "id": "k8",
+          "cmd": "jail",
+          "type": "gift",
+          "value": "You are on a Roll",
+          "count": 1,
+          "on": true,
+          "dur": 5
+        },
+        {
+          "id": "k9",
+          "cmd": "downgrade",
+          "type": "gift",
+          "value": "Mark of Love",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "k10",
+          "cmd": "add_marsh",
+          "type": "follow",
+          "value": "",
+          "count": 1,
+          "on": true,
+          "dur": 10000
+        },
+        {
+          "id": "k11",
+          "cmd": "remove_marsh",
+          "type": "gift",
+          "value": "TikTok",
+          "count": 1,
+          "on": true,
+          "dur": 5000
+        },
+        {
+          "id": "k12",
+          "cmd": "robots",
+          "type": "gift",
+          "value": "Witchy Kitty",
           "count": 1,
           "on": true,
           "dur": 150000
         },
         {
-          "id": "s9",
-          "cmd": "giftbomb",
+          "id": "k13",
+          "cmd": "gate",
           "type": "gift",
-          "value": "Balloon Gift Box",
+          "value": "Hand Heart",
           "count": 1,
           "on": true,
-          "dur": 100000
+          "dur": 500000
         },
         {
-          "id": "s10",
-          "cmd": "pipe",
+          "id": "k14",
+          "cmd": "train",
           "type": "gift",
-          "value": "Mishka Bear",
+          "value": "You're Amazing",
           "count": 1,
           "on": true,
-          "dur": 120000
+          "dur": 2500000
         },
         {
-          "id": "s11",
+          "id": "k15",
+          "cmd": "snowball",
+          "type": "gift",
+          "value": "Galaxy",
+          "count": 1,
+          "on": true,
+          "dur": 5000000
+        },
+        {
+          "id": "k16",
+          "cmd": "snowman",
+          "type": "gift",
+          "value": "Leon the Kitten",
+          "count": 1,
+          "on": true,
+          "dur": 25000000
+        },
+        {
+          "id": "k17",
           "cmd": "mega_help",
           "type": "gift",
-          "value": "Lion",
+          "value": "Golden sports car",
           "count": 1,
           "on": true,
-          "dur": 3000000
+          "dur": 150000000
         },
         {
-          "id": "s12",
-          "cmd": "mega_chaos",
+          "id": "k18",
+          "cmd": "upgrade",
           "type": "gift",
-          "value": "Dragon Flame",
+          "value": "Cap",
           "count": 1,
+          "on": true
+        },
+        {
+          "id": "k19",
+          "cmd": "remove_marsh",
+          "type": "like",
+          "value": "",
+          "count": 100,
           "on": true,
-          "dur": 3000000
+          "dur": 10000
         }
       ],
-      "rulesVersion": 1,
+      "rulesVersion": 2,
       "options": [
         {
           "id": "goal",
@@ -2354,8 +2265,8 @@
         },
         {
           "id": "mega_help",
-          "label": "المساعدة الجبارة (كل المساعدات)",
-          "labelEn": "Mega help (all helpers)",
+          "label": "المساعدة الجبارة",
+          "labelEn": "Mega help",
           "group": "help",
           "duration": {
             "unit": "x",
@@ -2496,8 +2407,8 @@
         },
         {
           "id": "mega_chaos",
-          "label": "التخريبة الجبارة (كل التخريبات)",
-          "labelEn": "Mega sabotage (all of them)",
+          "label": "التخريبة الجبارة",
+          "labelEn": "Mega sabotage",
           "group": "sabotage",
           "duration": {
             "unit": "x",
@@ -2521,6 +2432,11 @@
         "giant_machine": "add_marsh",
         "emergency": "add_marsh",
         "landslide": "add_marsh"
+      },
+      "giftImage": {
+        "style": "white",
+        "cols": 1,
+        "part": "help"
       }
     },
     {
