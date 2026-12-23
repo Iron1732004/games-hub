@@ -2914,5 +2914,154 @@
       }
     }
   ],
-  "ownerGames": []
+  "ownerGames": [
+    {
+      "id": "flag_challenge",
+      "kind": "game",
+      "name": "تحدي الأعلام",
+      "nameEn": "FLAG CHALLENGE",
+      "version": "1.0.8",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/flag-challenge-1.0.8/FLAG-CHALLENGE.zip",
+      "exe": "Flag Challenge.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/flag_challenge.jpg",
+      "description": "المشاهد بيشارك بعلم بلده في الكومنت، وأي هدية ينزلها بتتحسب نقط لبلده. الدول بتتنافس على النقط لحد ما الوقت يخلص وإنت بتحلّق بالدرون بينهم. التحدي بين الدول العربية، وكل عملة = 5 نقط (والأرقام ممكن تتغير من ملف النقاط.txt جنب اللعبة).",
+      "descriptionEn": "Viewers join with their country's flag in a comment and every gift they send counts as points for their country. Countries race for points until the timer ends while you fly the drone among them. The challenge is between Arab countries; every coin = 5 points (editable in the points text file next to the game).",
+      "isNew": false,
+      "badge": "",
+      "forward": {
+        "comment": "join",
+        "gift": "gift"
+      },
+      "rules": [
+        {
+          "id": "f1",
+          "cmd": "like",
+          "type": "like",
+          "value": "",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "f2",
+          "cmd": "share",
+          "type": "share",
+          "value": "",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "f3",
+          "cmd": "follow",
+          "type": "follow",
+          "value": "",
+          "count": 1,
+          "on": true
+        }
+      ],
+      "rulesVersion": 1,
+      "options": [
+        {
+          "id": "gift_per_coin",
+          "label": "نقاط كل عملة (هدية)",
+          "labelEn": "Points per coin",
+          "min": 0,
+          "max": 1000000,
+          "step": 0.1,
+          "default": 2
+        },
+        {
+          "id": "like_points",
+          "label": "نقاط كل لايك",
+          "labelEn": "Points per like",
+          "min": 0,
+          "max": 1000000,
+          "step": 0.1,
+          "default": 1
+        },
+        {
+          "id": "share_points",
+          "label": "نقاط المشاركة",
+          "labelEn": "Points per share",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "id": "follow_points",
+          "label": "نقاط المتابعة",
+          "labelEn": "Points per follow",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "id": "join_points",
+          "label": "نقاط الانضمام بالعلم",
+          "labelEn": "Points for joining",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 25
+        }
+      ],
+      "commands": [
+        {
+          "id": "join",
+          "label": "انضمام بعلم (تلقائي من الكومنت)",
+          "labelEn": "Join with a flag (auto from comments)",
+          "group": "help"
+        },
+        {
+          "id": "gift",
+          "label": "هدية بعملاتها (تلقائي لأي هدية ملهاش قاعدة)",
+          "labelEn": "Gift by coins (auto for any gift without its own rule)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "like",
+          "label": "لايك",
+          "labelEn": "Like",
+          "group": "help"
+        },
+        {
+          "id": "share",
+          "label": "مشاركة",
+          "labelEn": "Share",
+          "group": "help"
+        },
+        {
+          "id": "follow",
+          "label": "متابعة",
+          "labelEn": "Follow",
+          "group": "help"
+        },
+        {
+          "id": "support",
+          "label": "نقاط ثابتة لدولة المشاهد (اكتب العدد)",
+          "labelEn": "Fixed points to the viewer's country (type the amount)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 100,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        }
+      ],
+      "only": [
+        "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com"
+      ]
+    }
+  ]
 }
