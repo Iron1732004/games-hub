@@ -1937,8 +1937,8 @@
       "isNew": true,
       "name": "MARSHMALLOW",
       "nameEn": "MARSHMALLOW",
-      "version": "1.0.6",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/marshmallow-factory-1.0.6/MARSHMALLOW-FACTORY.zip",
+      "version": "1.0.7",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/marshmallow-factory-1.0.7/MARSHMALLOW-FACTORY.zip",
       "exe": "Marshmallow.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/marshmallow_factory.jpg",
       "description": "مصنع مارشميلو كريسماس ضخم وإنت سايق مكنسة صناعية بتشفط المارشميلو لحد ما العداد يوصل صفر وتكسب. خمس راوندات في خمس أماكن وخمس مكانس. الهدايا والمتابعين بيساعدوك (شيل مارشميلو، شفط قوي، سرعة صناعية، ترقية المكنسة، قطر، روبوتات، بوابة شفط، كورة تلج، رجل تلج) أو بيعطلوك (زوّد مارشميلو، سجن، قفل العجل، تصغير المكنسة، رجّع كل المارشميلو، انفجار خزان، عربية نقل، هدية مفخخة، ماسورة مكسورة)، وصورة الداعم بتظهر جنب رقم هديته.",
@@ -2184,6 +2184,24 @@
           "count": 1,
           "on": true,
           "dur": 120000
+        },
+        {
+          "id": "s11",
+          "cmd": "mega_help",
+          "type": "gift",
+          "value": "Lion",
+          "count": 1,
+          "on": true,
+          "dur": 3000000
+        },
+        {
+          "id": "s12",
+          "cmd": "mega_chaos",
+          "type": "gift",
+          "value": "Dragon Flame",
+          "count": 1,
+          "on": true,
+          "dur": 3000000
         }
       ],
       "rulesVersion": 1,
@@ -2335,6 +2353,19 @@
           }
         },
         {
+          "id": "mega_help",
+          "label": "المساعدة الجبارة (كل المساعدات)",
+          "labelEn": "Mega help (all helpers)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 3000000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
+        },
+        {
           "id": "add_marsh",
           "label": "زوّد مارشميلو",
           "labelEn": "Add marshmallows",
@@ -2462,6 +2493,19 @@
             "max": 1000000000000000,
             "step": 1
           }
+        },
+        {
+          "id": "mega_chaos",
+          "label": "التخريبة الجبارة (كل التخريبات)",
+          "labelEn": "Mega sabotage (all of them)",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 3000000,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
+          }
         }
       ],
       "renamed": {
@@ -2485,8 +2529,8 @@
       "isNew": true,
       "name": "DUCK PARK",
       "nameEn": "DUCK PARK",
-      "version": "1.0.2",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/duck-park-1.0.2/DUCK-PARK.zip",
+      "version": "1.0.3",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/duck-park-1.0.3/DUCK-PARK.zip",
       "exe": "Duck Park.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/duck_park.jpg",
       "description": "ملاهي غرقانة بط! اشفط البط كله بالمكنسة لحد ما العدّاد يوصل صفر وتكسب الجولة. الهدايا والمتابعين بيساعدوك (ونش، شبكة، بطة جعانة، إعصار، بركان البلاعة) أو بيعطلوك (مدفع البط، بركان البط، منطاد البط، السجن ولعبة عشوائية)، وكل هدية ليها مشهد زي الكرتون.",
