@@ -491,7 +491,18 @@
           "dur": 1000
         }
       ],
-      "rulesVersion": 2
+      "rulesVersion": 2,
+      "early": {
+        "accounts": [
+          "hassaniron70@gmail.com",
+          "hgomaa916@gmail.com"
+        ],
+        "version": "1.0.37",
+        "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.37/IRON-BARBER.zip",
+        "forward": {
+          "comment": "comment"
+        }
+      }
     },
     {
       "id": "shred_mod",
