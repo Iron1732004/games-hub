@@ -283,6 +283,7 @@
       "kind": "game",
       "name": "BARBER",
       "nameEn": "BARBER",
+      "aiVoice": true,
       "version": "1.0.42",
       "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.42/IRON-BARBER.zip",
       "exe": "Barber.exe",
