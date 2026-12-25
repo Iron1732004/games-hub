@@ -283,12 +283,12 @@
       "kind": "game",
       "name": "BARBER",
       "nameEn": "BARBER",
-      "version": "1.0.36",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.36/IRON-BARBER.zip",
+      "version": "1.0.42",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.42/IRON-BARBER.zip",
       "exe": "Barber.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_barber.jpg",
-      "description": "لعبة حلاق: بتحلق شعر الزبون بالماكينة لحد ما يخلص وتكسب. الهدايا بتساعدك (ماكينة مساعدة بتشيل شعر) أو بتخرّبك (زراعة شعر، الشعر يطلع تاني). Q و E للقلم. كل تأثير وكميته بتتظبط من زرار الإعدادات.",
-      "descriptionEn": "Barber game: shave the customer's hair to zero and win. Gifts help (a helper clipper removes hair) or sabotage (hair transplant, shaved hair grows back). Q and E slap. Every effect and its amount is set from the Settings button.",
+      "description": "لعبة حلاق: بتحلق شعر الزبون بالماكينة لحد ما يخلص وتكسب. اختار مين يقعد: زباين المحل أو كريستيانو أو ميسي ومعاهم بُلبُل صبي الحلاق. الهدايا بتساعدك (ماكينة مساعدة بتشيل شعر) أو بتخرّبك (زراعة شعر، الشعر يطلع تاني) أو بتضرب الزبون أو بُلبُل. الزبون وبُلبُل بيتكلموا معاك بالمصري بالذكاء الاصطناعي: محتاج مفتاح جوجل بتاعك من aistudio.google.com، وتحطه في اللعبة من ESC > TALKING CUSTOMER > PASTE. كل تأثير وكميته بتتظبط من زرار الإعدادات.",
+      "descriptionEn": "Barber game: shave the hair to zero and win. Choose who sits: the shop's customers, Cristiano or Messi with Bulbul the barber's helper. Gifts help (a helper clipper removes hair), sabotage (hair transplant, shaved hair grows back) or slap the customer or Bulbul. The customer and Bulbul talk to you with AI: it needs your own Google key from aistudio.google.com, pasted in the game: ESC > TALKING CUSTOMER > PASTE. Every effect and its amount is set from the Settings button.",
       "isNew": false,
       "commands": [
         {
@@ -327,6 +327,19 @@
             "default": 5000,
             "min": 1,
             "max": 1000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "slap",
+          "label": "ضرب الزبون أو بُلبُل (مكان عشوائي)",
+          "labelEn": "Slap the customer or Bulbul (random place)",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
             "step": 1
           }
         }
@@ -492,31 +505,8 @@
         }
       ],
       "rulesVersion": 2,
-      "early": {
-        "accounts": [
-          "hassaniron70@gmail.com",
-          "hgomaa916@gmail.com"
-        ],
-        "version": "1.0.41",
-        "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.41/IRON-BARBER.zip",
-        "forward": {
-          "comment": "comment"
-        },
-        "commands": [
-          {
-            "id": "slap",
-            "label": "ضرب الزبون (مكان عشوائي)",
-            "labelEn": "Slap the customer (random place)",
-            "group": "sabotage",
-            "duration": {
-              "unit": "x",
-              "default": 1,
-              "min": 1,
-              "max": 1000,
-              "step": 1
-            }
-          }
-        ]
+      "forward": {
+        "comment": "comment"
       }
     },
     {
