@@ -497,11 +497,26 @@
           "hassaniron70@gmail.com",
           "hgomaa916@gmail.com"
         ],
-        "version": "1.0.37",
-        "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.37/IRON-BARBER.zip",
+        "version": "1.0.41",
+        "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.41/IRON-BARBER.zip",
         "forward": {
           "comment": "comment"
-        }
+        },
+        "commands": [
+          {
+            "id": "slap",
+            "label": "ضرب الزبون (مكان عشوائي)",
+            "labelEn": "Slap the customer (random place)",
+            "group": "sabotage",
+            "duration": {
+              "unit": "x",
+              "default": 1,
+              "min": 1,
+              "max": 1000,
+              "step": 1
+            }
+          }
+        ]
       }
     },
     {
