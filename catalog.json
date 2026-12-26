@@ -3323,6 +3323,364 @@
         "hassaniron70@gmail.com",
         "hgomaa916@gmail.com"
       ]
+    },
+    {
+      "id": "iron_world",
+      "kind": "game",
+      "name": "IRON WORLD",
+      "nameEn": "IRON WORLD",
+      "version": "1.0.0",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-world-1.0.0/IRON-WORLD.zip",
+      "exe": "Iron World.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_world.jpg",
+      "description": "حرب الدول على الكرة الأرضية: المشاهد يكتب اسم دولته أو علمها في الكومنت وينضم ليها، والهدايا واللايكات والشير بتدّي نقط للدولة فحدودها بتتوسع على الخريطة. اللي معاه أكتر نقط في آخر الجولة يحكم العالم.",
+      "descriptionEn": "Countries at war on a 3D globe: a viewer comments his country or its flag to join, and gifts, likes and shares give it points that push its borders outwards. The country with the most points at the end of the round rules the world.",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "forward": {
+        "comment": "join",
+        "gift": "gift"
+      },
+      "commands": [
+        {
+          "id": "join",
+          "label": "انضمام لدولة (تلقائي من الكومنت)",
+          "labelEn": "Join a country (auto from comments)",
+          "group": "help"
+        },
+        {
+          "id": "gift",
+          "label": "هدية بعملاتها (تلقائي لأي هدية ملهاش قاعدة)",
+          "labelEn": "Gift by coins (auto for any gift without its own rule)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "like",
+          "label": "مكافأة لايكات",
+          "labelEn": "Likes reward",
+          "group": "help"
+        },
+        {
+          "id": "share",
+          "label": "مشاركة",
+          "labelEn": "Share",
+          "group": "help"
+        },
+        {
+          "id": "follow",
+          "label": "متابعة",
+          "labelEn": "Follow",
+          "group": "help"
+        },
+        {
+          "id": "support",
+          "label": "نقط ثابتة لدولة المشاهد (اكتب العدد)",
+          "labelEn": "Fixed points to the viewer's country (type the amount)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 100,
+            "min": 1,
+            "max": 1000000000000,
+            "step": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "w1",
+          "cmd": "like",
+          "type": "like",
+          "value": "",
+          "count": 20,
+          "on": true
+        },
+        {
+          "id": "w2",
+          "cmd": "share",
+          "type": "share",
+          "value": "",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "w3",
+          "cmd": "follow",
+          "type": "follow",
+          "value": "",
+          "count": 1,
+          "on": true
+        }
+      ],
+      "rulesVersion": 1,
+      "options": [
+        {
+          "id": "points_per_coin",
+          "label": "نقط كل عملة هدية",
+          "labelEn": "Points per gift coin",
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "id": "comment_points",
+          "label": "نقط كومنت الدولة",
+          "labelEn": "Points per country comment",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "id": "like_points",
+          "label": "نقط مكافأة اللايكات",
+          "labelEn": "Points per likes reward",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "id": "share_points",
+          "label": "نقط الشير",
+          "labelEn": "Points per share",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 20
+        },
+        {
+          "id": "follow_points",
+          "label": "نقط الفولو",
+          "labelEn": "Points per follow",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 30
+        },
+        {
+          "id": "round_seconds",
+          "label": "مدة الجولة بالثواني",
+          "labelEn": "Round length (seconds)",
+          "min": 20,
+          "max": 36000,
+          "step": 10,
+          "default": 300
+        },
+        {
+          "id": "km_per_1000",
+          "label": "زحف الحدود لكل 1000 نقطة (كم)",
+          "labelEn": "Border push per 1000 points (km)",
+          "min": 0.01,
+          "max": 10000,
+          "step": 0.1,
+          "default": 10
+        }
+      ],
+      "only": [
+        "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com"
+      ]
+    },
+    {
+      "id": "iron_racing",
+      "kind": "game",
+      "name": "IRON RACING",
+      "nameEn": "IRON RACING",
+      "version": "1.0.0",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-racing-1.0.0/IRON-RACING.zip",
+      "exe": "Iron Racing.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_racing.jpg",
+      "description": "سباق عربيات في المدينة: المشاهد يكتب 1 في الكومنت وياخد عربية باسمه (لحد 300 عربية). انت بتطير بالدرون قبل السباق وبتسوق عربيتك وسطهم من غير ما تدخل في الترتيب. الهدايا بتساعد عربية الداعم (بوست، بوابة زمنية، صحن فضائي، أجنحة قلوب) أو بتخرّب على غيره (نيزك على الأول، تبطيء الكل).",
+      "descriptionEn": "City car race: a viewer types 1 and gets a car with his name (up to 300). You fly the drone before the race and drive your own unranked car among them. Gifts help the supporter's car (boost, time portal, flying saucer, heart wings) or sabotage the others (meteor on the leader, slow everyone).",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "commands": [
+        {
+          "id": "join",
+          "label": "انضمام للسباق",
+          "labelEn": "Join the race",
+          "send": {
+            "cmd": 1
+          }
+        },
+        {
+          "id": "boost",
+          "label": "بوست سرعة لعربية الداعم",
+          "labelEn": "Speed boost for the viewer's car",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 5,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "portal",
+          "label": "بوابة زمنية ترمي عربية الداعم لقدّام (بالمتر)",
+          "labelEn": "Time portal: throws the viewer's car ahead (metres)",
+          "group": "help",
+          "duration": {
+            "unit": "",
+            "default": 150,
+            "min": 1,
+            "max": 5000,
+            "step": 10
+          }
+        },
+        {
+          "id": "ufo",
+          "label": "صحن فضائي يشيل عربية الداعم",
+          "labelEn": "Flying saucer carries the viewer's car",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 6,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          }
+        },
+        {
+          "id": "wings",
+          "label": "أجنحة قلوب لعربية الداعم",
+          "labelEn": "Heart wings for the viewer's car",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 8,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          }
+        },
+        {
+          "id": "meteor",
+          "label": "نيزك على الأول",
+          "labelEn": "Meteor on the car in first place",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 3,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        },
+        {
+          "id": "slow_all",
+          "label": "تبطيء كل العربيات ما عدا الداعم",
+          "labelEn": "Slow every car except the viewer's",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 4,
+            "min": 1,
+            "max": 120,
+            "step": 1
+          }
+        }
+      ],
+      "mappings": [
+        {
+          "number": 1,
+          "command": "join",
+          "enabled": true
+        }
+      ],
+      "options": [
+        {
+          "id": "laps",
+          "label": "عدد اللفات",
+          "labelEn": "Laps",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "default": 3,
+          "unit": "laps"
+        },
+        {
+          "id": "join_time",
+          "label": "وقت الانضمام",
+          "labelEn": "Join time",
+          "min": 15,
+          "max": 120,
+          "step": 15,
+          "default": 30,
+          "unit": "s"
+        }
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "cmd": "boost",
+          "type": "gift",
+          "value": "Rose",
+          "count": 1,
+          "on": true,
+          "dur": 5
+        },
+        {
+          "id": "r2",
+          "cmd": "wings",
+          "type": "gift",
+          "value": "Finger Heart",
+          "count": 1,
+          "on": true,
+          "dur": 8
+        },
+        {
+          "id": "r3",
+          "cmd": "portal",
+          "type": "gift",
+          "value": "Rosa",
+          "count": 1,
+          "on": true,
+          "dur": 150
+        },
+        {
+          "id": "r4",
+          "cmd": "ufo",
+          "type": "gift",
+          "value": "Perfume",
+          "count": 1,
+          "on": true,
+          "dur": 6
+        },
+        {
+          "id": "r5",
+          "cmd": "slow_all",
+          "type": "gift",
+          "value": "Doughnut",
+          "count": 1,
+          "on": true,
+          "dur": 4
+        },
+        {
+          "id": "r6",
+          "cmd": "meteor",
+          "type": "gift",
+          "value": "Cap",
+          "count": 1,
+          "on": true,
+          "dur": 3
+        }
+      ],
+      "rulesVersion": 1,
+      "only": [
+        "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com"
+      ]
     }
   ]
 }
