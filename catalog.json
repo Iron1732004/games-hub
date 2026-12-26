@@ -3173,6 +3173,257 @@
       "forward": {
         "comment": "comment"
       }
+    },
+    {
+      "id": "iron_world",
+      "kind": "game",
+      "name": "IRON WORLD",
+      "nameEn": "IRON WORLD",
+      "version": "1.0.2",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-world-1.0.2/IRON-WORLD.zip",
+      "exe": "Iron World.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_world.jpg",
+      "description": "حرب الدول على الكرة الأرضية: المشاهد يكتب اسم دولته أو علمها في الكومنت وينضم ليها، والهدايا اللي إنت محددها واللايكات والشير بتدّي نقط للدولة فحدودها بتتوسع على الخريطة. اللي معاه أكتر نقط في آخر الجولة يحكم العالم.",
+      "descriptionEn": "Countries at war on a 3D globe: a viewer comments his country or its flag to join, and gifts, likes and shares give it points that push its borders outwards. The country with the most points at the end of the round rules the world.",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "forward": {
+        "comment": "join"
+      },
+      "commands": [
+        {
+          "id": "join",
+          "label": "انضمام لدولة (تلقائي من الكومنت)",
+          "labelEn": "Join a country (auto from comments)",
+          "group": "help"
+        },
+        {
+          "id": "gift",
+          "label": "نقط بعملات (اكتب عدد العملات)",
+          "labelEn": "Points by coins (type the coins)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "like",
+          "label": "مكافأة لايكات",
+          "labelEn": "Likes reward",
+          "group": "help"
+        },
+        {
+          "id": "share",
+          "label": "مشاركة",
+          "labelEn": "Share",
+          "group": "help"
+        },
+        {
+          "id": "follow",
+          "label": "متابعة",
+          "labelEn": "Follow",
+          "group": "help"
+        },
+        {
+          "id": "support",
+          "label": "نقط ثابتة لدولة المشاهد (اكتب العدد)",
+          "labelEn": "Fixed points to the viewer's country (type the amount)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 100,
+            "min": 1,
+            "max": 1000000000000,
+            "step": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "wg1",
+          "cmd": "support",
+          "type": "gift",
+          "value": "Rose",
+          "count": 1,
+          "on": true,
+          "dur": 10
+        },
+        {
+          "id": "wg2",
+          "cmd": "support",
+          "type": "gift",
+          "value": "Finger Heart",
+          "count": 1,
+          "on": true,
+          "dur": 50
+        },
+        {
+          "id": "wg3",
+          "cmd": "support",
+          "type": "gift",
+          "value": "Doughnut",
+          "count": 1,
+          "on": true,
+          "dur": 300
+        },
+        {
+          "id": "wg4",
+          "cmd": "support",
+          "type": "gift",
+          "value": "Confetti",
+          "count": 1,
+          "on": true,
+          "dur": 1000
+        },
+        {
+          "id": "wg5",
+          "cmd": "support",
+          "type": "gift",
+          "value": "Boxing Gloves",
+          "count": 1,
+          "on": true,
+          "dur": 2990
+        },
+        {
+          "id": "wg6",
+          "cmd": "support",
+          "type": "gift",
+          "value": "Money Gun",
+          "count": 1,
+          "on": true,
+          "dur": 5000
+        },
+        {
+          "id": "wg7",
+          "cmd": "support",
+          "type": "gift",
+          "value": "Galaxy",
+          "count": 1,
+          "on": true,
+          "dur": 10000
+        },
+        {
+          "id": "wg8",
+          "cmd": "support",
+          "type": "gift",
+          "value": "Private Jet",
+          "count": 1,
+          "on": true,
+          "dur": 48880
+        },
+        {
+          "id": "wg9",
+          "cmd": "support",
+          "type": "gift",
+          "value": "TikTok Shuttle",
+          "count": 1,
+          "on": true,
+          "dur": 200000
+        },
+        {
+          "id": "wg10",
+          "cmd": "support",
+          "type": "gift",
+          "value": "Lion",
+          "count": 1,
+          "on": true,
+          "dur": 299990
+        },
+        {
+          "id": "w1",
+          "cmd": "like",
+          "type": "like",
+          "value": "",
+          "count": 20,
+          "on": true
+        },
+        {
+          "id": "w2",
+          "cmd": "share",
+          "type": "share",
+          "value": "",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "w3",
+          "cmd": "follow",
+          "type": "follow",
+          "value": "",
+          "count": 1,
+          "on": true
+        }
+      ],
+      "rulesVersion": 1,
+      "options": [
+        {
+          "id": "points_per_coin",
+          "label": "نقط كل عملة (لأمر النقط بعملات بس)",
+          "labelEn": "Points per coin (only for the points-by-coins command)",
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "id": "comment_points",
+          "label": "نقط كومنت الدولة",
+          "labelEn": "Points per country comment",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "id": "like_points",
+          "label": "نقط مكافأة اللايكات",
+          "labelEn": "Points per likes reward",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "id": "share_points",
+          "label": "نقط الشير",
+          "labelEn": "Points per share",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 20
+        },
+        {
+          "id": "follow_points",
+          "label": "نقط الفولو",
+          "labelEn": "Points per follow",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "default": 30
+        },
+        {
+          "id": "round_seconds",
+          "label": "مدة الجولة بالثواني",
+          "labelEn": "Round length (seconds)",
+          "min": 20,
+          "max": 36000,
+          "step": 10,
+          "default": 300
+        },
+        {
+          "id": "km_per_1000",
+          "label": "زحف الحدود لكل 1000 نقطة (كم)",
+          "labelEn": "Border push per 1000 points (km)",
+          "min": 0.01,
+          "max": 10000,
+          "step": 0.1,
+          "default": 10
+        }
+      ]
     }
   ],
   "ownerGames": [
@@ -3317,172 +3568,6 @@
             "max": 1000000000000000,
             "step": 1
           }
-        }
-      ],
-      "only": [
-        "hassaniron70@gmail.com",
-        "hgomaa916@gmail.com"
-      ]
-    },
-    {
-      "id": "iron_world",
-      "kind": "game",
-      "name": "IRON WORLD",
-      "nameEn": "IRON WORLD",
-      "version": "1.0.0",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-world-1.0.0/IRON-WORLD.zip",
-      "exe": "Iron World.exe",
-      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_world.jpg",
-      "description": "حرب الدول على الكرة الأرضية: المشاهد يكتب اسم دولته أو علمها في الكومنت وينضم ليها، والهدايا واللايكات والشير بتدّي نقط للدولة فحدودها بتتوسع على الخريطة. اللي معاه أكتر نقط في آخر الجولة يحكم العالم.",
-      "descriptionEn": "Countries at war on a 3D globe: a viewer comments his country or its flag to join, and gifts, likes and shares give it points that push its borders outwards. The country with the most points at the end of the round rules the world.",
-      "isNew": true,
-      "badge": "NEW GAME",
-      "forward": {
-        "comment": "join",
-        "gift": "gift"
-      },
-      "commands": [
-        {
-          "id": "join",
-          "label": "انضمام لدولة (تلقائي من الكومنت)",
-          "labelEn": "Join a country (auto from comments)",
-          "group": "help"
-        },
-        {
-          "id": "gift",
-          "label": "هدية بعملاتها (تلقائي لأي هدية ملهاش قاعدة)",
-          "labelEn": "Gift by coins (auto for any gift without its own rule)",
-          "group": "help",
-          "duration": {
-            "unit": "x",
-            "default": 1,
-            "min": 1,
-            "max": 1000000000000,
-            "step": 1
-          }
-        },
-        {
-          "id": "like",
-          "label": "مكافأة لايكات",
-          "labelEn": "Likes reward",
-          "group": "help"
-        },
-        {
-          "id": "share",
-          "label": "مشاركة",
-          "labelEn": "Share",
-          "group": "help"
-        },
-        {
-          "id": "follow",
-          "label": "متابعة",
-          "labelEn": "Follow",
-          "group": "help"
-        },
-        {
-          "id": "support",
-          "label": "نقط ثابتة لدولة المشاهد (اكتب العدد)",
-          "labelEn": "Fixed points to the viewer's country (type the amount)",
-          "group": "help",
-          "duration": {
-            "unit": "x",
-            "default": 100,
-            "min": 1,
-            "max": 1000000000000,
-            "step": 1
-          }
-        }
-      ],
-      "rules": [
-        {
-          "id": "w1",
-          "cmd": "like",
-          "type": "like",
-          "value": "",
-          "count": 20,
-          "on": true
-        },
-        {
-          "id": "w2",
-          "cmd": "share",
-          "type": "share",
-          "value": "",
-          "count": 1,
-          "on": true
-        },
-        {
-          "id": "w3",
-          "cmd": "follow",
-          "type": "follow",
-          "value": "",
-          "count": 1,
-          "on": true
-        }
-      ],
-      "rulesVersion": 1,
-      "options": [
-        {
-          "id": "points_per_coin",
-          "label": "نقط كل عملة هدية",
-          "labelEn": "Points per gift coin",
-          "min": 0,
-          "max": 100000,
-          "step": 1,
-          "default": 10
-        },
-        {
-          "id": "comment_points",
-          "label": "نقط كومنت الدولة",
-          "labelEn": "Points per country comment",
-          "min": 0,
-          "max": 1000000,
-          "step": 1,
-          "default": 5
-        },
-        {
-          "id": "like_points",
-          "label": "نقط مكافأة اللايكات",
-          "labelEn": "Points per likes reward",
-          "min": 0,
-          "max": 1000000,
-          "step": 1,
-          "default": 2
-        },
-        {
-          "id": "share_points",
-          "label": "نقط الشير",
-          "labelEn": "Points per share",
-          "min": 0,
-          "max": 1000000,
-          "step": 1,
-          "default": 20
-        },
-        {
-          "id": "follow_points",
-          "label": "نقط الفولو",
-          "labelEn": "Points per follow",
-          "min": 0,
-          "max": 1000000,
-          "step": 1,
-          "default": 30
-        },
-        {
-          "id": "round_seconds",
-          "label": "مدة الجولة بالثواني",
-          "labelEn": "Round length (seconds)",
-          "min": 20,
-          "max": 36000,
-          "step": 10,
-          "default": 300
-        },
-        {
-          "id": "km_per_1000",
-          "label": "زحف الحدود لكل 1000 نقطة (كم)",
-          "labelEn": "Border push per 1000 points (km)",
-          "min": 0.01,
-          "max": 10000,
-          "step": 0.1,
-          "default": 10
         }
       ],
       "only": [
