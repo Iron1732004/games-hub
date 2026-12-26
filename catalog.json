@@ -284,12 +284,12 @@
       "name": "BARBER",
       "nameEn": "BARBER",
       "aiVoice": true,
-      "version": "1.0.42",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.42/IRON-BARBER.zip",
+      "version": "1.0.43",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-barber-1.0.43/IRON-BARBER.zip",
       "exe": "Barber.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_barber.jpg",
-      "description": "لعبة حلاق: بتحلق شعر الزبون بالماكينة لحد ما يخلص وتكسب. اختار مين يقعد: زباين المحل أو كريستيانو أو ميسي ومعاهم بُلبُل صبي الحلاق. الهدايا بتساعدك (ماكينة مساعدة بتشيل شعر) أو بتخرّبك (زراعة شعر، الشعر يطلع تاني) أو بتضرب الزبون أو بُلبُل. الزبون وبُلبُل بيتكلموا معاك بالمصري بالذكاء الاصطناعي: محتاج مفتاح جوجل بتاعك من aistudio.google.com، وتحطه في اللعبة من ESC > TALKING CUSTOMER > PASTE. كل تأثير وكميته بتتظبط من زرار الإعدادات.",
-      "descriptionEn": "Barber game: shave the hair to zero and win. Choose who sits: the shop's customers, Cristiano or Messi with Bulbul the barber's helper. Gifts help (a helper clipper removes hair), sabotage (hair transplant, shaved hair grows back) or slap the customer or Bulbul. The customer and Bulbul talk to you with AI: it needs your own Google key from aistudio.google.com, pasted in the game: ESC > TALKING CUSTOMER > PASTE. Every effect and its amount is set from the Settings button.",
+      "description": "لعبة حلاق: بتحلق شعر الزبون بالماكينة لحد ما يخلص وتكسب. اختار مين يقعد: زباين المحل أو كريستيانو أو ميسي ومعاهم بُلبُل صبي الحلاق. الهدايا بتساعدك (ماكينة مساعدة بتشيل شعر) أو بتخرّبك (زراعة شعر، الشعر يطلع تاني) أو بتضرب الزبون أو بُلبُل. الزبون وبُلبُل بيتكلموا معاك بالمصري بالذكاء الاصطناعي: محتاج مفتاح جوجل بتاعك من aistudio.google.com، وتحطه في اللعبة من ESC > TALKING CUSTOMER > PASTE. TAB يبدّل الزبون والشعر زي ما هو. كل تأثير وكميته بتتظبط من زرار الإعدادات.",
+      "descriptionEn": "Barber game: shave the hair to zero and win. Choose who sits: the shop's customers, Cristiano or Messi with Bulbul the barber's helper. Gifts help (a helper clipper removes hair), sabotage (hair transplant, shaved hair grows back) or slap the customer or Bulbul. The customer and Bulbul talk to you with AI: it needs your own Google key from aistudio.google.com, pasted in the game: ESC > TALKING CUSTOMER > PASTE. TAB changes the customer and keeps the hair. Every effect and its amount is set from the Settings button.",
       "isNew": false,
       "commands": [
         {
@@ -3085,12 +3085,12 @@
       "kind": "game",
       "name": "RELIC RUN",
       "nameEn": "RELIC RUN",
-      "version": "1.0.2",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/relic-run-1.0.2/RELIC-RUN.zip",
+      "version": "1.0.4",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/relic-run-1.0.4/RELIC-RUN.zip",
       "exe": "RelicRun.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/relic_run.jpg",
-      "description": "امشي على الحبل وإنت شايل بار حديد: 50 مرحلة في 5 عوالم. الهدايا بتخرّب عليك (وزن زيادة يخلّ توازنك، رقصة، رجوع مرحلة) أو تساعدك (وزن دهبي يثبّت البار، إنقاذ لو متعلّق في الحبل، مرحلة للأمام).",
-      "descriptionEn": "Walk the rope while you balance an iron barbell: 50 stages in 5 worlds. Gifts sabotage you (extra weight, a dance, a stage back) or help you (a golden weight that steadies the bar, a rescue when you hang from the rope, a stage forward).",
+      "description": "امشي على الحبل وإنت شايل بار حديد: 50 مرحلة في 5 عوالم. الهدايا بتخرّب عليك (وزن أحمر على جنب يخلّ توازنك، رقصة، رجوع مرحلة) أو تساعدك (وزن دهبي على الجنب التاني يعدل البار، إنقاذ لو متعلّق في الحبل، مرحلة للأمام). وبطل اللعبة بيتكلم معاك بالذكاء الاصطناعي: مفتاح جوجل بتاعك من ESC > TALKING HERO > PASTE.",
+      "descriptionEn": "Walk the rope while you balance an iron barbell: 50 stages in 5 worlds. Gifts sabotage you (extra weight, a dance, a stage back) or help you (golden weights that level the bar, a rescue when you hang from the rope, a stage forward). The hero talks to you with AI: your own Google key in ESC > TALKING HERO > PASTE.",
       "isNew": true,
       "badge": "NEW GAME",
       "commands": [
@@ -3148,8 +3148,8 @@
         },
         {
           "id": "rescue",
-          "label": "إنقاذ (يرجّعه على الحبل)",
-          "labelEn": "Rescue (back on the rope)",
+          "label": "إنقاذ (بيتخزن للوقعة الجاية)",
+          "labelEn": "Rescue (kept for the next fall)",
           "group": "help",
           "duration": {
             "unit": "x",
@@ -3236,7 +3236,11 @@
         "hgomaa916@gmail.com",
         "karimammar50505050@gmail.com",
         "abdelrahmangomaa220@gmail.com"
-      ]
+      ],
+      "aiVoice": true,
+      "forward": {
+        "comment": "comment"
+      }
     }
   ]
 }
