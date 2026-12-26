@@ -3083,14 +3083,14 @@
     {
       "id": "relic_run",
       "kind": "game",
-      "name": "RELIC RUN",
-      "nameEn": "RELIC RUN",
-      "version": "1.0.4",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/relic-run-1.0.4/RELIC-RUN.zip",
+      "name": "IRON MOMIA",
+      "nameEn": "IRON MOMIA",
+      "version": "1.0.7",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/relic-run-1.0.7/RELIC-RUN.zip",
       "exe": "RelicRun.exe",
-      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/relic_run.jpg",
-      "description": "امشي على الحبل وإنت شايل بار حديد: 50 مرحلة في 5 عوالم. الهدايا بتخرّب عليك (وزن أحمر على جنب يخلّ توازنك، رقصة، رجوع مرحلة) أو تساعدك (وزن دهبي على الجنب التاني يعدل البار، إنقاذ لو متعلّق في الحبل، مرحلة للأمام). وبطل اللعبة بيتكلم معاك بالذكاء الاصطناعي: مفتاح جوجل بتاعك من ESC > TALKING HERO > PASTE.",
-      "descriptionEn": "Walk the rope while you balance an iron barbell: 50 stages in 5 worlds. Gifts sabotage you (extra weight, a dance, a stage back) or help you (golden weights that level the bar, a rescue when you hang from the rope, a stage forward). The hero talks to you with AI: your own Google key in ESC > TALKING HERO > PASTE.",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_momia.jpg",
+      "description": "الموميا ماشية على الحبل وشايلة بار حديد: 50 مرحلة في 5 عوالم، ورا بعض من غير وقفة. الهدايا بتخرّب (وزن أحمر، بوكسات يمين وشمال، قرود بتتنطط عليه، رقصة، رجوع مرحلة أو 5) أو بتساعد (وزن دهبي يعدل البار، إنقاذ بيتخزن، مرحلة للأمام أو 5). وبطل اللعبة بيتكلم معاك بالذكاء الاصطناعي: مفتاح جوجل بتاعك من ESC > TALKING HERO > PASTE.",
+      "descriptionEn": "The mummy walks the rope with an iron barbell: 50 stages in 5 worlds, one after the other without a break. Gifts sabotage (red weights, boxing gloves from both sides, monkeys jumping on him, a dance, one or five stages back) or help (golden weights that level the bar, rescues that are kept, one or five stages forward). The hero talks to you with AI: your own Google key in ESC > TALKING HERO > PASTE.",
       "isNew": true,
       "badge": "NEW GAME",
       "commands": [
@@ -3171,6 +3171,58 @@
             "max": 1000,
             "step": 1
           }
+        },
+        {
+          "id": "gloves",
+          "label": "بوكسات يمين وشمال",
+          "labelEn": "Boxing gloves left and right",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        {
+          "id": "monkeys",
+          "label": "قرود بتتنطط على كتافه وعلى الأوزان",
+          "labelEn": "Monkeys jumping on him and the weights",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        {
+          "id": "stages_back5",
+          "label": "رجوع 5 مراحل",
+          "labelEn": "Five stages back",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        {
+          "id": "stages_forward5",
+          "label": "5 مراحل للأمام",
+          "labelEn": "Five stages forward",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
         }
       ],
       "options": [],
@@ -3228,9 +3280,45 @@
           "count": 1,
           "on": true,
           "dur": 1
+        },
+        {
+          "id": "r7",
+          "cmd": "gloves",
+          "type": "gift",
+          "value": "Boxing Gloves",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "r8",
+          "cmd": "stages_back5",
+          "type": "gift",
+          "value": "Fireworks",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "r9",
+          "cmd": "stages_forward5",
+          "type": "gift",
+          "value": "Diamond",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "r10",
+          "cmd": "monkeys",
+          "type": "gift",
+          "value": "Marvin the Monkey",
+          "count": 1,
+          "on": true,
+          "dur": 1
         }
       ],
-      "rulesVersion": 2,
+      "rulesVersion": 4,
       "only": [
         "hassaniron70@gmail.com",
         "hgomaa916@gmail.com",
