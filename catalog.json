@@ -3079,6 +3079,142 @@
         "hassaniron70@gmail.com",
         "hgomaa916@gmail.com"
       ]
+    },
+    {
+      "id": "relic_run",
+      "kind": "game",
+      "name": "RELIC RUN",
+      "nameEn": "RELIC RUN",
+      "version": "1.0.1",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/relic-run-1.0.1/RELIC-RUN.zip",
+      "exe": "RelicRun.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/relic_run.jpg",
+      "description": "امشي على الحبل وإنت شايل بار حديد: 50 مرحلة في 5 عوالم. الهدايا بتزوّد وزن على البار وتخلّ توازنك أو ترجّعك مرحلة، أو تساعدك بوزن دهبي بينقذك لو متعلّق، أو رقصة، أو تعدّيك مرحلة.",
+      "descriptionEn": "Walk the rope while you balance an iron barbell: 50 stages in 5 worlds. Gifts hang extra weight on the bar and tip you over or send you a stage back, or help with a golden weight that also saves you when you hang, a dance, or a stage forward.",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "commands": [
+        {
+          "id": "iron_add",
+          "label": "زيادة وزن على البار",
+          "labelEn": "Extra weight on the bar",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        {
+          "id": "stages_back",
+          "label": "رجوع مرحلة",
+          "labelEn": "One stage back",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        {
+          "id": "iron_gold",
+          "label": "وزن مساعدة (وبينقذه لو متعلّق)",
+          "labelEn": "Helping weight (also saves him)",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        {
+          "id": "dance",
+          "label": "رقصة 10 ثواني",
+          "labelEn": "A 10-second dance",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        {
+          "id": "stages_forward",
+          "label": "مرحلة للأمام",
+          "labelEn": "One stage forward",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        }
+      ],
+      "options": [],
+      "rules": [
+        {
+          "id": "r1",
+          "cmd": "iron_add",
+          "type": "gift",
+          "value": "Rose",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "r2",
+          "cmd": "iron_gold",
+          "type": "gift",
+          "value": "Perfume",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "r3",
+          "cmd": "dance",
+          "type": "gift",
+          "value": "Doughnut",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "r4",
+          "cmd": "stages_back",
+          "type": "gift",
+          "value": "Cap",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "r5",
+          "cmd": "stages_forward",
+          "type": "gift",
+          "value": "Corgi",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        }
+      ],
+      "rulesVersion": 1,
+      "only": [
+        "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com",
+        "karimammar50505050@gmail.com",
+        "abdelrahmangomaa220@gmail.com"
+      ]
     }
   ]
 }
