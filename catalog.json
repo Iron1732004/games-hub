@@ -3766,6 +3766,683 @@
         "hassaniron70@gmail.com",
         "hgomaa916@gmail.com"
       ]
+    },
+    {
+      "id": "iron_climb",
+      "kind": "game",
+      "name": "IRON CLIMB",
+      "nameEn": "IRON CLIMB",
+      "version": "1.0.0",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.0/IRON-CLIMB.zip",
+      "exe": "Iron Climb.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_climb.jpg",
+      "description": "بطل بيطلع سلّم لحد القمة: الهدايا بتطلّعه (فينيكس، عملاق، محارب النار، أميرة المية، إيد عملاقة، زنبلك…) أو بتنزّله (تنين، وحش البحر، ملك الشياطين، نينجا التلج، رجل عملاقة، قلم…)، وفي جدارين بيحموه من الوقوع. من زرار الإعدادات بتحدد كل هدية بكام سلّمة والوقت بين الهدية والتانية، وعدد السلالم وقوة الجدران من جوه اللعبة بزرار ESC.",
+      "descriptionEn": "A hero climbs a staircase to the summit. Gifts lift him (phoenix, giant, fire warrior, water princess, giant hand, spring…) or throw him down (dragon, sea monster, demon king, ice ninja, giant leg, slap…), and two walls save him from falling. The Settings button sets how many steps each gift is worth and the time between gifts; the number of steps and the strength of the walls are in the game: ESC.",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "commands": [
+        {
+          "id": "phoenix",
+          "label": "الفينيكس",
+          "labelEn": "Phoenix",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 200,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "titan",
+          "label": "العملاق اللي بيشيله",
+          "labelEn": "Giant carries him",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 400,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "ascend",
+          "label": "التحوّل الدهبي",
+          "labelEn": "Golden form",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 300,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "freeze",
+          "label": "وقوف الزمن",
+          "labelEn": "Time stops",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 150,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "energy",
+          "label": "محارب البرق",
+          "labelEn": "Lightning warrior",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 150,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "princess",
+          "label": "أميرة المية",
+          "labelEn": "Water princess",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 100,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "fire",
+          "label": "محارب النار",
+          "labelEn": "Fire warrior",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 50,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "hand",
+          "label": "الإيد العملاقة",
+          "labelEn": "Giant hand",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 8,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "spring",
+          "label": "الزنبلك",
+          "labelEn": "Spring",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 4,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "boost",
+          "label": "نطّة",
+          "labelEn": "Jump",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 1,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "dragon",
+          "label": "التنين",
+          "labelEn": "Dragon",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 200,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "leviathan",
+          "label": "وحش البحر",
+          "labelEn": "Sea monster",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 400,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "twin",
+          "label": "النسخة الشريرة",
+          "labelEn": "Evil twin",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 300,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "rewind",
+          "label": "الزمن يرجع",
+          "labelEn": "Time runs back",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 150,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "giant",
+          "label": "عملاق الحمم",
+          "labelEn": "Lava giant",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 150,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "demon",
+          "label": "ملك الشياطين",
+          "labelEn": "Demon king",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 100,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "shadow",
+          "label": "نينجا التلج",
+          "labelEn": "Ice ninja",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 50,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "kick",
+          "label": "الرجل العملاقة",
+          "labelEn": "Giant leg",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 8,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "slap",
+          "label": "القلم",
+          "labelEn": "Slap",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 4,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "push",
+          "label": "زقّة",
+          "labelEn": "Push",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 1,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "a1",
+          "cmd": "phoenix",
+          "type": "gift",
+          "value": "I Love You",
+          "count": 1,
+          "on": true,
+          "dur": 200
+        },
+        {
+          "id": "a13",
+          "cmd": "titan",
+          "type": "gift",
+          "value": "Galaxy",
+          "count": 1,
+          "on": true,
+          "dur": 400
+        },
+        {
+          "id": "a11",
+          "cmd": "ascend",
+          "type": "gift",
+          "value": "Money Gun",
+          "count": 1,
+          "on": true,
+          "dur": 300
+        },
+        {
+          "id": "a15",
+          "cmd": "freeze",
+          "type": "gift",
+          "value": "Confetti",
+          "count": 1,
+          "on": true,
+          "dur": 150
+        },
+        {
+          "id": "a6",
+          "cmd": "energy",
+          "type": "gift",
+          "value": "Heart Me",
+          "count": 1,
+          "on": true,
+          "dur": 150
+        },
+        {
+          "id": "a7",
+          "cmd": "princess",
+          "type": "gift",
+          "value": "Hand Hearts",
+          "count": 1,
+          "on": true,
+          "dur": 100
+        },
+        {
+          "id": "a5",
+          "cmd": "fire",
+          "type": "gift",
+          "value": "Rosa",
+          "count": 1,
+          "on": true,
+          "dur": 50
+        },
+        {
+          "id": "a3",
+          "cmd": "hand",
+          "type": "gift",
+          "value": "Doughnut",
+          "count": 1,
+          "on": true,
+          "dur": 8
+        },
+        {
+          "id": "a21",
+          "cmd": "spring",
+          "type": "like",
+          "value": "",
+          "count": 100,
+          "on": true,
+          "dur": 4
+        },
+        {
+          "id": "a17",
+          "cmd": "boost",
+          "type": "gift",
+          "value": "Finger Heart",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "a20",
+          "cmd": "boost",
+          "type": "share",
+          "value": "",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "a2",
+          "cmd": "dragon",
+          "type": "gift",
+          "value": "Rose",
+          "count": 1,
+          "on": true,
+          "dur": 200
+        },
+        {
+          "id": "a14",
+          "cmd": "leviathan",
+          "type": "gift",
+          "value": "Lion",
+          "count": 1,
+          "on": true,
+          "dur": 400
+        },
+        {
+          "id": "a12",
+          "cmd": "twin",
+          "type": "gift",
+          "value": "Swan",
+          "count": 1,
+          "on": true,
+          "dur": 300
+        },
+        {
+          "id": "a16",
+          "cmd": "rewind",
+          "type": "gift",
+          "value": "Paper Crane",
+          "count": 1,
+          "on": true,
+          "dur": 150
+        },
+        {
+          "id": "a10",
+          "cmd": "giant",
+          "type": "gift",
+          "value": "Sunglasses",
+          "count": 1,
+          "on": true,
+          "dur": 150
+        },
+        {
+          "id": "a9",
+          "cmd": "demon",
+          "type": "gift",
+          "value": "Cap",
+          "count": 1,
+          "on": true,
+          "dur": 100
+        },
+        {
+          "id": "a8",
+          "cmd": "shadow",
+          "type": "gift",
+          "value": "Hi",
+          "count": 1,
+          "on": true,
+          "dur": 50
+        },
+        {
+          "id": "a4",
+          "cmd": "kick",
+          "type": "gift",
+          "value": "Perfume",
+          "count": 1,
+          "on": true,
+          "dur": 8
+        },
+        {
+          "id": "a19",
+          "cmd": "slap",
+          "type": "follow",
+          "value": "",
+          "count": 1,
+          "on": true,
+          "dur": 4
+        },
+        {
+          "id": "a18",
+          "cmd": "push",
+          "type": "gift",
+          "value": "GG",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        }
+      ],
+      "rulesVersion": 1,
+      "options": [
+        {
+          "id": "gap_phoenix",
+          "cmd": "phoenix",
+          "label": "الوقت بين الهدية والتانية: الفينيكس",
+          "labelEn": "Between gifts: Phoenix",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_titan",
+          "cmd": "titan",
+          "label": "الوقت بين الهدية والتانية: العملاق اللي بيشيله",
+          "labelEn": "Between gifts: Giant carries him",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_ascend",
+          "cmd": "ascend",
+          "label": "الوقت بين الهدية والتانية: التحوّل الدهبي",
+          "labelEn": "Between gifts: Golden form",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_freeze",
+          "cmd": "freeze",
+          "label": "الوقت بين الهدية والتانية: وقوف الزمن",
+          "labelEn": "Between gifts: Time stops",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_energy",
+          "cmd": "energy",
+          "label": "الوقت بين الهدية والتانية: محارب البرق",
+          "labelEn": "Between gifts: Lightning warrior",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_princess",
+          "cmd": "princess",
+          "label": "الوقت بين الهدية والتانية: أميرة المية",
+          "labelEn": "Between gifts: Water princess",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_fire",
+          "cmd": "fire",
+          "label": "الوقت بين الهدية والتانية: محارب النار",
+          "labelEn": "Between gifts: Fire warrior",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_hand",
+          "cmd": "hand",
+          "label": "الوقت بين الهدية والتانية: الإيد العملاقة",
+          "labelEn": "Between gifts: Giant hand",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0.4
+        },
+        {
+          "id": "gap_spring",
+          "cmd": "spring",
+          "label": "الوقت بين الهدية والتانية: الزنبلك",
+          "labelEn": "Between gifts: Spring",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_boost",
+          "cmd": "boost",
+          "label": "الوقت بين الهدية والتانية: نطّة",
+          "labelEn": "Between gifts: Jump",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_dragon",
+          "cmd": "dragon",
+          "label": "الوقت بين الهدية والتانية: التنين",
+          "labelEn": "Between gifts: Dragon",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_leviathan",
+          "cmd": "leviathan",
+          "label": "الوقت بين الهدية والتانية: وحش البحر",
+          "labelEn": "Between gifts: Sea monster",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_twin",
+          "cmd": "twin",
+          "label": "الوقت بين الهدية والتانية: النسخة الشريرة",
+          "labelEn": "Between gifts: Evil twin",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_rewind",
+          "cmd": "rewind",
+          "label": "الوقت بين الهدية والتانية: الزمن يرجع",
+          "labelEn": "Between gifts: Time runs back",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_giant",
+          "cmd": "giant",
+          "label": "الوقت بين الهدية والتانية: عملاق الحمم",
+          "labelEn": "Between gifts: Lava giant",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_demon",
+          "cmd": "demon",
+          "label": "الوقت بين الهدية والتانية: ملك الشياطين",
+          "labelEn": "Between gifts: Demon king",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_shadow",
+          "cmd": "shadow",
+          "label": "الوقت بين الهدية والتانية: نينجا التلج",
+          "labelEn": "Between gifts: Ice ninja",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_kick",
+          "cmd": "kick",
+          "label": "الوقت بين الهدية والتانية: الرجل العملاقة",
+          "labelEn": "Between gifts: Giant leg",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0.4
+        },
+        {
+          "id": "gap_slap",
+          "cmd": "slap",
+          "label": "الوقت بين الهدية والتانية: القلم",
+          "labelEn": "Between gifts: Slap",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        },
+        {
+          "id": "gap_push",
+          "cmd": "push",
+          "label": "الوقت بين الهدية والتانية: زقّة",
+          "labelEn": "Between gifts: Push",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "default": 0
+        }
+      ],
+      "only": [
+        "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com",
+        "karimammar50505050@gmail.com",
+        "karimammar20002@gmail.com",
+        "abdelrahmangomaa220@gmail.com"
+      ]
     }
   ]
 }
