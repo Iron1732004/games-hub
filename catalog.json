@@ -4441,7 +4441,201 @@
         "hgomaa916@gmail.com",
         "karimammar50505050@gmail.com",
         "karimammar20002@gmail.com",
-        "abdelrahmangomaa220@gmail.com"
+        "abdelrahmangomaa220@gmail.com",
+        "houkaaaaaa@gmail.com"
+      ]
+    },
+    {
+      "id": "iron_camel_race",
+      "kind": "game",
+      "name": "IRON CAMEL RACE",
+      "nameEn": "IRON CAMEL RACE",
+      "version": "1.0.0",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-camel-race-1.0.0/IRON-CAMEL-RACE.zip",
+      "exe": "Iron Camel Race.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_camel_race.jpg",
+      "description": "سباق جمال بين الدول: المشاهد يكتب علم دولته أو اسمها في الكومنت وياخد جمل بعلمها. الهدايا بتسرّع جمل الداعم أو تكبّره أو تسحبه بعربية، أو بتخرّب على المتصدر وعلى الكل.",
+      "descriptionEn": "Camel race between countries: a viewer comments his flag or country and gets its camel. Gifts speed it up, make it a giant or tow it with a car, or sabotage the leader and everybody else.",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "forward": {
+        "comment": "join"
+      },
+      "commands": [
+        {
+          "id": "join",
+          "label": "انضمام لدولة (تلقائي من الكومنت)",
+          "labelEn": "Join a country (auto from comments)",
+          "group": "help"
+        },
+        {
+          "id": "boost",
+          "label": "سرعة لجمل الداعم",
+          "labelEn": "Speed boost for the viewer's camel",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 3.0,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "giant",
+          "label": "تكبير جمل الداعم",
+          "labelEn": "Giant camel",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 5.0,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          }
+        },
+        {
+          "id": "max_speed",
+          "label": "سرعة قصوى لجمل الداعم",
+          "labelEn": "Max speed",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 5.0,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "tow",
+          "label": "سحب جمل الداعم بسيارة",
+          "labelEn": "Car pulls the viewer's camel",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 8.0,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          }
+        },
+        {
+          "id": "sabotage_first",
+          "label": "تخريب على المركز الأول",
+          "labelEn": "Sabotage first place",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 4.0,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        },
+        {
+          "id": "sabotage_all",
+          "label": "عاصفة على الجميع",
+          "labelEn": "Storm on everyone",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 5.0,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        },
+        {
+          "id": "freeze",
+          "label": "تجميد المتصدر",
+          "labelEn": "Freeze the leader",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 4.0,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        },
+        {
+          "id": "hyper",
+          "label": "سرعة خارقة لجمل الداعم",
+          "labelEn": "Hyper speed",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 8.0,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "reverse",
+          "label": "عكس سرعة المتصدر",
+          "labelEn": "Reverse the leader",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 3.0,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "c1",
+          "cmd": "boost",
+          "type": "gift",
+          "value": "Rose",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "c2",
+          "cmd": "giant",
+          "type": "gift",
+          "value": "Perfume",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "c3",
+          "cmd": "max_speed",
+          "type": "gift",
+          "value": "Doughnut",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "c4",
+          "cmd": "hyper",
+          "type": "gift",
+          "value": "Galaxy",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "c5",
+          "cmd": "tow",
+          "type": "gift",
+          "value": "Hat and Mustache",
+          "count": 1,
+          "on": true
+        }
+      ],
+      "rulesVersion": 1,
+      "only": [
+        "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com",
+        "karimammar50505050@gmail.com",
+        "karimammar20002@gmail.com",
+        "abdelrahmangomaa220@gmail.com",
+        "houkaaaaaa@gmail.com"
       ]
     }
   ]
