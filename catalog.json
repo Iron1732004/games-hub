@@ -4450,8 +4450,8 @@
       "kind": "game",
       "name": "IRON CAMEL RACE",
       "nameEn": "IRON CAMEL RACE",
-      "version": "1.0.0",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-camel-race-1.0.0/IRON-CAMEL-RACE.zip",
+      "version": "1.0.1",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-camel-race-1.0.1/IRON-CAMEL-RACE.zip",
       "exe": "Iron Camel Race.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_camel_race.jpg",
       "description": "سباق جمال بين الدول: المشاهد يكتب علم دولته أو اسمها في الكومنت وياخد جمل بعلمها. الهدايا بتسرّع جمل الداعم أو تكبّره أو تسحبه بعربية، أو بتخرّب على المتصدر وعلى الكل.",
@@ -4631,11 +4631,7 @@
       "rulesVersion": 1,
       "only": [
         "hassaniron70@gmail.com",
-        "hgomaa916@gmail.com",
-        "karimammar50505050@gmail.com",
-        "karimammar20002@gmail.com",
-        "abdelrahmangomaa220@gmail.com",
-        "houkaaaaaa@gmail.com"
+        "hgomaa916@gmail.com"
       ]
     }
   ]
