@@ -3772,8 +3772,8 @@
       "kind": "game",
       "name": "IRON CLIMB",
       "nameEn": "IRON CLIMB",
-      "version": "1.0.0",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.0/IRON-CLIMB.zip",
+      "version": "1.0.1",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.1/IRON-CLIMB.zip",
       "exe": "Iron Climb.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_climb.jpg",
       "description": "بطل بيطلع سلّم لحد القمة: الهدايا بتطلّعه (فينيكس، عملاق، محارب النار، أميرة المية، إيد عملاقة، زنبلك…) أو بتنزّله (تنين، وحش البحر، ملك الشياطين، نينجا التلج، رجل عملاقة، قلم…)، وفي جدارين بيحموه من الوقوع. من زرار الإعدادات بتحدد كل هدية بكام سلّمة والوقت بين الهدية والتانية، وعدد السلالم وقوة الجدران من جوه اللعبة بزرار ESC.",
@@ -4236,204 +4236,204 @@
       "rulesVersion": 1,
       "options": [
         {
-          "id": "gap_phoenix",
+          "id": "every_phoenix",
           "cmd": "phoenix",
           "label": "الوقت بين الهدية والتانية: الفينيكس",
           "labelEn": "Between gifts: Phoenix",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_titan",
+          "id": "every_titan",
           "cmd": "titan",
           "label": "الوقت بين الهدية والتانية: العملاق اللي بيشيله",
           "labelEn": "Between gifts: Giant carries him",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_ascend",
+          "id": "every_ascend",
           "cmd": "ascend",
           "label": "الوقت بين الهدية والتانية: التحوّل الدهبي",
           "labelEn": "Between gifts: Golden form",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_freeze",
+          "id": "every_freeze",
           "cmd": "freeze",
           "label": "الوقت بين الهدية والتانية: وقوف الزمن",
           "labelEn": "Between gifts: Time stops",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_energy",
+          "id": "every_energy",
           "cmd": "energy",
           "label": "الوقت بين الهدية والتانية: محارب البرق",
           "labelEn": "Between gifts: Lightning warrior",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_princess",
+          "id": "every_princess",
           "cmd": "princess",
           "label": "الوقت بين الهدية والتانية: أميرة المية",
           "labelEn": "Between gifts: Water princess",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_fire",
+          "id": "every_fire",
           "cmd": "fire",
           "label": "الوقت بين الهدية والتانية: محارب النار",
           "labelEn": "Between gifts: Fire warrior",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_hand",
+          "id": "every_hand",
           "cmd": "hand",
           "label": "الوقت بين الهدية والتانية: الإيد العملاقة",
           "labelEn": "Between gifts: Giant hand",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0.4
+          "default": 0.5
         },
         {
-          "id": "gap_spring",
+          "id": "every_spring",
           "cmd": "spring",
           "label": "الوقت بين الهدية والتانية: الزنبلك",
           "labelEn": "Between gifts: Spring",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_boost",
+          "id": "every_boost",
           "cmd": "boost",
           "label": "الوقت بين الهدية والتانية: نطّة",
           "labelEn": "Between gifts: Jump",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_dragon",
+          "id": "every_dragon",
           "cmd": "dragon",
           "label": "الوقت بين الهدية والتانية: التنين",
           "labelEn": "Between gifts: Dragon",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_leviathan",
+          "id": "every_leviathan",
           "cmd": "leviathan",
           "label": "الوقت بين الهدية والتانية: وحش البحر",
           "labelEn": "Between gifts: Sea monster",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_twin",
+          "id": "every_twin",
           "cmd": "twin",
           "label": "الوقت بين الهدية والتانية: النسخة الشريرة",
           "labelEn": "Between gifts: Evil twin",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_rewind",
+          "id": "every_rewind",
           "cmd": "rewind",
           "label": "الوقت بين الهدية والتانية: الزمن يرجع",
           "labelEn": "Between gifts: Time runs back",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_giant",
+          "id": "every_giant",
           "cmd": "giant",
           "label": "الوقت بين الهدية والتانية: عملاق الحمم",
           "labelEn": "Between gifts: Lava giant",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_demon",
+          "id": "every_demon",
           "cmd": "demon",
           "label": "الوقت بين الهدية والتانية: ملك الشياطين",
           "labelEn": "Between gifts: Demon king",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_shadow",
+          "id": "every_shadow",
           "cmd": "shadow",
           "label": "الوقت بين الهدية والتانية: نينجا التلج",
           "labelEn": "Between gifts: Ice ninja",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_kick",
+          "id": "every_kick",
           "cmd": "kick",
           "label": "الوقت بين الهدية والتانية: الرجل العملاقة",
           "labelEn": "Between gifts: Giant leg",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0.4
+          "default": 0.5
         },
         {
-          "id": "gap_slap",
+          "id": "every_slap",
           "cmd": "slap",
           "label": "الوقت بين الهدية والتانية: القلم",
           "labelEn": "Between gifts: Slap",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         },
         {
-          "id": "gap_push",
+          "id": "every_push",
           "cmd": "push",
           "label": "الوقت بين الهدية والتانية: زقّة",
           "labelEn": "Between gifts: Push",
           "min": 0,
           "max": 30,
           "step": 0.1,
-          "default": 0
+          "default": 0.5
         }
       ],
       "only": [
