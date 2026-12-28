@@ -3430,12 +3430,12 @@
       "kind": "game",
       "name": "IRON FALCON RACE",
       "nameEn": "IRON FALCON RACE",
-      "version": "1.0.1",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-falcon-race-1.0.1/IRON-FALCON-RACE.zip",
+      "version": "1.0.6",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-falcon-race-1.0.6/IRON-FALCON-RACE.zip",
       "exe": "Iron Falcon Race.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_falcon_race.jpg",
-      "description": "سباق صقور بين الدول وسط الجبال: المشاهد يكتب علم دولته أو اسمها في الكومنت وياخد صقر بعلمها. الهدايا بتسرّع صقر الداعم أو تكبّره أو تسحبه بطيارة، أو بتخرّب على المتصدر وعلى الكل.",
-      "descriptionEn": "Falcon race between countries: a viewer comments his flag or country and gets its falcon. Gifts speed it up, make it a giant or tow it with a plane, or sabotage the leader and everybody else.",
+      "description": "سباق صقور بين الدول وسط الجبال: المشاهد يكتب علم دولته أو اسمها في الكومنت وياخد صقر بعلمها. الهدايا بتسرّع صقر الداعم أو تكبّره أو تبعتله سرب حرس البرق، أو بتخرّب على المتصدر، أو تبعت على الكل عاصفة أو تنين أو ثقب أسود.",
+      "descriptionEn": "Falcon race between countries: a viewer comments his flag or country and gets its falcon. Gifts speed it up, make it a giant or send it the royal guard, sabotage the leader, or send a storm, a dragon or a black hole on everybody else.",
       "isNew": true,
       "badge": "NEW GAME",
       "forward": {
@@ -3489,8 +3489,8 @@
         },
         {
           "id": "tow",
-          "label": "سحب صقر الداعم بطيارة",
-          "labelEn": "Plane pulls the viewer's falcon",
+          "label": "سرب حرس البرق يسحب صقر الداعم",
+          "labelEn": "Royal guard pulls the viewer's falcon",
           "group": "help",
           "duration": {
             "unit": "s",
@@ -3521,6 +3521,32 @@
           "duration": {
             "unit": "s",
             "default": 5.0,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        },
+        {
+          "id": "dragon",
+          "label": "التنين: نار على الجميع",
+          "labelEn": "Dragon: fire on everyone",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 6.0,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        },
+        {
+          "id": "black_hole",
+          "label": "ثقب أسود يشد الجميع",
+          "labelEn": "Black hole pulls everyone",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 6.0,
             "min": 1,
             "max": 60,
             "step": 1
