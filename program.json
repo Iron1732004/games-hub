@@ -1,5 +1,5 @@
 {
- "version": "1.2.33",
+ "version": "1.2.34",
  "hash": "f76e90f71f9091d3c59b173e3f1c6c0cd7e496ad5606dadad0518d54147ce972",
  "games": [
   "carpet_wash",
@@ -13,6 +13,7 @@
   "marshmallow_factory",
   "duck_park",
   "relic_run",
-  "iron_world"
+  "iron_world",
+  "iron_falcon_race"
  ]
 }
