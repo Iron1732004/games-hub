@@ -3424,6 +3424,191 @@
           "default": 10
         }
       ]
+    },
+    {
+      "id": "iron_falcon_race",
+      "kind": "game",
+      "name": "IRON FALCON RACE",
+      "nameEn": "IRON FALCON RACE",
+      "version": "1.0.1",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-falcon-race-1.0.1/IRON-FALCON-RACE.zip",
+      "exe": "Iron Falcon Race.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_falcon_race.jpg",
+      "description": "سباق صقور بين الدول وسط الجبال: المشاهد يكتب علم دولته أو اسمها في الكومنت وياخد صقر بعلمها. الهدايا بتسرّع صقر الداعم أو تكبّره أو تسحبه بطيارة، أو بتخرّب على المتصدر وعلى الكل.",
+      "descriptionEn": "Falcon race between countries: a viewer comments his flag or country and gets its falcon. Gifts speed it up, make it a giant or tow it with a plane, or sabotage the leader and everybody else.",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "forward": {
+        "comment": "join"
+      },
+      "commands": [
+        {
+          "id": "join",
+          "label": "انضمام لدولة (تلقائي من الكومنت)",
+          "labelEn": "Join a country (auto from comments)",
+          "group": "help"
+        },
+        {
+          "id": "boost",
+          "label": "سرعة لصقر الداعم",
+          "labelEn": "Speed boost for the viewer's falcon",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 3.0,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "giant",
+          "label": "تكبير صقر الداعم",
+          "labelEn": "Giant falcon",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 5.0,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          }
+        },
+        {
+          "id": "max_speed",
+          "label": "سرعة قصوى لصقر الداعم",
+          "labelEn": "Max speed",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 5.0,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "tow",
+          "label": "سحب صقر الداعم بطيارة",
+          "labelEn": "Plane pulls the viewer's falcon",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 8.0,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          }
+        },
+        {
+          "id": "sabotage_first",
+          "label": "تخريب على المركز الأول",
+          "labelEn": "Sabotage first place",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 4.0,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        },
+        {
+          "id": "sabotage_all",
+          "label": "عاصفة على الجميع",
+          "labelEn": "Storm on everyone",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 5.0,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        },
+        {
+          "id": "freeze",
+          "label": "تجميد المتصدر",
+          "labelEn": "Freeze the leader",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 4.0,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        },
+        {
+          "id": "hyper",
+          "label": "سرعة خارقة لصقر الداعم",
+          "labelEn": "Hyper speed",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 8.0,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "reverse",
+          "label": "عكس سرعة المتصدر",
+          "labelEn": "Reverse the leader",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 3.0,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "c1",
+          "cmd": "boost",
+          "type": "gift",
+          "value": "Rose",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "c2",
+          "cmd": "giant",
+          "type": "gift",
+          "value": "Perfume",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "c3",
+          "cmd": "max_speed",
+          "type": "gift",
+          "value": "Doughnut",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "c4",
+          "cmd": "hyper",
+          "type": "gift",
+          "value": "Galaxy",
+          "count": 1,
+          "on": true
+        },
+        {
+          "id": "c5",
+          "cmd": "tow",
+          "type": "gift",
+          "value": "Hat and Mustache",
+          "count": 1,
+          "on": true
+        }
+      ],
+      "rulesVersion": 1
     }
   ],
   "ownerGames": [
@@ -4443,198 +4628,6 @@
         "karimammar20002@gmail.com",
         "abdelrahmangomaa220@gmail.com",
         "houkaaaaaa@gmail.com"
-      ]
-    },
-    {
-      "id": "iron_falcon_race",
-      "kind": "game",
-      "name": "IRON FALCON RACE",
-      "nameEn": "IRON FALCON RACE",
-      "version": "1.0.0",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-falcon-race-1.0.0/IRON-FALCON-RACE.zip",
-      "exe": "Iron Falcon Race.exe",
-      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_falcon_race.jpg",
-      "description": "سباق صقور بين الدول وسط الجبال: المشاهد يكتب علم دولته أو اسمها في الكومنت وياخد صقر بعلمها. الهدايا بتسرّع صقر الداعم أو تكبّره أو تسحبه بطيارة، أو بتخرّب على المتصدر وعلى الكل.",
-      "descriptionEn": "Falcon race between countries: a viewer comments his flag or country and gets its falcon. Gifts speed it up, make it a giant or tow it with a plane, or sabotage the leader and everybody else.",
-      "isNew": true,
-      "badge": "NEW GAME",
-      "forward": {
-        "comment": "join"
-      },
-      "commands": [
-        {
-          "id": "join",
-          "label": "انضمام لدولة (تلقائي من الكومنت)",
-          "labelEn": "Join a country (auto from comments)",
-          "group": "help"
-        },
-        {
-          "id": "boost",
-          "label": "سرعة لصقر الداعم",
-          "labelEn": "Speed boost for the viewer's falcon",
-          "group": "help",
-          "duration": {
-            "unit": "s",
-            "default": 3.0,
-            "min": 1,
-            "max": 600,
-            "step": 1
-          }
-        },
-        {
-          "id": "giant",
-          "label": "تكبير صقر الداعم",
-          "labelEn": "Giant falcon",
-          "group": "help",
-          "duration": {
-            "unit": "s",
-            "default": 5.0,
-            "min": 1,
-            "max": 300,
-            "step": 1
-          }
-        },
-        {
-          "id": "max_speed",
-          "label": "سرعة قصوى لصقر الداعم",
-          "labelEn": "Max speed",
-          "group": "help",
-          "duration": {
-            "unit": "s",
-            "default": 5.0,
-            "min": 1,
-            "max": 600,
-            "step": 1
-          }
-        },
-        {
-          "id": "tow",
-          "label": "سحب صقر الداعم بطيارة",
-          "labelEn": "Plane pulls the viewer's falcon",
-          "group": "help",
-          "duration": {
-            "unit": "s",
-            "default": 8.0,
-            "min": 1,
-            "max": 300,
-            "step": 1
-          }
-        },
-        {
-          "id": "sabotage_first",
-          "label": "تخريب على المركز الأول",
-          "labelEn": "Sabotage first place",
-          "group": "sabotage",
-          "duration": {
-            "unit": "s",
-            "default": 4.0,
-            "min": 1,
-            "max": 60,
-            "step": 1
-          }
-        },
-        {
-          "id": "sabotage_all",
-          "label": "عاصفة على الجميع",
-          "labelEn": "Storm on everyone",
-          "group": "sabotage",
-          "duration": {
-            "unit": "s",
-            "default": 5.0,
-            "min": 1,
-            "max": 60,
-            "step": 1
-          }
-        },
-        {
-          "id": "freeze",
-          "label": "تجميد المتصدر",
-          "labelEn": "Freeze the leader",
-          "group": "sabotage",
-          "duration": {
-            "unit": "s",
-            "default": 4.0,
-            "min": 1,
-            "max": 60,
-            "step": 1
-          }
-        },
-        {
-          "id": "hyper",
-          "label": "سرعة خارقة لصقر الداعم",
-          "labelEn": "Hyper speed",
-          "group": "help",
-          "duration": {
-            "unit": "s",
-            "default": 8.0,
-            "min": 1,
-            "max": 600,
-            "step": 1
-          }
-        },
-        {
-          "id": "reverse",
-          "label": "عكس سرعة المتصدر",
-          "labelEn": "Reverse the leader",
-          "group": "sabotage",
-          "duration": {
-            "unit": "s",
-            "default": 3.0,
-            "min": 1,
-            "max": 60,
-            "step": 1
-          }
-        }
-      ],
-      "rules": [
-        {
-          "id": "c1",
-          "cmd": "boost",
-          "type": "gift",
-          "value": "Rose",
-          "count": 1,
-          "on": true
-        },
-        {
-          "id": "c2",
-          "cmd": "giant",
-          "type": "gift",
-          "value": "Perfume",
-          "count": 1,
-          "on": true
-        },
-        {
-          "id": "c3",
-          "cmd": "max_speed",
-          "type": "gift",
-          "value": "Doughnut",
-          "count": 1,
-          "on": true
-        },
-        {
-          "id": "c4",
-          "cmd": "hyper",
-          "type": "gift",
-          "value": "Galaxy",
-          "count": 1,
-          "on": true
-        },
-        {
-          "id": "c5",
-          "cmd": "tow",
-          "type": "gift",
-          "value": "Hat and Mustache",
-          "count": 1,
-          "on": true
-        }
-      ],
-      "rulesVersion": 1,
-      "only": [
-        "hassaniron70@gmail.com",
-        "hgomaa916@gmail.com",
-        "karimammar50505050@gmail.com",
-        "karimammar20002@gmail.com",
-        "abdelrahmangomaa220@gmail.com"
       ]
     }
   ]
