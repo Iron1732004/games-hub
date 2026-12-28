@@ -4446,16 +4446,16 @@
       ]
     },
     {
-      "id": "iron_camel_race",
+      "id": "iron_falcon_race",
       "kind": "game",
-      "name": "IRON CAMEL RACE",
-      "nameEn": "IRON CAMEL RACE",
-      "version": "1.0.1",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-camel-race-1.0.1/IRON-CAMEL-RACE.zip",
-      "exe": "Iron Camel Race.exe",
-      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_camel_race.jpg",
-      "description": "سباق جمال بين الدول: المشاهد يكتب علم دولته أو اسمها في الكومنت وياخد جمل بعلمها. الهدايا بتسرّع جمل الداعم أو تكبّره أو تسحبه بعربية، أو بتخرّب على المتصدر وعلى الكل.",
-      "descriptionEn": "Camel race between countries: a viewer comments his flag or country and gets its camel. Gifts speed it up, make it a giant or tow it with a car, or sabotage the leader and everybody else.",
+      "name": "IRON FALCON RACE",
+      "nameEn": "IRON FALCON RACE",
+      "version": "1.0.0",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-falcon-race-1.0.0/IRON-FALCON-RACE.zip",
+      "exe": "Iron Falcon Race.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_falcon_race.jpg",
+      "description": "سباق صقور بين الدول وسط الجبال: المشاهد يكتب علم دولته أو اسمها في الكومنت وياخد صقر بعلمها. الهدايا بتسرّع صقر الداعم أو تكبّره أو تسحبه بطيارة، أو بتخرّب على المتصدر وعلى الكل.",
+      "descriptionEn": "Falcon race between countries: a viewer comments his flag or country and gets its falcon. Gifts speed it up, make it a giant or tow it with a plane, or sabotage the leader and everybody else.",
       "isNew": true,
       "badge": "NEW GAME",
       "forward": {
@@ -4470,8 +4470,8 @@
         },
         {
           "id": "boost",
-          "label": "سرعة لجمل الداعم",
-          "labelEn": "Speed boost for the viewer's camel",
+          "label": "سرعة لصقر الداعم",
+          "labelEn": "Speed boost for the viewer's falcon",
           "group": "help",
           "duration": {
             "unit": "s",
@@ -4483,8 +4483,8 @@
         },
         {
           "id": "giant",
-          "label": "تكبير جمل الداعم",
-          "labelEn": "Giant camel",
+          "label": "تكبير صقر الداعم",
+          "labelEn": "Giant falcon",
           "group": "help",
           "duration": {
             "unit": "s",
@@ -4496,7 +4496,7 @@
         },
         {
           "id": "max_speed",
-          "label": "سرعة قصوى لجمل الداعم",
+          "label": "سرعة قصوى لصقر الداعم",
           "labelEn": "Max speed",
           "group": "help",
           "duration": {
@@ -4509,8 +4509,8 @@
         },
         {
           "id": "tow",
-          "label": "سحب جمل الداعم بسيارة",
-          "labelEn": "Car pulls the viewer's camel",
+          "label": "سحب صقر الداعم بطيارة",
+          "labelEn": "Plane pulls the viewer's falcon",
           "group": "help",
           "duration": {
             "unit": "s",
@@ -4561,7 +4561,7 @@
         },
         {
           "id": "hyper",
-          "label": "سرعة خارقة لجمل الداعم",
+          "label": "سرعة خارقة لصقر الداعم",
           "labelEn": "Hyper speed",
           "group": "help",
           "duration": {
@@ -4631,7 +4631,10 @@
       "rulesVersion": 1,
       "only": [
         "hassaniron70@gmail.com",
-        "hgomaa916@gmail.com"
+        "hgomaa916@gmail.com",
+        "karimammar50505050@gmail.com",
+        "karimammar20002@gmail.com",
+        "abdelrahmangomaa220@gmail.com"
       ]
     }
   ]
