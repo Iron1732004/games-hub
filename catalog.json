@@ -3634,7 +3634,19 @@
           "on": true
         }
       ],
-      "rulesVersion": 1
+      "rulesVersion": 1,
+      "early": {
+        "accounts": [
+          "hassaniron70@gmail.com",
+          "hgomaa916@gmail.com",
+          "karimammar50505050@gmail.com",
+          "karimammar20002@gmail.com",
+          "abdelrahmangomaa220@gmail.com",
+          "houkaaaaaa@gmail.com"
+        ],
+        "version": "1.0.11",
+        "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-falcon-race-1.0.11/IRON-FALCON-RACE.zip"
+      }
     }
   ],
   "ownerGames": [
