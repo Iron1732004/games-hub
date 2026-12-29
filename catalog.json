@@ -4699,235 +4699,673 @@
       "kind": "game",
       "name": "IRON WAR",
       "nameEn": "IRON WAR",
-      "version": "1.0.0",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-war-1.0.0/IRON-WAR.zip",
+      "version": "2.0.0",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-war-2.0.0/IRON-WAR.zip",
       "exe": "Iron War.exe",
-      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_war.jpg",
-      "description": "حرب جيشين: المشاهد يكتب 1 وينضم للأزرق أو 2 وينضم للأحمر، والهدايا بتنزّل جنود وعمالقة وضربات لجيشه. اللي يدمّر قاعدة التاني يكسب.",
-      "descriptionEn": "Two armies at war: a viewer types 1 to join BLUE or 2 to join RED, and gifts deploy soldiers, giants and strikes for his army. Destroy the enemy base to win.",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_war_kingdoms.jpg",
+      "description": "حرب قلعتين: المشاهد يكتب 1 وينضم للجيش الأحمر (الأسد) أو 2 وينضم للجيش الأزرق (الديب). كل هدية بتنزّل جنود أو منجنيق أو وحوش لجيشه حسب قيمتها لوحدها، واللي قلعته تقع يخسر.",
+      "descriptionEn": "Two castles at war: a viewer types 1 to join the RED army (the lion) or 2 to join the BLUE army (the wolf). Every gift brings soldiers, siege machines or beasts for his army by its value, by itself. The castle that falls loses.",
       "isNew": true,
       "badge": "NEW GAME",
+      "forward": {
+        "comment": "join",
+        "gift": "gift"
+      },
       "commands": [
         {
-          "id": "join_blue",
-          "label": "انضمام للجيش الأزرق",
-          "labelEn": "Join the BLUE army",
-          "send": {
-            "cmd": 1
-          }
-        },
-        {
-          "id": "join_red",
-          "label": "انضمام للجيش الأحمر",
-          "labelEn": "Join the RED army",
-          "send": {
-            "cmd": 2
-          }
-        },
-        {
-          "id": "sword_warrior",
-          "label": "محاربين سيف لجيش الداعم",
-          "labelEn": "Sword warriors for the viewer's army",
-          "group": "help",
+          "id": "troop_iron",
+          "label": "المشاة الحديدية",
+          "labelEn": "Iron Infantry",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
             "max": 1000000,
             "step": 1
-          }
+          },
+          "pic": 0
         },
         {
-          "id": "spear_warrior",
-          "label": "محاربين رمح لجيش الداعم",
-          "labelEn": "Spear warriors for the viewer's army",
-          "group": "help",
+          "id": "troop_archer",
+          "label": "رماة القوس",
+          "labelEn": "Longbow Archers",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
             "max": 1000000,
             "step": 1
-          }
+          },
+          "pic": 1
         },
         {
-          "id": "archer",
-          "label": "رماة سهام لجيش الداعم",
-          "labelEn": "Archers for the viewer's army",
-          "group": "help",
+          "id": "troop_spear",
+          "label": "حملة الرماح",
+          "labelEn": "Spearmen",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
             "max": 1000000,
             "step": 1
-          }
+          },
+          "pic": 2
         },
         {
-          "id": "shield_guardian",
-          "label": "حراس دروع لجيش الداعم",
-          "labelEn": "Shield guardians for the viewer's army",
-          "group": "help",
+          "id": "troop_crossbow",
+          "label": "جنود القوس الحديد",
+          "labelEn": "Crossbow Soldiers",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
             "max": 1000000,
             "step": 1
-          }
+          },
+          "pic": 3
         },
         {
-          "id": "dual_ninja",
-          "label": "نينجا بسيفين لجيش الداعم",
-          "labelEn": "Dual blade ninjas for the viewer's army",
-          "group": "help",
+          "id": "troop_heavy",
+          "label": "المشاة الثقيلة",
+          "labelEn": "Heavy Infantry",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
             "max": 1000000,
             "step": 1
-          }
+          },
+          "pic": 4
         },
         {
-          "id": "fire_ninja",
-          "label": "نينجا النار لجيش الداعم",
-          "labelEn": "Fire ninjas for the viewer's army",
-          "group": "help",
+          "id": "troop_longbow",
+          "label": "رماة الحصار الثقيل",
+          "labelEn": "Heavy Siege Archers",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
             "max": 1000000,
             "step": 1
-          }
+          },
+          "pic": 5
         },
         {
-          "id": "lightning_warrior",
-          "label": "محارب البرق لجيش الداعم",
-          "labelEn": "Lightning warriors for the viewer's army",
-          "group": "help",
+          "id": "troop_elite",
+          "label": "نخبة السيافين",
+          "labelEn": "Elite Swordsmen",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
             "max": 1000000,
             "step": 1
-          }
+          },
+          "pic": 6
         },
         {
-          "id": "giant_warrior",
-          "label": "العملاق لجيش الداعم",
-          "labelEn": "Giants for the viewer's army",
-          "group": "help",
+          "id": "troop_royal",
+          "label": "رماة القصر",
+          "labelEn": "Elite Royal Archers",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
-            "max": 100000,
+            "max": 1000000,
             "step": 1
-          }
+          },
+          "pic": 7
         },
         {
-          "id": "reinforcements",
-          "label": "كتيبة مختلطة (8 جنود) لجيش الداعم",
-          "labelEn": "Mixed squad (8 soldiers) for the viewer's army",
-          "group": "help",
+          "id": "troop_cavalry",
+          "label": "فرسان الرماح",
+          "labelEn": "Iron Lancers",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
-            "max": 100000,
+            "max": 1000000,
             "step": 1
-          }
+          },
+          "pic": 8
         },
         {
-          "id": "meteor_strike",
-          "label": "نيازك على الجيش التاني",
-          "labelEn": "Meteor strike on the other army",
-          "group": "sabotage",
+          "id": "troop_guard",
+          "label": "الحرس الملكي",
+          "labelEn": "Royal Guards",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 9
+        },
+        {
+          "id": "troop_ballista",
+          "label": "الباليستا",
+          "labelEn": "Reinforced Siege Ballista",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
             "max": 1000,
             "step": 1
-          }
+          },
+          "pic": 10
         },
         {
-          "id": "lightning_storm",
-          "label": "عاصفة برق على الجيش التاني",
-          "labelEn": "Lightning storm on the other army",
-          "group": "sabotage",
+          "id": "troop_catapult",
+          "label": "المنجنيق الثقيل",
+          "labelEn": "Heavy War Catapult",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
             "max": 1000,
             "step": 1
-          }
+          },
+          "pic": 11
         },
         {
-          "id": "ice_explosion",
-          "label": "انفجار جليد يجمّد الجيش التاني",
-          "labelEn": "Ice explosion freezes the other army",
-          "group": "sabotage",
+          "id": "troop_ram",
+          "label": "كبش الأسوار",
+          "labelEn": "Heavy Ram",
           "duration": {
             "unit": "x",
             "default": 1,
             "min": 1,
             "max": 1000,
             "step": 1
+          },
+          "pic": 12
+        },
+        {
+          "id": "troop_siegetower",
+          "label": "برج الحصار",
+          "labelEn": "Mobile Siege Tower",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 13
+        },
+        {
+          "id": "troop_lion",
+          "label": "أسد الحرب",
+          "labelEn": "War Lion",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 14
+        },
+        {
+          "id": "troop_stag",
+          "label": "أيل الحرب المدرع",
+          "labelEn": "Armored War Stag",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 15
+        },
+        {
+          "id": "troop_wolf",
+          "label": "ذئاب الظل",
+          "labelEn": "Shadow Wolves",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 16
+        },
+        {
+          "id": "troop_boar",
+          "label": "خنزير الرعد",
+          "labelEn": "Thunder Boar",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 17
+        },
+        {
+          "id": "troop_rhino",
+          "label": "وحيد القرن الحديدي",
+          "labelEn": "Iron Rhino",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 18
+        },
+        {
+          "id": "troop_gorilla",
+          "label": "غوريلا الحرب",
+          "labelEn": "War Gorilla",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 19
+        },
+        {
+          "id": "troop_hound",
+          "label": "كلب الجحيم",
+          "labelEn": "Dread Hound",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 20
+        },
+        {
+          "id": "troop_beastrider",
+          "label": "فارس الوحش الأسطوري",
+          "labelEn": "Legendary Beast Rider",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 21
+        },
+        {
+          "id": "troop_warbeast",
+          "label": "وحش الحرب العتيق",
+          "labelEn": "Ancient War Beast",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 22
+        },
+        {
+          "id": "troop_titan",
+          "label": "العملاق الكاسر",
+          "labelEn": "Titan Breaker",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 23
+        },
+        {
+          "id": "troop_dragon",
+          "label": "تنين العاصفة",
+          "labelEn": "Storm Dragon",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 24
+        },
+        {
+          "id": "troop_colossus",
+          "label": "العملاق الحديدي",
+          "labelEn": "Iron Colossus",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 25
+        },
+        {
+          "id": "gift",
+          "label": "هدية بعملاتها (تلقائي لأي هدية ملهاش قاعدة)",
+          "labelEn": "Gift by coins (auto for any gift without its own rule)",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000000000000,
+            "step": 1
           }
         }
       ],
-      "mappings": [
+      "rules": [
         {
-          "number": 1,
-          "command": "join_blue",
-          "enabled": true
+          "id": "w1",
+          "cmd": "troop_iron",
+          "type": "gift",
+          "value": "Rose",
+          "count": 1,
+          "on": true,
+          "dur": 1
         },
         {
-          "number": 2,
-          "command": "join_red",
-          "enabled": true
+          "id": "w2",
+          "cmd": "troop_archer",
+          "type": "gift",
+          "value": "Heart Me",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w3",
+          "cmd": "troop_archer",
+          "type": "like",
+          "value": "",
+          "count": 15,
+          "on": true,
+          "dur": 10
+        },
+        {
+          "id": "w4",
+          "cmd": "troop_spear",
+          "type": "gift",
+          "value": "Finger Heart",
+          "count": 1,
+          "on": true,
+          "dur": 5
+        },
+        {
+          "id": "w5",
+          "cmd": "troop_crossbow",
+          "type": "gift",
+          "value": "Perfume",
+          "count": 1,
+          "on": true,
+          "dur": 10
+        },
+        {
+          "id": "w6",
+          "cmd": "troop_heavy",
+          "type": "gift",
+          "value": "Doughnut",
+          "count": 1,
+          "on": true,
+          "dur": 12
+        },
+        {
+          "id": "w7",
+          "cmd": "troop_longbow",
+          "type": "gift",
+          "value": "Cap",
+          "count": 1,
+          "on": true,
+          "dur": 22
+        },
+        {
+          "id": "w8",
+          "cmd": "troop_elite",
+          "type": "gift",
+          "value": "Paper Crane",
+          "count": 1,
+          "on": true,
+          "dur": 22
+        },
+        {
+          "id": "w9",
+          "cmd": "troop_royal",
+          "type": "gift",
+          "value": "Little Crown",
+          "count": 1,
+          "on": true,
+          "dur": 16
+        },
+        {
+          "id": "w10",
+          "cmd": "troop_cavalry",
+          "type": "gift",
+          "value": "Hearts",
+          "count": 1,
+          "on": true,
+          "dur": 32
+        },
+        {
+          "id": "w11",
+          "cmd": "troop_guard",
+          "type": "gift",
+          "value": "Sunglasses",
+          "count": 1,
+          "on": true,
+          "dur": 32
+        },
+        {
+          "id": "w12",
+          "cmd": "troop_ballista",
+          "type": "gift",
+          "value": "Confetti",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w13",
+          "cmd": "troop_catapult",
+          "type": "gift",
+          "value": "Hand Heart",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w14",
+          "cmd": "troop_ram",
+          "type": "gift",
+          "value": "Mishka Bear",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w15",
+          "cmd": "troop_siegetower",
+          "type": "gift",
+          "value": "Marvelous Confetti",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w16",
+          "cmd": "troop_lion",
+          "type": "gift",
+          "value": "Cheer For You",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w17",
+          "cmd": "troop_stag",
+          "type": "gift",
+          "value": "Corgi",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w18",
+          "cmd": "troop_wolf",
+          "type": "gift",
+          "value": "Boxing Gloves",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w19",
+          "cmd": "troop_boar",
+          "type": "gift",
+          "value": "Forever Rosa",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w20",
+          "cmd": "troop_rhino",
+          "type": "gift",
+          "value": "Money Gun",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w21",
+          "cmd": "troop_gorilla",
+          "type": "gift",
+          "value": "Swan",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w22",
+          "cmd": "troop_hound",
+          "type": "gift",
+          "value": "Train",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w23",
+          "cmd": "troop_beastrider",
+          "type": "gift",
+          "value": "Galaxy",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w24",
+          "cmd": "troop_warbeast",
+          "type": "gift",
+          "value": "Whale Diving",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w25",
+          "cmd": "troop_titan",
+          "type": "gift",
+          "value": "Motorcycle",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w26",
+          "cmd": "troop_dragon",
+          "type": "gift",
+          "value": "Fiery Dragon",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w27",
+          "cmd": "troop_colossus",
+          "type": "gift",
+          "value": "Sports Car",
+          "count": 1,
+          "on": true,
+          "dur": 1
         }
       ],
-      "rules": [],
-      "rulesVersion": 1,
-      "options": [
-        {
-          "id": "round_minutes",
-          "label": "مدة الجولة",
-          "labelEn": "Round length",
-          "min": 1,
-          "max": 60,
-          "step": 1,
-          "default": 5,
-          "unit": "min"
-        },
-        {
-          "id": "army_limit",
-          "label": "مجموعات تفكّر لوحدها لكل جيش",
-          "labelEn": "Thinking groups per army",
-          "min": 20,
-          "max": 150,
-          "step": 10,
-          "default": 100
-        },
-        {
-          "id": "base_troops",
-          "label": "جنود القاعدة (0 مقفول، 1 خفيف، 2 كامل)",
-          "labelEn": "Base troops (0 off, 1 light, 2 full)",
-          "min": 0,
-          "max": 2,
-          "step": 1,
-          "default": 1
-        }
-      ],
+      "rulesVersion": 2,
       "only": [
         "hassaniron70@gmail.com",
         "hgomaa916@gmail.com"
+      ],
+      "cmdPics": {
+        "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_war_units.webp",
+        "cols": 7,
+        "rows": 4
+      },
+      "options": [
+        {
+          "id": "army",
+          "label": "عدد الجنود لكل فريق قبل ما المعركة تبدأ",
+          "labelEn": "Soldiers for each team before the battle",
+          "min": 0,
+          "max": 1000000,
+          "step": 100,
+          "default": 500
+        },
+        {
+          "id": "minutes",
+          "label": "مدة الجولة: دقايق",
+          "labelEn": "Round length: minutes",
+          "min": 0,
+          "max": 180,
+          "step": 1,
+          "default": 8
+        },
+        {
+          "id": "seconds",
+          "label": "مدة الجولة: ثواني (فوق الدقايق)",
+          "labelEn": "Round length: seconds (on top of the minutes)",
+          "min": 0,
+          "max": 59,
+          "step": 5,
+          "default": 0
+        },
+        {
+          "id": "muster",
+          "label": "فاضل قد إيه والجولة تبدأ (ثواني)",
+          "labelEn": "Time left before the round starts (seconds)",
+          "min": 3,
+          "max": 3600,
+          "step": 5,
+          "default": 25,
+          "unit": "s"
+        },
+        {
+          "id": "rest",
+          "label": "الراحة بعد كل جولة (ثواني)",
+          "labelEn": "Rest after every round (seconds)",
+          "min": 3,
+          "max": 600,
+          "step": 1,
+          "default": 16,
+          "unit": "s"
+        }
       ]
     }
   ]
