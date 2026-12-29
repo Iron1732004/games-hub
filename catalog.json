@@ -4699,8 +4699,8 @@
       "kind": "game",
       "name": "IRON WAR",
       "nameEn": "IRON WAR",
-      "version": "2.0.0",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-war-2.0.0/IRON-WAR.zip",
+      "version": "2.0.1",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-war-2.0.1/IRON-WAR.zip",
       "exe": "Iron War.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_war_kingdoms.jpg",
       "description": "حرب قلعتين: المشاهد يكتب 1 وينضم للجيش الأحمر (الأسد) أو 2 وينضم للجيش الأزرق (الديب). كل هدية بتنزّل جنود أو منجنيق أو وحوش لجيشه حسب قيمتها لوحدها، واللي قلعته تقع يخسر.",
@@ -4713,9 +4713,9 @@
       },
       "commands": [
         {
-          "id": "troop_iron",
-          "label": "المشاة الحديدية",
-          "labelEn": "Iron Infantry",
+          "id": "red_troop_iron",
+          "label": "المشاة الحديدية للأحمر",
+          "labelEn": "RED: Iron Infantry",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4723,12 +4723,741 @@
             "max": 1000000,
             "step": 1
           },
-          "pic": 0
+          "pic": 0,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_archer",
+          "label": "رماة القوس للأحمر",
+          "labelEn": "RED: Longbow Archers",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 1,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_spear",
+          "label": "حملة الرماح للأحمر",
+          "labelEn": "RED: Spearmen",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 2,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_crossbow",
+          "label": "جنود القوس الحديد للأحمر",
+          "labelEn": "RED: Crossbow Soldiers",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 3,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_heavy",
+          "label": "المشاة الثقيلة للأحمر",
+          "labelEn": "RED: Heavy Infantry",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 4,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_longbow",
+          "label": "رماة الحصار الثقيل للأحمر",
+          "labelEn": "RED: Heavy Siege Archers",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 5,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_elite",
+          "label": "نخبة السيافين للأحمر",
+          "labelEn": "RED: Elite Swordsmen",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 6,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_royal",
+          "label": "رماة القصر للأحمر",
+          "labelEn": "RED: Elite Royal Archers",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 7,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_cavalry",
+          "label": "فرسان الرماح للأحمر",
+          "labelEn": "RED: Iron Lancers",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 8,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_guard",
+          "label": "الحرس الملكي للأحمر",
+          "labelEn": "RED: Royal Guards",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 9,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_ballista",
+          "label": "الباليستا للأحمر",
+          "labelEn": "RED: Reinforced Siege Ballista",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 10,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_catapult",
+          "label": "المنجنيق الثقيل للأحمر",
+          "labelEn": "RED: Heavy War Catapult",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 11,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_ram",
+          "label": "كبش الأسوار للأحمر",
+          "labelEn": "RED: Heavy Ram",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 12,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_siegetower",
+          "label": "برج الحصار للأحمر",
+          "labelEn": "RED: Mobile Siege Tower",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 13,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_lion",
+          "label": "أسد الحرب للأحمر",
+          "labelEn": "RED: War Lion",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 14,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_stag",
+          "label": "أيل الحرب المدرع للأحمر",
+          "labelEn": "RED: Armored War Stag",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 15,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_wolf",
+          "label": "ذئاب الظل للأحمر",
+          "labelEn": "RED: Shadow Wolves",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 16,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_boar",
+          "label": "خنزير الرعد للأحمر",
+          "labelEn": "RED: Thunder Boar",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 17,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_rhino",
+          "label": "وحيد القرن الحديدي للأحمر",
+          "labelEn": "RED: Iron Rhino",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 18,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_gorilla",
+          "label": "غوريلا الحرب للأحمر",
+          "labelEn": "RED: War Gorilla",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 19,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_hound",
+          "label": "كلب الجحيم للأحمر",
+          "labelEn": "RED: Dread Hound",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 20,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_beastrider",
+          "label": "فارس الوحش الأسطوري للأحمر",
+          "labelEn": "RED: Legendary Beast Rider",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 21,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_warbeast",
+          "label": "وحش الحرب العتيق للأحمر",
+          "labelEn": "RED: Ancient War Beast",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 22,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_titan",
+          "label": "العملاق الكاسر للأحمر",
+          "labelEn": "RED: Titan Breaker",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 23,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_dragon",
+          "label": "تنين العاصفة للأحمر",
+          "labelEn": "RED: Storm Dragon",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 24,
+          "group": "red"
+        },
+        {
+          "id": "red_troop_colossus",
+          "label": "العملاق الحديدي للأحمر",
+          "labelEn": "RED: Iron Colossus",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 25,
+          "group": "red"
+        },
+        {
+          "id": "blue_troop_iron",
+          "label": "المشاة الحديدية للأزرق",
+          "labelEn": "BLUE: Iron Infantry",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 26,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_archer",
+          "label": "رماة القوس للأزرق",
+          "labelEn": "BLUE: Longbow Archers",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 27,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_spear",
+          "label": "حملة الرماح للأزرق",
+          "labelEn": "BLUE: Spearmen",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 28,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_crossbow",
+          "label": "جنود القوس الحديد للأزرق",
+          "labelEn": "BLUE: Crossbow Soldiers",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 29,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_heavy",
+          "label": "المشاة الثقيلة للأزرق",
+          "labelEn": "BLUE: Heavy Infantry",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 30,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_longbow",
+          "label": "رماة الحصار الثقيل للأزرق",
+          "labelEn": "BLUE: Heavy Siege Archers",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 31,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_elite",
+          "label": "نخبة السيافين للأزرق",
+          "labelEn": "BLUE: Elite Swordsmen",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 32,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_royal",
+          "label": "رماة القصر للأزرق",
+          "labelEn": "BLUE: Elite Royal Archers",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 33,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_cavalry",
+          "label": "فرسان الرماح للأزرق",
+          "labelEn": "BLUE: Iron Lancers",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 34,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_guard",
+          "label": "الحرس الملكي للأزرق",
+          "labelEn": "BLUE: Royal Guards",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 35,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_ballista",
+          "label": "الباليستا للأزرق",
+          "labelEn": "BLUE: Reinforced Siege Ballista",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 36,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_catapult",
+          "label": "المنجنيق الثقيل للأزرق",
+          "labelEn": "BLUE: Heavy War Catapult",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 37,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_ram",
+          "label": "كبش الأسوار للأزرق",
+          "labelEn": "BLUE: Heavy Ram",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 38,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_siegetower",
+          "label": "برج الحصار للأزرق",
+          "labelEn": "BLUE: Mobile Siege Tower",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 39,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_lion",
+          "label": "أسد الحرب للأزرق",
+          "labelEn": "BLUE: War Lion",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 40,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_stag",
+          "label": "أيل الحرب المدرع للأزرق",
+          "labelEn": "BLUE: Armored War Stag",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 41,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_wolf",
+          "label": "ذئاب الظل للأزرق",
+          "labelEn": "BLUE: Shadow Wolves",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 42,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_boar",
+          "label": "خنزير الرعد للأزرق",
+          "labelEn": "BLUE: Thunder Boar",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 43,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_rhino",
+          "label": "وحيد القرن الحديدي للأزرق",
+          "labelEn": "BLUE: Iron Rhino",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 44,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_gorilla",
+          "label": "غوريلا الحرب للأزرق",
+          "labelEn": "BLUE: War Gorilla",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 45,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_hound",
+          "label": "كلب الجحيم للأزرق",
+          "labelEn": "BLUE: Dread Hound",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 46,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_beastrider",
+          "label": "فارس الوحش الأسطوري للأزرق",
+          "labelEn": "BLUE: Legendary Beast Rider",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 47,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_warbeast",
+          "label": "وحش الحرب العتيق للأزرق",
+          "labelEn": "BLUE: Ancient War Beast",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 48,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_titan",
+          "label": "العملاق الكاسر للأزرق",
+          "labelEn": "BLUE: Titan Breaker",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 49,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_dragon",
+          "label": "تنين العاصفة للأزرق",
+          "labelEn": "BLUE: Storm Dragon",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 50,
+          "group": "blue"
+        },
+        {
+          "id": "blue_troop_colossus",
+          "label": "العملاق الحديدي للأزرق",
+          "labelEn": "BLUE: Iron Colossus",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          },
+          "pic": 51,
+          "group": "blue"
+        },
+        {
+          "id": "troop_iron",
+          "label": "المشاة الحديدية لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Iron Infantry",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          },
+          "pic": 52,
+          "group": "own"
         },
         {
           "id": "troop_archer",
-          "label": "رماة القوس",
-          "labelEn": "Longbow Archers",
+          "label": "رماة القوس لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Longbow Archers",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4736,12 +5465,13 @@
             "max": 1000000,
             "step": 1
           },
-          "pic": 1
+          "pic": 53,
+          "group": "own"
         },
         {
           "id": "troop_spear",
-          "label": "حملة الرماح",
-          "labelEn": "Spearmen",
+          "label": "حملة الرماح لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Spearmen",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4749,12 +5479,13 @@
             "max": 1000000,
             "step": 1
           },
-          "pic": 2
+          "pic": 54,
+          "group": "own"
         },
         {
           "id": "troop_crossbow",
-          "label": "جنود القوس الحديد",
-          "labelEn": "Crossbow Soldiers",
+          "label": "جنود القوس الحديد لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Crossbow Soldiers",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4762,12 +5493,13 @@
             "max": 1000000,
             "step": 1
           },
-          "pic": 3
+          "pic": 55,
+          "group": "own"
         },
         {
           "id": "troop_heavy",
-          "label": "المشاة الثقيلة",
-          "labelEn": "Heavy Infantry",
+          "label": "المشاة الثقيلة لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Heavy Infantry",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4775,12 +5507,13 @@
             "max": 1000000,
             "step": 1
           },
-          "pic": 4
+          "pic": 56,
+          "group": "own"
         },
         {
           "id": "troop_longbow",
-          "label": "رماة الحصار الثقيل",
-          "labelEn": "Heavy Siege Archers",
+          "label": "رماة الحصار الثقيل لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Heavy Siege Archers",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4788,12 +5521,13 @@
             "max": 1000000,
             "step": 1
           },
-          "pic": 5
+          "pic": 57,
+          "group": "own"
         },
         {
           "id": "troop_elite",
-          "label": "نخبة السيافين",
-          "labelEn": "Elite Swordsmen",
+          "label": "نخبة السيافين لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Elite Swordsmen",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4801,12 +5535,13 @@
             "max": 1000000,
             "step": 1
           },
-          "pic": 6
+          "pic": 58,
+          "group": "own"
         },
         {
           "id": "troop_royal",
-          "label": "رماة القصر",
-          "labelEn": "Elite Royal Archers",
+          "label": "رماة القصر لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Elite Royal Archers",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4814,12 +5549,13 @@
             "max": 1000000,
             "step": 1
           },
-          "pic": 7
+          "pic": 59,
+          "group": "own"
         },
         {
           "id": "troop_cavalry",
-          "label": "فرسان الرماح",
-          "labelEn": "Iron Lancers",
+          "label": "فرسان الرماح لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Iron Lancers",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4827,12 +5563,13 @@
             "max": 1000000,
             "step": 1
           },
-          "pic": 8
+          "pic": 60,
+          "group": "own"
         },
         {
           "id": "troop_guard",
-          "label": "الحرس الملكي",
-          "labelEn": "Royal Guards",
+          "label": "الحرس الملكي لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Royal Guards",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4840,12 +5577,13 @@
             "max": 1000000,
             "step": 1
           },
-          "pic": 9
+          "pic": 61,
+          "group": "own"
         },
         {
           "id": "troop_ballista",
-          "label": "الباليستا",
-          "labelEn": "Reinforced Siege Ballista",
+          "label": "الباليستا لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Reinforced Siege Ballista",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4853,12 +5591,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 10
+          "pic": 62,
+          "group": "own"
         },
         {
           "id": "troop_catapult",
-          "label": "المنجنيق الثقيل",
-          "labelEn": "Heavy War Catapult",
+          "label": "المنجنيق الثقيل لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Heavy War Catapult",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4866,12 +5605,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 11
+          "pic": 63,
+          "group": "own"
         },
         {
           "id": "troop_ram",
-          "label": "كبش الأسوار",
-          "labelEn": "Heavy Ram",
+          "label": "كبش الأسوار لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Heavy Ram",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4879,12 +5619,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 12
+          "pic": 64,
+          "group": "own"
         },
         {
           "id": "troop_siegetower",
-          "label": "برج الحصار",
-          "labelEn": "Mobile Siege Tower",
+          "label": "برج الحصار لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Mobile Siege Tower",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4892,12 +5633,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 13
+          "pic": 65,
+          "group": "own"
         },
         {
           "id": "troop_lion",
-          "label": "أسد الحرب",
-          "labelEn": "War Lion",
+          "label": "أسد الحرب لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: War Lion",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4905,12 +5647,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 14
+          "pic": 66,
+          "group": "own"
         },
         {
           "id": "troop_stag",
-          "label": "أيل الحرب المدرع",
-          "labelEn": "Armored War Stag",
+          "label": "أيل الحرب المدرع لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Armored War Stag",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4918,12 +5661,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 15
+          "pic": 67,
+          "group": "own"
         },
         {
           "id": "troop_wolf",
-          "label": "ذئاب الظل",
-          "labelEn": "Shadow Wolves",
+          "label": "ذئاب الظل لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Shadow Wolves",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4931,12 +5675,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 16
+          "pic": 68,
+          "group": "own"
         },
         {
           "id": "troop_boar",
-          "label": "خنزير الرعد",
-          "labelEn": "Thunder Boar",
+          "label": "خنزير الرعد لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Thunder Boar",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4944,12 +5689,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 17
+          "pic": 69,
+          "group": "own"
         },
         {
           "id": "troop_rhino",
-          "label": "وحيد القرن الحديدي",
-          "labelEn": "Iron Rhino",
+          "label": "وحيد القرن الحديدي لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Iron Rhino",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4957,12 +5703,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 18
+          "pic": 70,
+          "group": "own"
         },
         {
           "id": "troop_gorilla",
-          "label": "غوريلا الحرب",
-          "labelEn": "War Gorilla",
+          "label": "غوريلا الحرب لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: War Gorilla",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4970,12 +5717,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 19
+          "pic": 71,
+          "group": "own"
         },
         {
           "id": "troop_hound",
-          "label": "كلب الجحيم",
-          "labelEn": "Dread Hound",
+          "label": "كلب الجحيم لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Dread Hound",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4983,12 +5731,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 20
+          "pic": 72,
+          "group": "own"
         },
         {
           "id": "troop_beastrider",
-          "label": "فارس الوحش الأسطوري",
-          "labelEn": "Legendary Beast Rider",
+          "label": "فارس الوحش الأسطوري لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Legendary Beast Rider",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -4996,12 +5745,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 21
+          "pic": 73,
+          "group": "own"
         },
         {
           "id": "troop_warbeast",
-          "label": "وحش الحرب العتيق",
-          "labelEn": "Ancient War Beast",
+          "label": "وحش الحرب العتيق لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Ancient War Beast",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -5009,12 +5759,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 22
+          "pic": 74,
+          "group": "own"
         },
         {
           "id": "troop_titan",
-          "label": "العملاق الكاسر",
-          "labelEn": "Titan Breaker",
+          "label": "العملاق الكاسر لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Titan Breaker",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -5022,12 +5773,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 23
+          "pic": 75,
+          "group": "own"
         },
         {
           "id": "troop_dragon",
-          "label": "تنين العاصفة",
-          "labelEn": "Storm Dragon",
+          "label": "تنين العاصفة لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Storm Dragon",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -5035,12 +5787,13 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 24
+          "pic": 76,
+          "group": "own"
         },
         {
           "id": "troop_colossus",
-          "label": "العملاق الحديدي",
-          "labelEn": "Iron Colossus",
+          "label": "العملاق الحديدي لفريق اللي باعت",
+          "labelEn": "SENDER'S TEAM: Iron Colossus",
           "duration": {
             "unit": "x",
             "default": 1,
@@ -5048,7 +5801,8 @@
             "max": 1000,
             "step": 1
           },
-          "pic": 25
+          "pic": 77,
+          "group": "own"
         },
         {
           "id": "gift",
@@ -5066,7 +5820,7 @@
       "rules": [
         {
           "id": "w1",
-          "cmd": "troop_iron",
+          "cmd": "red_troop_iron",
           "type": "gift",
           "value": "Rose",
           "count": 1,
@@ -5075,7 +5829,7 @@
         },
         {
           "id": "w2",
-          "cmd": "troop_archer",
+          "cmd": "red_troop_archer",
           "type": "gift",
           "value": "Heart Me",
           "count": 1,
@@ -5084,16 +5838,7 @@
         },
         {
           "id": "w3",
-          "cmd": "troop_archer",
-          "type": "like",
-          "value": "",
-          "count": 15,
-          "on": true,
-          "dur": 10
-        },
-        {
-          "id": "w4",
-          "cmd": "troop_spear",
+          "cmd": "red_troop_spear",
           "type": "gift",
           "value": "Finger Heart",
           "count": 1,
@@ -5101,8 +5846,8 @@
           "dur": 5
         },
         {
-          "id": "w5",
-          "cmd": "troop_crossbow",
+          "id": "w4",
+          "cmd": "red_troop_crossbow",
           "type": "gift",
           "value": "Perfume",
           "count": 1,
@@ -5110,8 +5855,8 @@
           "dur": 10
         },
         {
-          "id": "w6",
-          "cmd": "troop_heavy",
+          "id": "w5",
+          "cmd": "red_troop_heavy",
           "type": "gift",
           "value": "Doughnut",
           "count": 1,
@@ -5119,8 +5864,8 @@
           "dur": 12
         },
         {
-          "id": "w7",
-          "cmd": "troop_longbow",
+          "id": "w6",
+          "cmd": "red_troop_longbow",
           "type": "gift",
           "value": "Cap",
           "count": 1,
@@ -5128,8 +5873,8 @@
           "dur": 22
         },
         {
-          "id": "w8",
-          "cmd": "troop_elite",
+          "id": "w7",
+          "cmd": "red_troop_elite",
           "type": "gift",
           "value": "Paper Crane",
           "count": 1,
@@ -5137,8 +5882,8 @@
           "dur": 22
         },
         {
-          "id": "w9",
-          "cmd": "troop_royal",
+          "id": "w8",
+          "cmd": "red_troop_royal",
           "type": "gift",
           "value": "Little Crown",
           "count": 1,
@@ -5146,8 +5891,8 @@
           "dur": 16
         },
         {
-          "id": "w10",
-          "cmd": "troop_cavalry",
+          "id": "w9",
+          "cmd": "red_troop_cavalry",
           "type": "gift",
           "value": "Hearts",
           "count": 1,
@@ -5155,8 +5900,8 @@
           "dur": 32
         },
         {
-          "id": "w11",
-          "cmd": "troop_guard",
+          "id": "w10",
+          "cmd": "red_troop_guard",
           "type": "gift",
           "value": "Sunglasses",
           "count": 1,
@@ -5164,8 +5909,8 @@
           "dur": 32
         },
         {
-          "id": "w12",
-          "cmd": "troop_ballista",
+          "id": "w11",
+          "cmd": "red_troop_ballista",
           "type": "gift",
           "value": "Confetti",
           "count": 1,
@@ -5173,8 +5918,8 @@
           "dur": 1
         },
         {
-          "id": "w13",
-          "cmd": "troop_catapult",
+          "id": "w12",
+          "cmd": "red_troop_catapult",
           "type": "gift",
           "value": "Hand Heart",
           "count": 1,
@@ -5182,8 +5927,8 @@
           "dur": 1
         },
         {
-          "id": "w14",
-          "cmd": "troop_ram",
+          "id": "w13",
+          "cmd": "red_troop_ram",
           "type": "gift",
           "value": "Mishka Bear",
           "count": 1,
@@ -5191,8 +5936,8 @@
           "dur": 1
         },
         {
-          "id": "w15",
-          "cmd": "troop_siegetower",
+          "id": "w14",
+          "cmd": "red_troop_siegetower",
           "type": "gift",
           "value": "Marvelous Confetti",
           "count": 1,
@@ -5200,8 +5945,8 @@
           "dur": 1
         },
         {
-          "id": "w16",
-          "cmd": "troop_lion",
+          "id": "w15",
+          "cmd": "red_troop_lion",
           "type": "gift",
           "value": "Cheer For You",
           "count": 1,
@@ -5209,8 +5954,8 @@
           "dur": 1
         },
         {
-          "id": "w17",
-          "cmd": "troop_stag",
+          "id": "w16",
+          "cmd": "red_troop_stag",
           "type": "gift",
           "value": "Corgi",
           "count": 1,
@@ -5218,8 +5963,8 @@
           "dur": 1
         },
         {
-          "id": "w18",
-          "cmd": "troop_wolf",
+          "id": "w17",
+          "cmd": "red_troop_wolf",
           "type": "gift",
           "value": "Boxing Gloves",
           "count": 1,
@@ -5227,8 +5972,8 @@
           "dur": 1
         },
         {
-          "id": "w19",
-          "cmd": "troop_boar",
+          "id": "w18",
+          "cmd": "red_troop_boar",
           "type": "gift",
           "value": "Forever Rosa",
           "count": 1,
@@ -5236,8 +5981,8 @@
           "dur": 1
         },
         {
-          "id": "w20",
-          "cmd": "troop_rhino",
+          "id": "w19",
+          "cmd": "red_troop_rhino",
           "type": "gift",
           "value": "Money Gun",
           "count": 1,
@@ -5245,8 +5990,8 @@
           "dur": 1
         },
         {
-          "id": "w21",
-          "cmd": "troop_gorilla",
+          "id": "w20",
+          "cmd": "red_troop_gorilla",
           "type": "gift",
           "value": "Swan",
           "count": 1,
@@ -5254,8 +5999,8 @@
           "dur": 1
         },
         {
-          "id": "w22",
-          "cmd": "troop_hound",
+          "id": "w21",
+          "cmd": "red_troop_hound",
           "type": "gift",
           "value": "Train",
           "count": 1,
@@ -5263,8 +6008,8 @@
           "dur": 1
         },
         {
-          "id": "w23",
-          "cmd": "troop_beastrider",
+          "id": "w22",
+          "cmd": "red_troop_beastrider",
           "type": "gift",
           "value": "Galaxy",
           "count": 1,
@@ -5272,8 +6017,8 @@
           "dur": 1
         },
         {
-          "id": "w24",
-          "cmd": "troop_warbeast",
+          "id": "w23",
+          "cmd": "red_troop_warbeast",
           "type": "gift",
           "value": "Whale Diving",
           "count": 1,
@@ -5281,8 +6026,8 @@
           "dur": 1
         },
         {
-          "id": "w25",
-          "cmd": "troop_titan",
+          "id": "w24",
+          "cmd": "red_troop_titan",
           "type": "gift",
           "value": "Motorcycle",
           "count": 1,
@@ -5290,8 +6035,8 @@
           "dur": 1
         },
         {
-          "id": "w26",
-          "cmd": "troop_dragon",
+          "id": "w25",
+          "cmd": "red_troop_dragon",
           "type": "gift",
           "value": "Fiery Dragon",
           "count": 1,
@@ -5299,24 +6044,267 @@
           "dur": 1
         },
         {
-          "id": "w27",
-          "cmd": "troop_colossus",
+          "id": "w26",
+          "cmd": "red_troop_colossus",
           "type": "gift",
           "value": "Sports Car",
           "count": 1,
           "on": true,
           "dur": 1
+        },
+        {
+          "id": "w27",
+          "cmd": "blue_troop_iron",
+          "type": "gift",
+          "value": "TikTok",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w28",
+          "cmd": "blue_troop_archer",
+          "type": "gift",
+          "value": "GG",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w29",
+          "cmd": "blue_troop_spear",
+          "type": "gift",
+          "value": "Rocket",
+          "count": 1,
+          "on": true,
+          "dur": 5
+        },
+        {
+          "id": "w30",
+          "cmd": "blue_troop_crossbow",
+          "type": "gift",
+          "value": "LOL",
+          "count": 1,
+          "on": true,
+          "dur": 10
+        },
+        {
+          "id": "w31",
+          "cmd": "blue_troop_heavy",
+          "type": "gift",
+          "value": "Capybara",
+          "count": 1,
+          "on": true,
+          "dur": 12
+        },
+        {
+          "id": "w32",
+          "cmd": "blue_troop_longbow",
+          "type": "gift",
+          "value": "Hat and Mustache",
+          "count": 1,
+          "on": true,
+          "dur": 22
+        },
+        {
+          "id": "w33",
+          "cmd": "blue_troop_elite",
+          "type": "gift",
+          "value": "Like-Pop",
+          "count": 1,
+          "on": true,
+          "dur": 22
+        },
+        {
+          "id": "w34",
+          "cmd": "blue_troop_royal",
+          "type": "gift",
+          "value": "Love Painting",
+          "count": 1,
+          "on": true,
+          "dur": 16
+        },
+        {
+          "id": "w35",
+          "cmd": "blue_troop_cavalry",
+          "type": "gift",
+          "value": "Keyboard Tune",
+          "count": 1,
+          "on": true,
+          "dur": 32
+        },
+        {
+          "id": "w36",
+          "cmd": "blue_troop_guard",
+          "type": "gift",
+          "value": "Disco Capybara",
+          "count": 1,
+          "on": true,
+          "dur": 32
+        },
+        {
+          "id": "w37",
+          "cmd": "blue_troop_ballista",
+          "type": "gift",
+          "value": "Bubble Gum",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w38",
+          "cmd": "blue_troop_catapult",
+          "type": "gift",
+          "value": "Guitar",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w39",
+          "cmd": "blue_troop_ram",
+          "type": "gift",
+          "value": "Singing Mushroom",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w40",
+          "cmd": "blue_troop_siegetower",
+          "type": "gift",
+          "value": "Birthday Hat",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w41",
+          "cmd": "blue_troop_lion",
+          "type": "gift",
+          "value": "Magic Bubble",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w42",
+          "cmd": "blue_troop_stag",
+          "type": "gift",
+          "value": "Naughty Chicken",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w43",
+          "cmd": "blue_troop_wolf",
+          "type": "gift",
+          "value": "Rainy Pup",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w44",
+          "cmd": "blue_troop_boar",
+          "type": "gift",
+          "value": "Beating Heart",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w45",
+          "cmd": "blue_troop_rhino",
+          "type": "gift",
+          "value": "Gem Gun",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w46",
+          "cmd": "blue_troop_gorilla",
+          "type": "gift",
+          "value": "Colorful Wings",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w47",
+          "cmd": "blue_troop_hound",
+          "type": "gift",
+          "value": "Epic Pianist",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w48",
+          "cmd": "blue_troop_beastrider",
+          "type": "gift",
+          "value": "Blooming Ribbons",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w49",
+          "cmd": "blue_troop_warbeast",
+          "type": "gift",
+          "value": "Power Couple",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w50",
+          "cmd": "blue_troop_titan",
+          "type": "gift",
+          "value": "Meteor Shower",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w51",
+          "cmd": "blue_troop_dragon",
+          "type": "gift",
+          "value": "Private Jet",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w52",
+          "cmd": "blue_troop_colossus",
+          "type": "gift",
+          "value": "Lili the Leopard",
+          "count": 1,
+          "on": true,
+          "dur": 1
+        },
+        {
+          "id": "w53",
+          "cmd": "troop_archer",
+          "type": "like",
+          "value": "",
+          "count": 15,
+          "on": true,
+          "dur": 10
         }
       ],
-      "rulesVersion": 2,
+      "rulesVersion": 3,
       "only": [
         "hassaniron70@gmail.com",
         "hgomaa916@gmail.com"
       ],
       "cmdPics": {
-        "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_war_units.webp",
-        "cols": 7,
-        "rows": 4
+        "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_war_teams.webp",
+        "cols": 13,
+        "rows": 6
       },
       "options": [
         {
@@ -5365,6 +6353,26 @@
           "step": 1,
           "default": 16,
           "unit": "s"
+        }
+      ],
+      "groups": [
+        {
+          "id": "red",
+          "ar": "هدايا الفريق الأحمر",
+          "en": "RED TEAM GIFTS",
+          "color": "#ff4a4a"
+        },
+        {
+          "id": "blue",
+          "ar": "هدايا الفريق الأزرق",
+          "en": "BLUE TEAM GIFTS",
+          "color": "#4a9dff"
+        },
+        {
+          "id": "own",
+          "ar": "لفريق المشاهد اللي بعت",
+          "en": "FOR THE SENDER'S OWN TEAM",
+          "color": "#ffd166"
         }
       ]
     }
