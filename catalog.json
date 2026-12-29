@@ -3791,12 +3791,12 @@
       "kind": "game",
       "name": "IRON RACING",
       "nameEn": "IRON RACING",
-      "version": "1.0.0",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-racing-1.0.0/IRON-RACING.zip",
+      "version": "1.0.1",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-racing-1.0.1/IRON-RACING.zip",
       "exe": "Iron Racing.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_racing.jpg",
-      "description": "سباق عربيات في المدينة: المشاهد يكتب 1 في الكومنت وياخد عربية باسمه (لحد 300 عربية). انت بتطير بالدرون قبل السباق وبتسوق عربيتك وسطهم من غير ما تدخل في الترتيب. الهدايا بتساعد عربية الداعم (بوست، بوابة زمنية، صحن فضائي، أجنحة قلوب) أو بتخرّب على غيره (نيزك على الأول، تبطيء الكل).",
-      "descriptionEn": "City car race: a viewer types 1 and gets a car with his name (up to 300). You fly the drone before the race and drive your own unranked car among them. Gifts help the supporter's car (boost, time portal, flying saucer, heart wings) or sabotage the others (meteor on the leader, slow everyone).",
+      "description": "سباق عربيات على حلبة جزيرة: المشاهد يكتب 1 في الكومنت وياخد عربية باسمه (لحد 300 عربية). انت بتطير بالدرون قبل السباق وبتسوق عربيتك وسطهم من غير ما تدخل في الترتيب. الهدايا بتساعد عربية الداعم (بوست، صاروخ، أجنحة نسر دهبية، درع، عربية عملاقة) أو بتخرّب على الأول (برق، جنزير).",
+      "descriptionEn": "Car race on an island circuit: a viewer types 1 and gets a car with his name (up to 300). You fly the drone before the race and drive your own unranked car among them. Gifts help the supporter's car (boost, rocket, golden eagle wings, shield, giant car) or sabotage the leader (lightning, chains).",
       "isNew": true,
       "badge": "NEW GAME",
       "commands": [
@@ -3822,35 +3822,22 @@
           }
         },
         {
-          "id": "portal",
-          "label": "بوابة زمنية ترمي عربية الداعم لقدّام (بالمتر)",
-          "labelEn": "Time portal: throws the viewer's car ahead (metres)",
-          "group": "help",
-          "duration": {
-            "unit": "",
-            "default": 150,
-            "min": 1,
-            "max": 5000,
-            "step": 10
-          }
-        },
-        {
-          "id": "ufo",
-          "label": "صحن فضائي يشيل عربية الداعم",
-          "labelEn": "Flying saucer carries the viewer's car",
+          "id": "rocket",
+          "label": "صاروخ يركب على عربية الداعم ويطير بيها",
+          "labelEn": "Rocket: carries the viewer's car over the others",
           "group": "help",
           "duration": {
             "unit": "s",
-            "default": 6,
+            "default": 4,
             "min": 1,
-            "max": 300,
+            "max": 120,
             "step": 1
           }
         },
         {
           "id": "wings",
-          "label": "أجنحة قلوب لعربية الداعم",
-          "labelEn": "Heart wings for the viewer's car",
+          "label": "أجنحة نسر دهبية لعربية الداعم",
+          "labelEn": "Golden eagle wings for the viewer's car",
           "group": "help",
           "duration": {
             "unit": "s",
@@ -3861,9 +3848,35 @@
           }
         },
         {
-          "id": "meteor",
-          "label": "نيزك على الأول",
-          "labelEn": "Meteor on the car in first place",
+          "id": "shield",
+          "label": "درع يحمي عربية الداعم من البرق والجنزير",
+          "labelEn": "Shield: protects the viewer's car from lightning and chains",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 10,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          }
+        },
+        {
+          "id": "giant",
+          "label": "عربية الداعم تبقى عملاقة وتزق اللي قدامها",
+          "labelEn": "Giant car: the viewer's car grows and shoves the others aside",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 8,
+            "min": 1,
+            "max": 300,
+            "step": 1
+          }
+        },
+        {
+          "id": "lightning",
+          "label": "برق على المركز الأول",
+          "labelEn": "Lightning on the car in first place",
           "group": "sabotage",
           "duration": {
             "unit": "s",
@@ -3874,15 +3887,15 @@
           }
         },
         {
-          "id": "slow_all",
-          "label": "تبطيء كل العربيات ما عدا الداعم",
-          "labelEn": "Slow every car except the viewer's",
+          "id": "chain",
+          "label": "جنزير يكلبش المركز الأول",
+          "labelEn": "Chains lock the car in first place",
           "group": "sabotage",
           "duration": {
             "unit": "s",
             "default": 4,
             "min": 1,
-            "max": 120,
+            "max": 60,
             "step": 1
           }
         }
@@ -3937,25 +3950,25 @@
         },
         {
           "id": "r3",
-          "cmd": "portal",
+          "cmd": "rocket",
           "type": "gift",
           "value": "Rosa",
           "count": 1,
           "on": true,
-          "dur": 150
+          "dur": 4
         },
         {
           "id": "r4",
-          "cmd": "ufo",
+          "cmd": "giant",
           "type": "gift",
           "value": "Perfume",
           "count": 1,
           "on": true,
-          "dur": 6
+          "dur": 8
         },
         {
           "id": "r5",
-          "cmd": "slow_all",
+          "cmd": "chain",
           "type": "gift",
           "value": "Doughnut",
           "count": 1,
@@ -3964,18 +3977,31 @@
         },
         {
           "id": "r6",
-          "cmd": "meteor",
+          "cmd": "lightning",
           "type": "gift",
           "value": "Cap",
           "count": 1,
           "on": true,
           "dur": 3
+        },
+        {
+          "id": "r7",
+          "cmd": "shield",
+          "type": "gift",
+          "value": "Hat and Mustache",
+          "count": 1,
+          "on": true,
+          "dur": 10
         }
       ],
-      "rulesVersion": 1,
+      "rulesVersion": 2,
       "only": [
         "hassaniron70@gmail.com",
-        "hgomaa916@gmail.com"
+        "hgomaa916@gmail.com",
+        "karimammar50505050@gmail.com",
+        "karimammar20002@gmail.com",
+        "abdelrahmangomaa220@gmail.com",
+        "houkaaaaaa@gmail.com"
       ]
     },
     {
@@ -3983,8 +4009,8 @@
       "kind": "game",
       "name": "IRON CLIMB",
       "nameEn": "IRON CLIMB",
-      "version": "1.0.4",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.4/IRON-CLIMB.zip",
+      "version": "1.0.7",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.7/IRON-CLIMB.zip",
       "exe": "Iron Climb.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_climb.jpg",
       "description": "بطل بيطلع سلّم لحد القمة: الهدايا بتطلّعه (فينيكس، عملاق، محارب النار، أميرة المية، إيد عملاقة، زنبلك…) أو بتنزّله (تنين، وحش البحر، ملك الشياطين، نينجا التلج، رجل عملاقة، قلم…)، وفي جدارين بيحموه من الوقوع. من زرار الإعدادات بتحدد كل هدية بكام سلّمة والوقت بين الهدية والتانية، وعدد السلالم وقوة الجدران من جوه اللعبة بزرار ESC.",
@@ -4654,6 +4680,242 @@
         "karimammar20002@gmail.com",
         "abdelrahmangomaa220@gmail.com",
         "houkaaaaaa@gmail.com"
+      ]
+    },
+    {
+      "id": "iron_war",
+      "kind": "game",
+      "name": "IRON WAR",
+      "nameEn": "IRON WAR",
+      "version": "1.0.0",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-war-1.0.0/IRON-WAR.zip",
+      "exe": "Iron War.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_war.jpg",
+      "description": "حرب جيشين: المشاهد يكتب 1 وينضم للأزرق أو 2 وينضم للأحمر، والهدايا بتنزّل جنود وعمالقة وضربات لجيشه. اللي يدمّر قاعدة التاني يكسب.",
+      "descriptionEn": "Two armies at war: a viewer types 1 to join BLUE or 2 to join RED, and gifts deploy soldiers, giants and strikes for his army. Destroy the enemy base to win.",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "commands": [
+        {
+          "id": "join_blue",
+          "label": "انضمام للجيش الأزرق",
+          "labelEn": "Join the BLUE army",
+          "send": {
+            "cmd": 1
+          }
+        },
+        {
+          "id": "join_red",
+          "label": "انضمام للجيش الأحمر",
+          "labelEn": "Join the RED army",
+          "send": {
+            "cmd": 2
+          }
+        },
+        {
+          "id": "sword_warrior",
+          "label": "محاربين سيف لجيش الداعم",
+          "labelEn": "Sword warriors for the viewer's army",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "spear_warrior",
+          "label": "محاربين رمح لجيش الداعم",
+          "labelEn": "Spear warriors for the viewer's army",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "archer",
+          "label": "رماة سهام لجيش الداعم",
+          "labelEn": "Archers for the viewer's army",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "shield_guardian",
+          "label": "حراس دروع لجيش الداعم",
+          "labelEn": "Shield guardians for the viewer's army",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "dual_ninja",
+          "label": "نينجا بسيفين لجيش الداعم",
+          "labelEn": "Dual blade ninjas for the viewer's army",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "fire_ninja",
+          "label": "نينجا النار لجيش الداعم",
+          "labelEn": "Fire ninjas for the viewer's army",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "lightning_warrior",
+          "label": "محارب البرق لجيش الداعم",
+          "labelEn": "Lightning warriors for the viewer's army",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "giant_warrior",
+          "label": "العملاق لجيش الداعم",
+          "labelEn": "Giants for the viewer's army",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "reinforcements",
+          "label": "كتيبة مختلطة (8 جنود) لجيش الداعم",
+          "labelEn": "Mixed squad (8 soldiers) for the viewer's army",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "meteor_strike",
+          "label": "نيازك على الجيش التاني",
+          "labelEn": "Meteor strike on the other army",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        {
+          "id": "lightning_storm",
+          "label": "عاصفة برق على الجيش التاني",
+          "labelEn": "Lightning storm on the other army",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        {
+          "id": "ice_explosion",
+          "label": "انفجار جليد يجمّد الجيش التاني",
+          "labelEn": "Ice explosion freezes the other army",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 1000,
+            "step": 1
+          }
+        }
+      ],
+      "mappings": [
+        {
+          "number": 1,
+          "command": "join_blue",
+          "enabled": true
+        },
+        {
+          "number": 2,
+          "command": "join_red",
+          "enabled": true
+        }
+      ],
+      "rules": [],
+      "rulesVersion": 1,
+      "options": [
+        {
+          "id": "round_minutes",
+          "label": "مدة الجولة",
+          "labelEn": "Round length",
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "default": 5,
+          "unit": "min"
+        },
+        {
+          "id": "army_limit",
+          "label": "مجموعات تفكّر لوحدها لكل جيش",
+          "labelEn": "Thinking groups per army",
+          "min": 20,
+          "max": 150,
+          "step": 10,
+          "default": 100
+        },
+        {
+          "id": "base_troops",
+          "label": "جنود القاعدة (0 مقفول، 1 خفيف، 2 كامل)",
+          "labelEn": "Base troops (0 off, 1 light, 2 full)",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "default": 1
+        }
+      ],
+      "only": [
+        "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com"
       ]
     }
   ]
