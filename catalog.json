@@ -3454,12 +3454,12 @@
       "kind": "game",
       "name": "IRON CLIMB",
       "nameEn": "IRON CLIMB",
-      "version": "1.0.8",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.8/IRON-CLIMB.zip",
+      "version": "1.0.9",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.9/IRON-CLIMB.zip",
       "exe": "Iron Climb.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_climb.jpg",
-      "description": "بطل بيطلع سلّم لحد القمة: الهدايا بتطلّعه (فينيكس، عملاق، محارب النار، أميرة المية، إيد عملاقة، زنبلك…) أو بتنزّله (تنين، وحش البحر، ملك الشياطين، نينجا التلج، رجل عملاقة، قلم…)، وفي جدارين بيحموه من الوقوع. من زرار الإعدادات بتحدد كل هدية بكام سلّمة والوقت بين الهدية والتانية، وعدد السلالم وقوة الجدران من جوه اللعبة بزرار ESC.",
-      "descriptionEn": "A hero climbs a staircase to the summit. Gifts lift him (phoenix, giant, fire warrior, water princess, giant hand, spring…) or throw him down (dragon, sea monster, demon king, ice ninja, giant leg, slap…), and two walls save him from falling. The Settings button sets how many steps each gift is worth and the time between gifts; the number of steps and the strength of the walls are in the game: ESC.",
+      "description": "بطل بيطلع سلّم لحد القمة: الهدايا بتطلّعه (فينيكس، عملاق، محارب النار، أميرة المية، إيد عملاقة، خروف…) أو بتنزّله (تنين، وحش البحر، ملك الشياطين، نينجا التلج، رجل عملاقة، قلم…)، وفي جدارين بيحموه من الوقوع. من زرار الإعدادات بتحدد كل هدية بكام سلّمة والوقت بين الهدية والتانية، وعدد السلالم وقوة الجدران من جوه اللعبة بزرار ESC.",
+      "descriptionEn": "A hero climbs a staircase to the summit. Gifts lift him (phoenix, giant, fire warrior, water princess, giant hand, ram…) or throw him down (dragon, sea monster, demon king, ice ninja, giant leg, slap…), and two walls save him from falling. The Settings button sets how many steps each gift is worth and the time between gifts; the number of steps and the strength of the walls are in the game: ESC.",
       "isNew": true,
       "badge": "NEW GAME",
       "commands": [
@@ -3569,8 +3569,8 @@
         },
         {
           "id": "spring",
-          "label": "الزنبلك",
-          "labelEn": "Spring",
+          "label": "الخروف",
+          "labelEn": "Ram",
           "group": "help",
           "duration": {
             "unit": "steps",
@@ -4000,8 +4000,8 @@
         {
           "id": "every_spring",
           "cmd": "spring",
-          "label": "الوقت بين الهدية والتانية: الزنبلك",
-          "labelEn": "Between gifts: Spring",
+          "label": "الوقت بين الهدية والتانية: الخروف",
+          "labelEn": "Between gifts: Ram",
           "min": 0,
           "max": 30,
           "step": 0.1,
