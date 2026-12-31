@@ -3454,8 +3454,8 @@
       "kind": "game",
       "name": "IRON CLIMB",
       "nameEn": "IRON CLIMB",
-      "version": "1.0.12",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.12/IRON-CLIMB.zip",
+      "version": "1.0.15",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.15/IRON-CLIMB.zip",
       "exe": "Iron Climb.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_climb.jpg",
       "description": "بطل بيطلع سلّم لحد القمة: الهدايا بتطلّعه (فينيكس، عملاق، محارب النار، أميرة المية، إيد عملاقة، خروف…) أو بتنزّله (تنين، وحش البحر، ملك الشياطين، نينجا التلج، رجل عملاقة، قلم…)، وفي جدارين بيحموه من الوقوع. من زرار الإعدادات بتحدد كل هدية بكام سلّمة والوقت بين الهدية والتانية، وعدد السلالم وقوة الجدران من جوه اللعبة بزرار ESC.",
@@ -3464,108 +3464,18 @@
       "badge": "NEW GAME",
       "commands": [
         {
-          "id": "phoenix",
-          "label": "الفينيكس",
-          "labelEn": "Phoenix",
+          "id": "boost",
+          "label": "نطّة",
+          "labelEn": "Jump",
           "group": "help",
           "duration": {
             "unit": "steps",
-            "default": 200,
+            "default": 1,
             "min": 1,
             "max": 100000,
             "step": 1
-          }
-        },
-        {
-          "id": "titan",
-          "label": "العملاق اللي بيشيله",
-          "labelEn": "Giant carries him",
-          "group": "help",
-          "duration": {
-            "unit": "steps",
-            "default": 400,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "ascend",
-          "label": "التحوّل الدهبي",
-          "labelEn": "Golden form",
-          "group": "help",
-          "duration": {
-            "unit": "steps",
-            "default": 300,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "freeze",
-          "label": "وقوف الزمن",
-          "labelEn": "Time stops",
-          "group": "help",
-          "duration": {
-            "unit": "steps",
-            "default": 150,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "energy",
-          "label": "محارب البرق",
-          "labelEn": "Lightning warrior",
-          "group": "help",
-          "duration": {
-            "unit": "steps",
-            "default": 150,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "princess",
-          "label": "أميرة المية",
-          "labelEn": "Water princess",
-          "group": "help",
-          "duration": {
-            "unit": "steps",
-            "default": 100,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "fire",
-          "label": "محارب النار",
-          "labelEn": "Fire warrior",
-          "group": "help",
-          "duration": {
-            "unit": "steps",
-            "default": 50,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "hand",
-          "label": "الإيد العملاقة",
-          "labelEn": "Giant hand",
-          "group": "help",
-          "duration": {
-            "unit": "steps",
-            "default": 8,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
+          },
+          "pic": 0
         },
         {
           "id": "spring",
@@ -3578,137 +3488,120 @@
             "min": 1,
             "max": 100000,
             "step": 1
-          }
+          },
+          "pic": 1
         },
         {
-          "id": "boost",
-          "label": "نطّة",
-          "labelEn": "Jump",
+          "id": "hand",
+          "label": "الإيد العملاقة",
+          "labelEn": "Giant hand",
           "group": "help",
-          "duration": {
-            "unit": "steps",
-            "default": 1,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "dragon",
-          "label": "التنين",
-          "labelEn": "Dragon",
-          "group": "sabotage",
-          "duration": {
-            "unit": "steps",
-            "default": 200,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "leviathan",
-          "label": "وحش البحر",
-          "labelEn": "Sea monster",
-          "group": "sabotage",
-          "duration": {
-            "unit": "steps",
-            "default": 400,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "twin",
-          "label": "النسخة الشريرة",
-          "labelEn": "Evil twin",
-          "group": "sabotage",
-          "duration": {
-            "unit": "steps",
-            "default": 300,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "rewind",
-          "label": "الزمن يرجع",
-          "labelEn": "Time runs back",
-          "group": "sabotage",
-          "duration": {
-            "unit": "steps",
-            "default": 150,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "giant",
-          "label": "عملاق الحمم",
-          "labelEn": "Lava giant",
-          "group": "sabotage",
-          "duration": {
-            "unit": "steps",
-            "default": 150,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "demon",
-          "label": "ملك الشياطين",
-          "labelEn": "Demon king",
-          "group": "sabotage",
-          "duration": {
-            "unit": "steps",
-            "default": 100,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "shadow",
-          "label": "نينجا التلج",
-          "labelEn": "Ice ninja",
-          "group": "sabotage",
-          "duration": {
-            "unit": "steps",
-            "default": 50,
-            "min": 1,
-            "max": 100000,
-            "step": 1
-          }
-        },
-        {
-          "id": "kick",
-          "label": "الرجل العملاقة",
-          "labelEn": "Giant leg",
-          "group": "sabotage",
           "duration": {
             "unit": "steps",
             "default": 8,
             "min": 1,
             "max": 100000,
             "step": 1
-          }
+          },
+          "pic": 2
         },
         {
-          "id": "slap",
-          "label": "القلم",
-          "labelEn": "Slap",
-          "group": "sabotage",
+          "id": "fire",
+          "label": "محارب النار",
+          "labelEn": "Fire warrior",
+          "group": "help",
           "duration": {
             "unit": "steps",
-            "default": 4,
+            "default": 50,
             "min": 1,
             "max": 100000,
             "step": 1
-          }
+          },
+          "pic": 3
+        },
+        {
+          "id": "princess",
+          "label": "أميرة المية",
+          "labelEn": "Water princess",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 100,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 4
+        },
+        {
+          "id": "energy",
+          "label": "محارب البرق",
+          "labelEn": "Lightning warrior",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 150,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 5
+        },
+        {
+          "id": "freeze",
+          "label": "وقوف الزمن",
+          "labelEn": "Time stops",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 150,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 6
+        },
+        {
+          "id": "phoenix",
+          "label": "الفينيكس",
+          "labelEn": "Phoenix",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 200,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 7
+        },
+        {
+          "id": "ascend",
+          "label": "التحوّل الدهبي",
+          "labelEn": "Golden form",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 300,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 8
+        },
+        {
+          "id": "titan",
+          "label": "العملاق اللي بيشيله",
+          "labelEn": "Giant carries him",
+          "group": "help",
+          "duration": {
+            "unit": "steps",
+            "default": 400,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 9
         },
         {
           "id": "push",
@@ -3721,7 +3614,154 @@
             "min": 1,
             "max": 100000,
             "step": 1
-          }
+          },
+          "pic": 10
+        },
+        {
+          "id": "slap",
+          "label": "القلم",
+          "labelEn": "Slap",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 4,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 11
+        },
+        {
+          "id": "kick",
+          "label": "الرجل العملاقة",
+          "labelEn": "Giant leg",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 8,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 12
+        },
+        {
+          "id": "shadow",
+          "label": "نينجا التلج",
+          "labelEn": "Ice ninja",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 50,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 13
+        },
+        {
+          "id": "demon",
+          "label": "ملك الشياطين",
+          "labelEn": "Demon king",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 100,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 14
+        },
+        {
+          "id": "giant",
+          "label": "عملاق الحمم",
+          "labelEn": "Lava giant",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 150,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 15
+        },
+        {
+          "id": "rewind",
+          "label": "الزمن يرجع",
+          "labelEn": "Time runs back",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 150,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 16
+        },
+        {
+          "id": "dragon",
+          "label": "التنين",
+          "labelEn": "Dragon",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 200,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 17
+        },
+        {
+          "id": "twin",
+          "label": "النسخة الشريرة",
+          "labelEn": "Evil twin",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 300,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 18
+        },
+        {
+          "id": "leviathan",
+          "label": "وحش البحر",
+          "labelEn": "Sea monster",
+          "group": "sabotage",
+          "duration": {
+            "unit": "steps",
+            "default": 400,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          },
+          "pic": 19
+        }
+      ],
+      "cmdPics": {
+        "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_climb_effects.webp",
+        "cols": 5,
+        "rows": 4,
+        "clear": true
+      },
+      "groups": [
+        {
+          "id": "help",
+          "ar": "مساعدة",
+          "en": "Help",
+          "color": "#4ade80"
+        },
+        {
+          "id": "sabotage",
+          "ar": "تخريب",
+          "en": "Sabotage",
+          "color": "#ff6b6b"
         }
       ],
       "rules": [
