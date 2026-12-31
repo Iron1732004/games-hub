@@ -3454,8 +3454,8 @@
       "kind": "game",
       "name": "IRON CLIMB",
       "nameEn": "IRON CLIMB",
-      "version": "1.0.11",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.11/IRON-CLIMB.zip",
+      "version": "1.0.12",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-climb-1.0.12/IRON-CLIMB.zip",
       "exe": "Iron Climb.exe",
       "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_climb.jpg",
       "description": "بطل بيطلع سلّم لحد القمة: الهدايا بتطلّعه (فينيكس، عملاق، محارب النار، أميرة المية، إيد عملاقة، خروف…) أو بتنزّله (تنين، وحش البحر، ملك الشياطين، نينجا التلج، رجل عملاقة، قلم…)، وفي جدارين بيحموه من الوقوع. من زرار الإعدادات بتحدد كل هدية بكام سلّمة والوقت بين الهدية والتانية، وعدد السلالم وقوة الجدران من جوه اللعبة بزرار ESC.",
@@ -3726,190 +3726,145 @@
       ],
       "rules": [
         {
-          "id": "a1",
-          "cmd": "phoenix",
-          "type": "gift",
-          "value": "I Love You",
-          "count": 1,
-          "on": true,
-          "dur": 200
-        },
-        {
-          "id": "a13",
-          "cmd": "titan",
-          "type": "gift",
-          "value": "Galaxy",
-          "count": 1,
-          "on": true,
-          "dur": 400
-        },
-        {
-          "id": "a11",
-          "cmd": "ascend",
-          "type": "gift",
-          "value": "Money Gun",
-          "count": 1,
-          "on": true,
-          "dur": 300
-        },
-        {
-          "id": "a15",
-          "cmd": "freeze",
-          "type": "gift",
-          "value": "Confetti",
-          "count": 1,
-          "on": true,
-          "dur": 150
-        },
-        {
-          "id": "a6",
-          "cmd": "energy",
-          "type": "gift",
-          "value": "Heart Me",
-          "count": 1,
-          "on": true,
-          "dur": 150
-        },
-        {
-          "id": "a7",
-          "cmd": "princess",
-          "type": "gift",
-          "value": "Hand Hearts",
-          "count": 1,
-          "on": true,
-          "dur": 100
-        },
-        {
-          "id": "a5",
-          "cmd": "fire",
-          "type": "gift",
-          "value": "Rosa",
-          "count": 1,
-          "on": true,
-          "dur": 50
-        },
-        {
-          "id": "a3",
-          "cmd": "hand",
-          "type": "gift",
-          "value": "Doughnut",
-          "count": 1,
-          "on": true,
-          "dur": 8
-        },
-        {
-          "id": "a21",
-          "cmd": "spring",
-          "type": "like",
-          "value": "",
-          "count": 100,
-          "on": true,
-          "dur": 4
-        },
-        {
-          "id": "a17",
-          "cmd": "boost",
-          "type": "gift",
-          "value": "Finger Heart",
-          "count": 1,
-          "on": true,
-          "dur": 1
-        },
-        {
-          "id": "a20",
-          "cmd": "boost",
-          "type": "share",
-          "value": "",
-          "count": 1,
-          "on": true,
-          "dur": 1
-        },
-        {
-          "id": "a2",
-          "cmd": "dragon",
+          "id": "b1",
+          "cmd": "kick",
           "type": "gift",
           "value": "Rose",
           "count": 1,
           "on": true,
-          "dur": 200
+          "dur": 5
         },
         {
-          "id": "a14",
-          "cmd": "leviathan",
+          "id": "b2",
+          "cmd": "demon",
           "type": "gift",
-          "value": "Lion",
+          "value": "Doughnut",
           "count": 1,
           "on": true,
-          "dur": 400
+          "dur": 30
         },
         {
-          "id": "a12",
-          "cmd": "twin",
+          "id": "b3",
+          "cmd": "shadow",
           "type": "gift",
-          "value": "Swan",
+          "value": "Hat and Mustache",
           "count": 1,
           "on": true,
-          "dur": 300
+          "dur": 60
         },
         {
-          "id": "a16",
-          "cmd": "rewind",
-          "type": "gift",
-          "value": "Paper Crane",
-          "count": 1,
-          "on": true,
-          "dur": 150
-        },
-        {
-          "id": "a10",
+          "id": "b4",
           "cmd": "giant",
+          "type": "gift",
+          "value": "Sceptre",
+          "count": 1,
+          "on": true,
+          "dur": 90
+        },
+        {
+          "id": "b5",
+          "cmd": "rewind",
           "type": "gift",
           "value": "Sunglasses",
           "count": 1,
           "on": true,
+          "dur": 120
+        },
+        {
+          "id": "b6",
+          "cmd": "twin",
+          "type": "gift",
+          "value": "Boxing Gloves",
+          "count": 1,
+          "on": true,
           "dur": 150
         },
         {
-          "id": "a9",
-          "cmd": "demon",
+          "id": "b7",
+          "cmd": "dragon",
           "type": "gift",
-          "value": "Cap",
+          "value": "Money Gun",
           "count": 1,
           "on": true,
-          "dur": 100
+          "dur": 200
         },
         {
-          "id": "a8",
-          "cmd": "shadow",
+          "id": "b8",
+          "cmd": "hand",
           "type": "gift",
-          "value": "Hi",
+          "value": "TikTok",
           "count": 1,
           "on": true,
-          "dur": 50
+          "dur": 5
         },
         {
-          "id": "a4",
-          "cmd": "kick",
+          "id": "b9",
+          "cmd": "energy",
           "type": "gift",
-          "value": "Perfume",
+          "value": "Witchy Kitty",
           "count": 1,
           "on": true,
-          "dur": 8
+          "dur": 30
         },
         {
-          "id": "a19",
+          "id": "b10",
+          "cmd": "fire",
+          "type": "gift",
+          "value": "Hand Heart",
+          "count": 1,
+          "on": true,
+          "dur": 60
+        },
+        {
+          "id": "b11",
+          "cmd": "princess",
+          "type": "gift",
+          "value": "Kiss",
+          "count": 1,
+          "on": true,
+          "dur": 90
+        },
+        {
+          "id": "b12",
+          "cmd": "freeze",
+          "type": "gift",
+          "value": "Hearts",
+          "count": 1,
+          "on": true,
+          "dur": 120
+        },
+        {
+          "id": "b13",
+          "cmd": "ascend",
+          "type": "gift",
+          "value": "Corgi",
+          "count": 1,
+          "on": true,
+          "dur": 150
+        },
+        {
+          "id": "b14",
+          "cmd": "phoenix",
+          "type": "gift",
+          "value": "You're Amazing",
+          "count": 1,
+          "on": true,
+          "dur": 200
+        },
+        {
+          "id": "b15",
+          "cmd": "spring",
+          "type": "like",
+          "value": "",
+          "count": 50,
+          "on": true,
+          "dur": 3
+        },
+        {
+          "id": "b16",
           "cmd": "slap",
           "type": "follow",
           "value": "",
-          "count": 1,
-          "on": true,
-          "dur": 4
-        },
-        {
-          "id": "a18",
-          "cmd": "push",
-          "type": "gift",
-          "value": "GG",
           "count": 1,
           "on": true,
           "dur": 1
