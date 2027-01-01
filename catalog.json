@@ -3195,260 +3195,509 @@
       "forward": {
         "comment": "comment"
       }
-    },
+    }
+  ],
+  "ownerGames": [
     {
-      "id": "iron_world",
+      "id": "iron_cake",
       "kind": "game",
-      "name": "IRON WORLD",
-      "nameEn": "IRON WORLD",
-      "version": "1.0.2",
-      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-world-1.0.2/IRON-WORLD.zip",
-      "exe": "Iron World.exe",
-      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_world.jpg",
-      "description": "حرب الدول على الكرة الأرضية: المشاهد يكتب اسم دولته أو علمها في الكومنت وينضم ليها، والهدايا اللي إنت محددها واللايكات والشير بتدّي نقط للدولة فحدودها بتتوسع على الخريطة. اللي معاه أكتر نقط في آخر الجولة يحكم العالم.",
-      "descriptionEn": "Countries at war on a 3D globe: a viewer comments his country or its flag to join, and gifts, likes and shares give it points that push its borders outwards. The country with the most points at the end of the round rules the world.",
       "isNew": true,
+      "name": "IRON CAKE",
+      "nameEn": "IRON CAKE",
+      "version": "1.0.1",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-cake-1.0.1/IRON-CAKE.zip",
+      "exe": "Iron Cake.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_cake.jpg",
       "badge": "NEW GAME",
-      "forward": {
-        "comment": "join"
-      },
+      "description": "العالم كله كيك! كُل الشارع والبيوت والمدينة لحد الكوكب نفسه قبل ما الداعمين يزودوه تاني. الهدايا بتساعدك (نمل، دب جيلي، شفاطة، ملك الآيس كريم) أو بتخرّب عليك (توستر، قطر حلويات، نافورة شوكولاتة).",
+      "descriptionEn": "The whole world is cake! Eat the street, the houses, the city and the planet itself. Gifts help you (ants, gummy bear, giant straw, Ice Cream King) or bring the cake back (toaster, candy train, chocolate fountain).",
       "commands": [
         {
-          "id": "join",
-          "label": "انضمام لدولة (تلقائي من الكومنت)",
-          "labelEn": "Join a country (auto from comments)",
-          "group": "help"
-        },
-        {
-          "id": "gift",
-          "label": "نقط بعملات (اكتب عدد العملات)",
-          "labelEn": "Points by coins (type the coins)",
-          "group": "help",
-          "duration": {
-            "unit": "x",
-            "default": 1,
-            "min": 1,
-            "max": 1000000000000,
-            "step": 1
-          }
-        },
-        {
-          "id": "like",
-          "label": "مكافأة لايكات",
-          "labelEn": "Likes reward",
-          "group": "help"
-        },
-        {
-          "id": "share",
-          "label": "مشاركة",
-          "labelEn": "Share",
-          "group": "help"
-        },
-        {
-          "id": "follow",
-          "label": "متابعة",
-          "labelEn": "Follow",
-          "group": "help"
-        },
-        {
-          "id": "support",
-          "label": "نقط ثابتة لدولة المشاهد (اكتب العدد)",
-          "labelEn": "Fixed points to the viewer's country (type the amount)",
+          "id": "nibble",
+          "label": "قضمة صغيرة (مناسبة للايكات والشير)",
+          "labelEn": "Small bite (good for likes and shares)",
           "group": "help",
           "duration": {
             "unit": "x",
             "default": 100,
             "min": 1,
-            "max": 1000000000000,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "cookie_kids",
+          "label": "ولاد البسكوت",
+          "labelEn": "Cookie Kids",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "lolli_rocket",
+          "label": "صاروخ المصاصة",
+          "labelEn": "Lollipop Rocket",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 1000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "cake_cutter",
+          "label": "قطّاعة الكيك",
+          "labelEn": "Cake Cutter",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 5350,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "ant_army",
+          "label": "جيش النمل",
+          "labelEn": "Ant Army",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 11000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "giant_scoop",
+          "label": "مغرفة الآيس كريم",
+          "labelEn": "Giant Scoop",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 34400,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "gummy_bear",
+          "label": "الدب الجيلي",
+          "labelEn": "Gummy Bear",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 120000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "giant_straw",
+          "label": "الشفاطة العملاقة",
+          "labelEn": "Giant Straw",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 635000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "ice_cream_king",
+          "label": "ملك الآيس كريم (ياكل كل الباقي)",
+          "labelEn": "Ice Cream King (eats everything left)",
+          "group": "help"
+        },
+        {
+          "id": "milk_tsunami",
+          "label": "تسونامي اللبن",
+          "labelEn": "Milk Tsunami",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 300000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "candy_dragon",
+          "label": "تنين الحلويات",
+          "labelEn": "Candy Dragon",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 900000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "war_robot",
+          "label": "الروبوت الحربي",
+          "labelEn": "War Robot",
+          "group": "help",
+          "duration": {
+            "unit": "x",
+            "default": 2000000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "golden_spoon",
+          "label": "المعلقة الدهب",
+          "labelEn": "Golden Spoon",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 15,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "cake_shield",
+          "label": "درع الكيك (يوقف رجوع الكيك)",
+          "labelEn": "Cake Shield (stops the reset)",
+          "group": "help"
+        },
+        {
+          "id": "multiplier",
+          "label": "عجلة الحظ (مدة المضاعف)",
+          "labelEn": "Lucky wheel (how long the multiplier lasts)",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 20,
+            "min": 1,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "win_add",
+          "label": "فوز (+ونات)",
+          "labelEn": "Win (+wins)",
+          "group": "help",
+          "duration": {
+            "unit": "wins",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
+            "step": 1
+          }
+        },
+        {
+          "id": "choco_egg",
+          "label": "بيضة الشوكولاتة",
+          "labelEn": "Chocolate Egg",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "cookie_meteor",
+          "label": "نيزك الكوكيز",
+          "labelEn": "Cookie Meteor",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "marsh_chicks",
+          "label": "كتاكيت المارشميلو",
+          "labelEn": "Marshmallow Chicks",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 3000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "popcorn_blast",
+          "label": "انفجار الفشار",
+          "labelEn": "Popcorn Blast",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 5350,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "choco_jar",
+          "label": "برطمان الشوكولاتة",
+          "labelEn": "Chocolate Jar",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 11000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "giant_toaster",
+          "label": "التوستر العملاق",
+          "labelEn": "Giant Toaster",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 34400,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "candy_train",
+          "label": "قطر الحلويات",
+          "labelEn": "Candy Train",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 120000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "choco_fountain",
+          "label": "نافورة الشوكولاتة",
+          "labelEn": "Chocolate Fountain",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 635000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "cake_box",
+          "label": "علبة التورتة",
+          "labelEn": "Cake Box",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1300000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "grand_halawany",
+          "label": "الحلواني العملاق",
+          "labelEn": "Grand Halawany",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1000000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "choco_golem",
+          "label": "جولم الشوكولاتة",
+          "labelEn": "Chocolate Golem",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 800000,
+            "min": 1,
+            "max": 999999999,
+            "step": 1
+          }
+        },
+        {
+          "id": "donut_beast",
+          "label": "وحش الدونات (لو محدش بعت درع الكيك، الكيك كله يرجع)",
+          "labelEn": "Donut Beast (all the cake comes back unless someone sends a Cake Shield)",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 10,
+            "min": 5,
+            "max": 60,
+            "step": 1
+          }
+        },
+        {
+          "id": "time_rewind",
+          "label": "رجوع الكيك كله (عدّ تنازلي)",
+          "labelEn": "Time Rewind (all the cake comes back after a countdown)",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 60,
+            "min": 5,
+            "max": 600,
+            "step": 1
+          }
+        },
+        {
+          "id": "lose_wins",
+          "label": "خصم ونات",
+          "labelEn": "Lose wins",
+          "group": "sabotage",
+          "duration": {
+            "unit": "wins",
+            "default": 1,
+            "min": 1,
+            "max": 1000000,
             "step": 1
           }
         }
       ],
-      "rules": [
-        {
-          "id": "wg1",
-          "cmd": "support",
-          "type": "gift",
-          "value": "Rose",
-          "count": 1,
-          "on": true,
-          "dur": 10
-        },
-        {
-          "id": "wg2",
-          "cmd": "support",
-          "type": "gift",
-          "value": "Finger Heart",
-          "count": 1,
-          "on": true,
-          "dur": 50
-        },
-        {
-          "id": "wg3",
-          "cmd": "support",
-          "type": "gift",
-          "value": "Doughnut",
-          "count": 1,
-          "on": true,
-          "dur": 300
-        },
-        {
-          "id": "wg4",
-          "cmd": "support",
-          "type": "gift",
-          "value": "Confetti",
-          "count": 1,
-          "on": true,
-          "dur": 1000
-        },
-        {
-          "id": "wg5",
-          "cmd": "support",
-          "type": "gift",
-          "value": "Boxing Gloves",
-          "count": 1,
-          "on": true,
-          "dur": 2990
-        },
-        {
-          "id": "wg6",
-          "cmd": "support",
-          "type": "gift",
-          "value": "Money Gun",
-          "count": 1,
-          "on": true,
-          "dur": 5000
-        },
-        {
-          "id": "wg7",
-          "cmd": "support",
-          "type": "gift",
-          "value": "Galaxy",
-          "count": 1,
-          "on": true,
-          "dur": 10000
-        },
-        {
-          "id": "wg8",
-          "cmd": "support",
-          "type": "gift",
-          "value": "Private Jet",
-          "count": 1,
-          "on": true,
-          "dur": 48880
-        },
-        {
-          "id": "wg9",
-          "cmd": "support",
-          "type": "gift",
-          "value": "TikTok Shuttle",
-          "count": 1,
-          "on": true,
-          "dur": 200000
-        },
-        {
-          "id": "wg10",
-          "cmd": "support",
-          "type": "gift",
-          "value": "Lion",
-          "count": 1,
-          "on": true,
-          "dur": 299990
-        },
-        {
-          "id": "w1",
-          "cmd": "like",
-          "type": "like",
-          "value": "",
-          "count": 20,
-          "on": true
-        },
-        {
-          "id": "w2",
-          "cmd": "share",
-          "type": "share",
-          "value": "",
-          "count": 1,
-          "on": true
-        },
-        {
-          "id": "w3",
-          "cmd": "follow",
-          "type": "follow",
-          "value": "",
-          "count": 1,
-          "on": true
-        }
-      ],
-      "rulesVersion": 1,
       "options": [
         {
-          "id": "points_per_coin",
-          "label": "نقط كل عملة (لأمر النقط بعملات بس)",
-          "labelEn": "Points per coin (only for the points-by-coins command)",
-          "min": 0,
-          "max": 100000,
+          "id": "start_cake",
+          "label": "الكيك في أول الجولة",
+          "labelEn": "Cake at the start",
+          "min": 1000,
+          "max": 999999999,
           "step": 1,
-          "default": 10
+          "default": 1000000,
+          "hint": "بداية كل جولة",
+          "hintEn": "Of every round"
         },
         {
-          "id": "comment_points",
-          "label": "نقط كومنت الدولة",
-          "labelEn": "Points per country comment",
+          "id": "max_cake",
+          "label": "أقصى كيك",
+          "labelEn": "Most cake",
+          "min": 10000,
+          "max": 999999999,
+          "step": 1,
+          "default": 9999999,
+          "hint": "الهدايا مش بتعدّيه",
+          "hintEn": "Gifts never pass it"
+        },
+        {
+          "id": "win_goal",
+          "label": "هدف الونات",
+          "labelEn": "Wins goal",
+          "min": 1,
+          "max": 999,
+          "step": 1,
+          "default": 17,
+          "unit": "wins",
+          "hint": "اللي عايز توصله",
+          "hintEn": "What you want to reach"
+        },
+        {
+          "id": "win_countdown",
+          "label": "عدّ الفوز",
+          "labelEn": "Win countdown",
+          "min": 3,
+          "max": 60,
+          "step": 1,
+          "default": 10,
+          "unit": "s",
+          "hint": "لما الكيك يخلص",
+          "hintEn": "When the cake is finished"
+        },
+        {
+          "id": "results_seconds",
+          "label": "لوحة الداعمين",
+          "labelEn": "Supporters board",
+          "min": 2,
+          "max": 60,
+          "step": 1,
+          "default": 9,
+          "unit": "s",
+          "hint": "بتفضل قد إيه بعد الفوز",
+          "hintEn": "How long it stays after a win"
+        },
+        {
+          "id": "golden_power",
+          "label": "قوة المعلقة الدهب",
+          "labelEn": "Golden spoon power",
+          "min": 2,
+          "max": 50,
+          "step": 1,
+          "default": 5,
+          "unit": "x",
+          "hint": "بتاكل كام ضعف",
+          "hintEn": "How many times more it eats"
+        },
+        {
+          "id": "set_wins",
+          "label": "الونات دلوقتي",
+          "labelEn": "Wins right now",
           "min": 0,
           "max": 1000000,
           "step": 1,
-          "default": 5
-        },
-        {
-          "id": "like_points",
-          "label": "نقط مكافأة اللايكات",
-          "labelEn": "Points per likes reward",
-          "min": 0,
-          "max": 1000000,
-          "step": 1,
-          "default": 2
-        },
-        {
-          "id": "share_points",
-          "label": "نقط الشير",
-          "labelEn": "Points per share",
-          "min": 0,
-          "max": 1000000,
-          "step": 1,
-          "default": 20
-        },
-        {
-          "id": "follow_points",
-          "label": "نقط الفولو",
-          "labelEn": "Points per follow",
-          "min": 0,
-          "max": 1000000,
-          "step": 1,
-          "default": 30
-        },
-        {
-          "id": "round_seconds",
-          "label": "مدة الجولة بالثواني",
-          "labelEn": "Round length (seconds)",
-          "min": 20,
-          "max": 36000,
-          "step": 10,
-          "default": 300
-        },
-        {
-          "id": "km_per_1000",
-          "label": "زحف الحدود لكل 1000 نقطة (كم)",
-          "labelEn": "Border push per 1000 points (km)",
-          "min": 0.01,
-          "max": 10000,
-          "step": 0.1,
-          "default": 10
+          "default": 0,
+          "unit": "wins",
+          "action": true,
+          "hint": "عايز تغيّرها؟ اكتب ودوس ظبّط",
+          "hintEn": "To change: type and press Set"
         }
+      ],
+      "groups": [
+        {
+          "id": "help",
+          "ar": "مساعدة",
+          "en": "Help",
+          "color": "#4ade80"
+        },
+        {
+          "id": "sabotage",
+          "ar": "تخريب",
+          "en": "Sabotage",
+          "color": "#ff6b6b"
+        }
+      ],
+      "rules": [],
+      "only": [
+        "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com",
+        "karimammar50505050@gmail.com",
+        "karimammar20002@gmail.com",
+        "abdelrahmangomaa220@gmail.com",
+        "houkaaaaaa@gmail.com"
       ]
-    }
-  ],
-  "ownerGames": [
+    },
     {
       "id": "iron_climb",
       "kind": "game",
