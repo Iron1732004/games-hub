@@ -4121,6 +4121,174 @@
         "abdelrahmangomaa220@gmail.com",
         "houkaaaaaa@gmail.com"
       ]
+    },
+    {
+      "id": "iron_horror",
+      "kind": "game",
+      "name": "IRON HORROR",
+      "nameEn": "IRON HORROR",
+      "version": "1.0.0",
+      "download": "https://github.com/Iron1732004/iron-games/releases/download/iron-horror-1.0.0/IRON-HORROR.zip",
+      "exe": "Iron Horror.exe",
+      "image": "https://raw.githubusercontent.com/Iron1732004/games-hub/main/images/iron_horror.jpg",
+      "description": "لعبة رعب من منظور أول: 50 مرحلة في 5 عوالم (الميناء الغارق، المترو، الغابة، قاع البحر، الليلة الأخيرة)، وفي كل عالم وحش مختلف. المتابعين بالهدايا يا إما يساعدوك (كشاف أقوى، نور، وقت أمان) يا إما يرعبوك (ضلمة، أصوات، حد وراك، مطاردة، الكابوس). من زرار الإعدادات بتحدد كل هدية تعمل إيه.",
+      "descriptionEn": "A first-person horror game: 50 stages in 5 worlds (the drowned harbor, the metro, the forest, the bottom of the sea, the last night), a different monster in each. Viewers' gifts help you (a stronger flashlight, light, a stretch of safety) or frighten you (blackout, sounds, someone behind you, a chase, the nightmare). The Settings button sets what each gift does.",
+      "isNew": true,
+      "badge": "NEW GAME",
+      "commands": [
+        {
+          "id": "help",
+          "label": "كشاف أقوى للاعب",
+          "labelEn": "Stronger flashlight",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 20,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "light",
+          "label": "نور اللمبات",
+          "labelEn": "Bring the lamps back",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 20,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "safe",
+          "label": "وقت أمان من غير رعب",
+          "labelEn": "A stretch of safety",
+          "group": "help",
+          "duration": {
+            "unit": "s",
+            "default": 20,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "scare_small",
+          "label": "صوت أو حركة في الضلمة",
+          "labelEn": "A sound in the dark",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "scare_medium",
+          "label": "حد وراه",
+          "labelEn": "Someone behind him",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "dark",
+          "label": "ضلمة كاملة",
+          "labelEn": "Blackout",
+          "group": "sabotage",
+          "duration": {
+            "unit": "s",
+            "default": 20,
+            "min": 1,
+            "max": 40,
+            "step": 1
+          }
+        },
+        {
+          "id": "monster",
+          "label": "حاجة تقرّب منه",
+          "labelEn": "Something comes closer",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "run",
+          "label": "مطاردة",
+          "labelEn": "Chase",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "scare_large",
+          "label": "مطاردة أو هجوم",
+          "labelEn": "Major scare",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        {
+          "id": "nightmare",
+          "label": "الكابوس",
+          "labelEn": "The nightmare",
+          "group": "sabotage",
+          "duration": {
+            "unit": "x",
+            "default": 1,
+            "min": 1,
+            "max": 100000,
+            "step": 1
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "help",
+          "ar": "مساعدة",
+          "en": "Help",
+          "color": "#4ade80"
+        },
+        {
+          "id": "sabotage",
+          "ar": "تخريب",
+          "en": "Sabotage",
+          "color": "#ff6b6b"
+        }
+      ],
+      "options": [],
+      "rules": [],
+      "only": [
+        "hassaniron70@gmail.com",
+        "hgomaa916@gmail.com",
+        "karimammar50505050@gmail.com",
+        "karimammar20002@gmail.com"
+      ]
     }
   ]
 }
