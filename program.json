@@ -1,6 +1,6 @@
 {
- "version": "1.2.36",
- "hash": "734eb329cbb0a0ad8e42efd7dcda61c44247a1df1f23cc2bd80768a5b2a6c369",
+ "version": "1.2.37",
+ "hash": "d007239c5574404792c38088b5fb1aed34ee6d266c5b75e083896affeba9dad5",
  "games": [
   "carpet_wash",
   "iron_barber",
@@ -12,8 +12,6 @@
   "cleaner_robot",
   "marshmallow_factory",
   "duck_park",
-  "relic_run",
-  "iron_world",
-  "iron_falcon_race"
+  "relic_run"
  ]
 }
